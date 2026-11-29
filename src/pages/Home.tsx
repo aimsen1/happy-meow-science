@@ -3,8 +3,14 @@ import { BookOpen, Compass, FlaskConical, Layers3, PawPrint } from 'lucide-react
 import { subjects } from '../data/subjects'
 import { StudyIllustration } from '../components/StudyIllustration'
 import { SubjectSketch } from '../components/SubjectSketch'
+import { books } from '../data/books'
+import { catalog } from '../lib/catalog'
+import { readStudy } from '../lib/study'
+import { ExperimentPreviews } from '../components/ExperimentPreviews'
 
 export function Home() {
+  const study = readStudy()
+  const recent = catalog.find(row => row.path === study.recent)
   return <>
     <section className="hero">
       <div className="hero-copy"><div className="hero-kicker"><PawPrint size={16}/> 快乐喵学习空间</div>
@@ -14,13 +20,20 @@ export function Home() {
       </div><StudyIllustration/>
     </section>
     <section className="subjects" aria-labelledby="subjects">
-      <div className="section-heading"><div className="section-title"><Layers3/><h2 id="subjects" tabIndex={-1}>学科学习</h2></div><span>3 门学科 · 11 册教材</span></div>
-      <div className="subject-grid">{subjects.map(s => <Link className={'subject-card ' + s.id} key={s.id} to={'/subject/'+s.id}>
+      <div className="section-heading"><div className="section-title"><Layers3/><h2 id="subjects" tabIndex={-1}>学科学习</h2></div><span>{subjects.length} 门学科 · {books.length} 册教材</span></div>
+      <div className="subject-grid">{subjects.map(s => {
+        const volumes = books.filter(book => book.subject === s.id)
+        const rows = catalog.filter(row => row.book.subject === s.id)
+        const percent = Math.round(100 * rows.filter(row => study.completed.includes(row.path)).length / rows.length)
+        return <Link className={'subject-card ' + s.id} key={s.id} to={'/subject/'+s.id}>
         <div className="card-top"><span className="english">{s.english}</span><h3>{s.name}</h3><p>{s.description}</p><SubjectSketch subject={s.id}/></div>
-        <div className="card-bottom"><span><BookOpen size={15}/>{s.grades}</span><span>{s.volumes} 册教材</span></div>
-      </Link>)}</div>
+        <div className="card-bottom"><span><BookOpen size={15}/>{s.grades}</span><span>{volumes.length} 册 · {volumes.reduce((n, b) => n+b.chapters.length, 0)} 章</span></div>
+        <div className="progress-line"><progress max={100} value={percent} aria-label={s.name+'学习进度'}/><span>{percent}%</span></div>
+      </Link>})}</div>
     </section>
+    {recent && <div className="recent"><BookOpen size={19}/><div><small>最近学习 · {recent.label}</small><Link to={recent.path}>继续学习《{recent.section.title}》</Link></div></div>}
     <div className="quick-grid"><Link to="/animations"><span className="quick-icon"><FlaskConical/></span><div><h3>动画实验室</h3><p>用图像与实验理解抽象概念</p></div></Link>
-    <Link to="/mistakes"><span className="quick-icon amber"><BookOpen/></span><div><h3>我的错题本</h3><p>回顾错因，再练一次</p></div></Link></div>
+    <Link to="/mistakes"><span className="quick-icon amber"><BookOpen/></span><div><h3>我的错题本</h3><p>{study.mistakeIds.length} 道待复习错题</p></div></Link></div>
+    <ExperimentPreviews/>
   </>
 }

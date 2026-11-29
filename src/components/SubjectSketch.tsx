@@ -1,4 +1,4 @@
-import type { SubjectId } from '../data/subjects'
+import type { SubjectId } from '../types/curriculum'
 export function SubjectSketch({ subject }: { subject: SubjectId }) {
   return <svg viewBox="0 0 130 100" aria-hidden="true" className="subject-art"><g stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round">
     {subject === 'math' && <g transform="rotate(-13 66 48)"><path d="M16 79 45 13l54 66z" fill="#a1c4f3"/><path d="m37 66 11-28 24 28z" fill="#eaf4ff"/><path d="m29 66 5 2m0-13 5 2m0-13 5 2m15 27v7m11-7v7m11-7v7"/><path d="M85 65 99 19l9 43m-9-43 1-8" strokeWidth="4"/><circle cx="99" cy="23" r="5" fill="#fff4d4"/><path d="M94 80q17-5 23-17" strokeDasharray="3 5"/></g>}

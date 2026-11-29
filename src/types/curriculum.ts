@@ -1,0 +1,54 @@
+export type SubjectId = 'math' | 'physics' | 'chemistry'
+export type Grade = 7 | 8 | 9
+export type Difficulty = 'easy' | 'medium' | 'hard'
+
+export interface KnowledgePoint {
+  title: string
+  explanation: string
+  tip?: string
+}
+
+export interface Pitfall {
+  cause: string
+  guide: string
+  example: string
+}
+
+export interface Exercise {
+  id: string
+  type: 'choice' | 'fill' | 'solution'
+  difficulty: Difficulty
+  featured: boolean
+  prompt: string
+  options?: string[]
+  answer: string
+  steps: string[]
+  tags: string[]
+}
+
+export interface Section {
+  id: string
+  title: string
+  knowledge: KnowledgePoint[]
+  examPoints: { title: string; frequency: 1 | 2 | 3 | 4 | 5; method: string }[]
+  pitfalls: Pitfall[]
+  exercises: Exercise[]
+  animationIds: string[]
+}
+
+export interface Chapter {
+  id: string
+  number: number
+  title: string
+  sections: Section[]
+}
+
+export interface Book {
+  id: string
+  subject: SubjectId
+  grade: Grade
+  title: string
+  edition: string
+  textbook: { officialUrl: string; localPdf?: string }
+  chapters: Chapter[]
+}

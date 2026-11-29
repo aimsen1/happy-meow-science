@@ -1,0 +1,73 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { App } from '../App'
+import { TextbookReader } from '../components/TextbookReader'
+import { books } from '../data/books'
+import { bookPath, catalog, chapterPath, searchCatalog } from '../lib/catalog'
+import { readStudy } from '../lib/study'
+
+function open(path: string) {
+  return render(<MemoryRouter initialEntries={[path]} future={{ v7_startTransition:true, v7_relativeSplatPath:true }}><App/></MemoryRouter>)
+}
+// jsdom does not implement the native dialog top layer.
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal ??= function () { this.setAttribute('open', '') }
+  HTMLDialogElement.prototype.close ??= function () { this.removeAttribute('open') }
+})
+
+describe('分册、章节与搜索', () => {
+  it.each(books)('$id 的目录链接与每个章节入口均可访问', book => {
+    const view = open(bookPath(book))
+    const links = Array.from(view.container.querySelectorAll('a.tree-section'), a => a.getAttribute('href'))
+    expect(links).toEqual(catalog.filter(row => row.book === book).map(row => row.path))
+    const chapterLinks = Array.from(view.container.querySelectorAll('a.tree-chapter'), a => a.getAttribute('href'))
+    expect(chapterLinks).toEqual(book.chapters.map(ch => chapterPath(book, ch)))
+    view.unmount()
+    for (const [i, chapter] of book.chapters.entries()) {
+      const view = open(chapterLinks[i]!)
+      expect(view.container.querySelector('h1')).toHaveTextContent(chapter.title)
+      expect(view.container.querySelector('.chapter-main h2')).toHaveTextContent(chapter.sections[0].title)
+      expect(view.container.querySelectorAll('.section-tabs a')).toHaveLength(chapter.sections.length)
+      view.unmount()
+    }
+  })
+  it('按章节、概念、易错点和跨字段关键词搜索', () => {
+    for (const term of ['二次函数','绝对值','虚像能用光屏','数学 九年级上册 顶点']) expect(searchCatalog(term).length).toBeGreaterThan(0)
+    expect(searchCatalog('   ')).toEqual([])
+  })
+  it('打开搜索结果，记录最近学习并保存本节完成状态', () => {
+    open('/')
+    const input = screen.getByRole('searchbox')
+    fireEvent.change(input, { target:{ value:'虚像能用光屏' } })
+    expect(screen.getByRole('status')).toHaveTextContent('找到 1 个小节')
+    fireEvent.click(screen.getByRole('link', { name:/凸透镜成像的规律/ }))
+    expect(screen.getByRole('heading', { name:'凸透镜成像的规律' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name:'标记本节已学完' }))
+    expect(readStudy().completed).toContain(readStudy().recent)
+    fireEvent.click(screen.getByRole('link', { name:'学习首页' }))
+    fireEvent.click(screen.getByRole('link', { name:'继续学习《凸透镜成像的规律》' }))
+    fireEvent.click(screen.getByRole('button', { name:'已学完 · 撤销' }))
+    expect(readStudy().completed).toEqual([])
+  })
+  it.each(['/subject/physics/book/math-7a', '/subject/math/book/math-7a/chapter/ch-99', '/subject/math/book/math-7a/chapter/ch-1?section=missing'])('拒绝错误目录路径 %s', path => {
+    open(path)
+    expect(screen.getByRole('heading', { name:'没有找到这个页面' })).toBeVisible()
+  })
+  it('从分册卡打开和关闭电子课本，显示本册配置路径', () => {
+    open('/subject/math')
+    fireEvent.click(screen.getAllByRole('button', { name:'查看电子课本' })[0])
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('数学 · 七年级上册电子课本')
+    expect(screen.getByRole('link', { name:'打开人教社电子教材平台' })).toHaveAttribute('href', books[0].textbook.officialUrl)
+    fireEvent.click(screen.getByText('如何配置本地 PDF'))
+    expect(screen.getByText('public/textbooks/math-7a.pdf')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name:'关闭弹窗' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+  it('本地 PDF 通过部署基址嵌入，同时保留官方入口', () => {
+    const book = { ...books[0], textbook:{ ...books[0].textbook, localPdf:'textbooks/test.pdf' } }
+    render(<TextbookReader book={book} close={() => {}}/>)
+    expect(screen.getByTitle('数学 · 七年级上册 PDF')).toHaveAttribute('src', import.meta.env.BASE_URL + 'textbooks/test.pdf')
+    expect(screen.getByRole('link', { name:'打开人教社电子教材平台' })).toBeVisible()
+  })
+})

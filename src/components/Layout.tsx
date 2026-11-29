@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { BookMarked, FlaskConical, Home, Menu, Moon, Sun, X } from 'lucide-react'
 import { subjects } from '../data/subjects'
 import { useTheme } from '../hooks/useTheme'
+import { CatalogSearch } from './CatalogSearch'
 
 export function Layout() {
   const [open, setOpen] = useState(false)
@@ -27,7 +28,7 @@ export function Layout() {
         <NavLink to="/animations"><FlaskConical/>动画实验室</NavLink>
         <NavLink to="/mistakes"><BookMarked/>错题本</NavLink>
       </nav>
-      <div className="header-tools"><button className="icon-button" onClick={toggle} aria-label={theme === 'dark' ? '切换浅色模式' : '切换深色模式'}>{theme === 'dark' ? <Sun/> : <Moon/>}</button>
+      <div className="header-tools"><CatalogSearch/><button className="icon-button" onClick={toggle} aria-label={theme === 'dark' ? '切换浅色模式' : '切换深色模式'}>{theme === 'dark' ? <Sun/> : <Moon/>}</button>
       <button ref={menuButton} aria-controls="main-nav" aria-expanded={open} aria-label={open ? '关闭导航' : '打开导航'} className="icon-button menu-button" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button></div>
     </div></header>
     <main id="content" tabIndex={-1}><Outlet/></main>
