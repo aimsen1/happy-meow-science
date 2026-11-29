@@ -6,6 +6,20 @@ import { validateCurriculum } from '../lib/validateCurriculum'
 import type { Difficulty, Exercise } from '../types/curriculum'
 
 describe('教材数据校验', () => {
+  it('每册教材使用独立的官方阅读页与备用详情页', () => {
+    const pepBooks = books.filter(b => b.edition.startsWith('人教版'))
+    const readers = pepBooks.map(b => b.textbook.officialUrl)
+    const alternateIds = pepBooks.map(b => {
+      const href = new URL(b.textbook.smartEduUrl!)
+      expect(href.origin + href.pathname).toBe('https://basic.smartedu.cn/tchMaterial/detail')
+      const id = href.searchParams.get('contentId')
+      expect(id).toMatch(/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/)
+      return id
+    })
+    for (const url of readers) expect(url).toMatch(/^https:\/\/book\.pep\.com\.cn\/\d+\/mobile\/index\.html$/)
+    expect(new Set(readers).size).toBe(pepBooks.length)
+    expect(new Set(alternateIds).size).toBe(pepBooks.length)
+  })
   it('目录、引用和题库字段有效', () => {
     expect(validateCurriculum(books)).toEqual([])
     for (const book of books) if (book.textbook.localPdf) expect(existsSync(join('public', book.textbook.localPdf))).toBe(true)

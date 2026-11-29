@@ -49,6 +49,6 @@ export interface Book {
   grade: Grade
   title: string
   edition: string
-  textbook: { officialUrl: string; localPdf?: string }
+  textbook: { edition: string; officialUrl: string; smartEduUrl?: string; localPdf?: string }
   chapters: Chapter[]
 }

@@ -58,7 +58,8 @@ describe('分册、章节与搜索', () => {
     open('/subject/math')
     fireEvent.click(screen.getAllByRole('button', { name:'查看电子课本' })[0])
     expect(screen.getByRole('dialog')).toHaveAccessibleName('数学 · 七年级上册电子课本')
-    expect(screen.getByRole('link', { name:'打开人教社电子教材平台' })).toHaveAttribute('href', books[0].textbook.officialUrl)
+    expect(screen.getByRole('link', { name:'人教社阅读本册' })).toHaveAttribute('href', 'https://book.pep.com.cn/1321001101241/mobile/index.html')
+    expect(screen.getByRole('link', { name:'智慧教育平台阅读本册' })).toHaveAttribute('href', books[0].textbook.smartEduUrl)
     fireEvent.click(screen.getByText('如何配置本地 PDF'))
     expect(screen.getByText('public/textbooks/math-7a.pdf')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name:'关闭弹窗' }))
@@ -68,6 +69,6 @@ describe('分册、章节与搜索', () => {
     const book = { ...books[0], textbook:{ ...books[0].textbook, localPdf:'textbooks/test.pdf' } }
     render(<TextbookReader book={book} close={() => {}}/>)
     expect(screen.getByTitle('数学 · 七年级上册 PDF')).toHaveAttribute('src', import.meta.env.BASE_URL + 'textbooks/test.pdf')
-    expect(screen.getByRole('link', { name:'打开人教社电子教材平台' })).toBeVisible()
+    expect(screen.getByRole('link', { name:'人教社阅读本册' })).toBeVisible()
   })
 })
