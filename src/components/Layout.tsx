@@ -1,0 +1,36 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { BookMarked, FlaskConical, Home, Menu, Moon, Sun, X } from 'lucide-react'
+import { subjects } from '../data/subjects'
+import { useTheme } from '../hooks/useTheme'
+
+export function Layout() {
+  const [open, setOpen] = useState(false)
+  const { theme, toggle } = useTheme()
+  const { pathname } = useLocation()
+  const menuButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    if (!open) return
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') { setOpen(false); menuButton.current?.focus() }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+  return <div className="app"><a className="skip" href="#content" onClick={e => { e.preventDefault(); document.getElementById('content')?.focus() }}>跳到主要内容</a>
+    <header><div className="topbar">
+      <Link to="/" className="brand" aria-label="初中数理化学习-快乐喵 首页"><img src={import.meta.env.BASE_URL + 'cat.svg'} alt="" width="42" height="42"/><span><b>快乐喵</b><small>初中数理化学习</small></span></Link>
+      <nav id="main-nav" aria-label="主导航" className={open ? 'nav open' : 'nav'} onClick={() => setOpen(false)}>
+        <NavLink end to="/"><Home/>学习首页</NavLink>
+        {subjects.map(subject => <NavLink key={subject.id} to={'/subject/' + subject.id}>{subject.name}</NavLink>)}
+        <NavLink to="/animations"><FlaskConical/>动画实验室</NavLink>
+        <NavLink to="/mistakes"><BookMarked/>错题本</NavLink>
+      </nav>
+      <div className="header-tools"><button className="icon-button" onClick={toggle} aria-label={theme === 'dark' ? '切换浅色模式' : '切换深色模式'}>{theme === 'dark' ? <Sun/> : <Moon/>}</button>
+      <button ref={menuButton} aria-controls="main-nav" aria-expanded={open} aria-label={open ? '关闭导航' : '打开导航'} className="icon-button menu-button" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button></div>
+    </div></header>
+    <main id="content" tabIndex={-1}><Outlet/></main>
+    <footer><span>快乐喵 · 初中数理化学习</span><span>七至九年级</span></footer>
+  </div>
+}

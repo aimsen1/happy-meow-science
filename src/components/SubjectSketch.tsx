@@ -1,0 +1,8 @@
+import type { SubjectId } from '../data/subjects'
+export function SubjectSketch({ subject }: { subject: SubjectId }) {
+  return <svg viewBox="0 0 130 100" aria-hidden="true" className="subject-art"><g stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    {subject === 'math' && <g transform="rotate(-13 66 48)"><path d="M16 79 45 13l54 66z" fill="#a1c4f3"/><path d="m37 66 11-28 24 28z" fill="#eaf4ff"/><path d="m29 66 5 2m0-13 5 2m0-13 5 2m15 27v7m11-7v7m11-7v7"/><path d="M85 65 99 19l9 43m-9-43 1-8" strokeWidth="4"/><circle cx="99" cy="23" r="5" fill="#fff4d4"/><path d="M94 80q17-5 23-17" strokeDasharray="3 5"/></g>}
+    {subject === 'physics' && <g transform="rotate(10 70 49)"><path d="M43 77h42l5 8H37z" fill="#d8b982"/><path d="M63 77V13h29" strokeWidth="3.5"/><path d="m91 15 11 35"/><circle cx="104" cy="57" r="8" fill="#ecaa55"/><path d="m91 16-9 35" strokeDasharray="3 4" opacity=".65"/><circle cx="81" cy="57" r="7" strokeDasharray="3 4" opacity=".5"/><path d="M80 68q15 7 28-3" strokeDasharray="2 4"/><path d="m36 42-10-9m15 1-2-8" /></g>}
+    {subject === 'chemistry' && <g transform="rotate(9 69 51)"><path d="M35 72 50 46V29h14v17l16 26q4 8-5 8H40q-9 0-5-8z" fill="#eaf6e6"/><path d="M38 71l7-12q6 5 14 0 8-3 12 2l6 12q2 4-4 4H41q-6 0-3-6z" fill="#83c6a0" stroke="none"/><path d="M48 29h18m17 5 14-1m-12 2 3 37q2 9 10 5 4-2 2-9l-6-34" fill="#d1ecdd"/><path d="m89 54 8-1 3 15q1 10-7 9z" fill="#9bd9ca"/><circle cx="57" cy="18" r="4"/><circle cx="69" cy="10" r="2"/><circle cx="51" cy="67" r="2" fill="#eaffdf" stroke="none"/></g>}
+  </g></svg>
+}
