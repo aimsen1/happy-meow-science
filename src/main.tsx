@@ -5,6 +5,7 @@ import { App } from './App'
 import './styles.css'
 import './catalog.css'
 import './practice.css'
+import './lab.css'
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

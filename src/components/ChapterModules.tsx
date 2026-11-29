@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Section } from '../types/curriculum'
 import type { Study } from '../lib/study'
-import { animationTopics } from '../data/animationTopics'
+import { Experiment } from './animations/Experiment'
+import { isAnimation } from './animations/registry'
 import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 
@@ -53,7 +54,6 @@ export function ChapterModules({ section, study, bookUrl }: { section: Section; 
         <dt>常见错因</dt><dd><FormulaText>{p.cause}</FormulaText></dd><dt>避坑指南</dt><dd><FormulaText>{p.guide}</FormulaText></dd>
         <dt>典型例题</dt><dd><FormulaText>{p.example}</FormulaText></dd></dl>) : <p className="module-empty">本节暂未收录易错题型。</p>)}
       {tab.id === 'practice' && <Practice section={section} study={study}/>}
-      {tab.id === 'animations' && <div className="reading">{section.animationIds.length ? <><h3>关联实验</h3>
-        {section.animationIds.map(id => <p key={id}>{animationTopics[id as keyof typeof animationTopics]}</p>)}<p className="muted">互动演示将在动画实验室开放后出现在这里。</p></> : <p className="module-empty">本节暂无关联动画。</p>}</div>}
+      {tab.id === 'animations' && (section.animationIds.length ? section.animationIds.filter(isAnimation).map(id=><Experiment key={id} id={id}/>) : <p className="module-empty">本节暂无关联动画。</p>)}
     </section></>
 }
