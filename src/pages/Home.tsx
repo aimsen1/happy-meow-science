@@ -5,11 +5,12 @@ import { StudyIllustration } from '../components/StudyIllustration'
 import { SubjectSketch } from '../components/SubjectSketch'
 import { books } from '../data/books'
 import { catalog } from '../lib/catalog'
-import { readStudy } from '../lib/study'
+import { useStudy } from '../hooks/useStudy'
 import { ExperimentPreviews } from '../components/ExperimentPreviews'
 
 export function Home() {
-  const study = readStudy()
+  const study = useStudy()
+  const pending = study.mistakeIds.filter(id => !study.masteredIds.includes(id)).length
   const recent = catalog.find(row => row.path === study.recent)
   return <>
     <section className="hero">
@@ -33,7 +34,7 @@ export function Home() {
     </section>
     {recent && <div className="recent"><BookOpen size={19}/><div><small>最近学习 · {recent.label}</small><Link to={recent.path}>继续学习《{recent.section.title}》</Link></div></div>}
     <div className="quick-grid"><Link to="/animations"><span className="quick-icon"><FlaskConical/></span><div><h3>动画实验室</h3><p>用图像与实验理解抽象概念</p></div></Link>
-    <Link to="/mistakes"><span className="quick-icon amber"><BookOpen/></span><div><h3>我的错题本</h3><p>{study.mistakeIds.length} 道待复习错题</p></div></Link></div>
+    <Link to="/mistakes"><span className="quick-icon amber"><BookOpen/></span><div><h3>我的错题本</h3><p>{pending} 道待复习错题</p></div></Link></div>
     <ExperimentPreviews/>
   </>
 }

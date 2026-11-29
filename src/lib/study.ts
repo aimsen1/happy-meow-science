@@ -1,12 +1,25 @@
 import { catalog } from './catalog'
 
-interface Study { recent: string; completed: string[]; mistakeIds: string[] }
+export interface Study {
+  recent: string
+  completed: string[]
+  mistakeIds: string[]
+  favoriteIds: string[]
+  masteredIds: string[]
+}
+export type ExerciseList = 'mistakeIds' | 'favoriteIds' | 'masteredIds'
+export const studyChanged = 'happy-meow:study-changed'
 const key = 'happy-meow.study.v1'
 const validPaths = new Set(catalog.map(row => row.path))
 const exerciseIds = new Set(catalog.flatMap(row => row.section.exercises.map(q => q.id)))
-const empty: Study = { recent: '', completed: [], mistakeIds: [] }
+const empty: Study = { recent: '', completed: [], mistakeIds: [], favoriteIds: [], masteredIds: [] }
 let transient: Study = empty
 let memoryOnly = false
+
+function knownIds(value: unknown, known: Set<string>): string[] {
+  if (!Array.isArray(value)) return []
+  return [...new Set<string>(value.filter(id => typeof id === 'string' && known.has(id)))]
+}
 
 export function readStudy(): Study {
   if (memoryOnly) return transient
@@ -14,15 +27,63 @@ export function readStudy(): Study {
     const data = JSON.parse(localStorage.getItem(key) || '{}')
     return {
       recent: validPaths.has(data?.recent) ? data.recent : '',
-      completed: Array.isArray(data?.completed) ? [...new Set<string>(data.completed.filter((p: unknown) => typeof p === 'string' && validPaths.has(p)))] : [],
-      mistakeIds: Array.isArray(data?.mistakeIds) ? [...new Set<string>(data.mistakeIds.filter((id: unknown) => typeof id === 'string' && exerciseIds.has(id)))] : [],
+      completed: knownIds(data?.completed, validPaths),
+      mistakeIds: knownIds(data?.mistakeIds, exerciseIds),
+      favoriteIds: knownIds(data?.favoriteIds, exerciseIds),
+      masteredIds: knownIds(data?.masteredIds, exerciseIds),
     }
   } catch { return empty }
 }
 
-export function updateStudy(change: Partial<Study>) {
-  const next = { ...readStudy(), ...change }
+export function updateStudy(change: Partial<Study> | ((current: Study) => Partial<Study>)) {
+  const current = readStudy()
+  const next = { ...current, ...(typeof change === 'function' ? change(current) : change) }
   transient = next
   try { localStorage.setItem(key, JSON.stringify(next)) } catch { memoryOnly = true }
+  window.dispatchEvent(new Event(studyChanged))
   return next
+}
+
+export function toggleExercise(list: ExerciseList, id: string) {
+  updateStudy(current => {
+    const adding = !current[list].includes(id)
+    const change: Partial<Study> = { [list]: adding ? [...current[list], id] : current[list].filter(item => item !== id) }
+    if (list === 'mistakeIds' && adding) change.masteredIds = current.masteredIds.filter(item => item !== id)
+    return change
+  })
+}
+
+export function subscribeStudy(refresh: () => void) {
+  function storage(event: StorageEvent) {
+    if (event.key === key || event.key === null) refresh()
+  }
+  window.addEventListener(studyChanged, refresh)
+  window.addEventListener('storage', storage)
+  return () => {
+    window.removeEventListener(studyChanged, refresh)
+    window.removeEventListener('storage', storage)
+  }
+}
+
+export function exportStudy() {
+  return JSON.stringify({ format: 'happy-meow-study', version: 1, study: readStudy() }, null, 2)
+}
+
+export function importStudy(text: string) {
+  const file = JSON.parse(text)
+  if (file?.format !== 'happy-meow-study' || file.version !== 1 || !file.study) throw new Error('请选择快乐喵导出的第 1 版学习记录。')
+  const incoming = file.study
+  if (incoming.recent !== '' && !validPaths.has(incoming.recent)) throw new Error('最近学习的小节无效。')
+  const lists = ['completed', 'mistakeIds', 'favoriteIds', 'masteredIds'] as const
+  for (const list of lists) {
+    const valid = list === 'completed' ? validPaths : exerciseIds
+    if (!Array.isArray(incoming[list]) || !incoming[list].every((id: unknown) => typeof id === 'string' && valid.has(id))) {
+      throw new Error('备份中有缺失字段或本题库无法识别的记录。')
+    }
+  }
+  return updateStudy(current => {
+    const merged = { ...current, recent: current.recent || incoming.recent }
+    for (const list of lists) merged[list] = [...new Set<string>([...current[list], ...incoming[list]])]
+    return merged
+  })
 }

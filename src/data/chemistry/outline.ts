@@ -1,4 +1,5 @@
 import { chapter, sectionContent } from '../outline'
+import { conservationExercises } from './exercises'
 
 export const chemistry9a = [
   chapter(1, '走进化学世界', ['物质的变化和性质', '化学是一门以实验为基础的科学', '走进化学实验室']),
@@ -22,3 +23,7 @@ sectionContent(chemistry9a[4].sections[0], '原子种类和数目守恒', '化�
 sectionContent(chemistry9b[1].sections[2], '溶质质量分数', '用溶质质量除以溶液总质量，再写成百分数。', '把溶剂质量当分母', '先把溶质和溶剂质量相加。', '5 g 食盐完全溶于 95 g 水，所得溶液的溶质质量分数为 5%。')
 chemistry9a[2].sections[1].animationIds.push('atom')
 chemistry9a[4].sections[0].animationIds.push('conservation')
+
+chemistry9a[4].sections[0].exercises.push(...conservationExercises)
+chemistry9a[4].sections[0].examPoints.push({ title: '由守恒关系推断未知化学式', frequency: 4, method: '逐种元素清点两侧原子，注意化学计量数会乘到整个化学式。' })
+chemistry9a[4].sections[0].knowledge[0].tip = '只计算实际参加反应的质量，剩余反应物要扣除。'

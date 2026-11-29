@@ -1,4 +1,5 @@
 import { chapter, sectionContent } from '../outline'
+import { ohmExercises } from './exercises'
 
 export const physics8a = [
   chapter(1, '机械运动', ['长度和时间的测量', '运动的描述', '运动的快慢', '测量平均速度']),
@@ -34,3 +35,7 @@ sectionContent(physics8b[2].sections[0], '受力面积', '压力的作用效果�
 sectionContent(physics9[4].sections[1], '欧姆定律', '电流、电压和电阻应对应同一段导体、同一时刻。', '用总电压除以局部电阻', '先在电路图上标出所研究的那段导体。', '电阻为 10 Ω 的导体两端电压是 3 V，通过它的电流为 0.3 A。')
 physics8a[4].sections[2].animationIds.push('lens')
 physics9[4].sections[1].animationIds.push('circuit')
+
+physics9[4].sections[1].exercises.push(...ohmExercises)
+physics9[4].sections[1].examPoints.push({ title: '串联电路的电压分配', frequency: 4, method: '先用总电压与总电阻求电流，再乘所求元件的电阻。' })
+physics9[4].sections[1].knowledge[0].tip = '先圈出研究对象，让电压、电流、电阻对应同一段电路。'

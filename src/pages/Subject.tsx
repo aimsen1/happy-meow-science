@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { books } from '../data/books'
 import { subjects, subjectExamples } from '../data/subjects'
 import { bookPath, catalog } from '../lib/catalog'
-import { readStudy } from '../lib/study'
+import { useStudy } from '../hooks/useStudy'
 import { SubjectSketch } from '../components/SubjectSketch'
 import { FormulaText } from '../components/FormulaText'
 import { BookTree } from '../components/BookTree'
@@ -20,7 +20,7 @@ export function Subject() {
   useEffect(() => {
     if (bookId) document.getElementById('volume-' + bookId)?.scrollIntoView?.({ block: 'start' })
   }, [bookId])
-  const completed = readStudy().completed
+  const { completed } = useStudy()
   if (!subject || (bookId && !volumes.some(b => b.id === bookId))) return <NotFound/>
   return <><section className={'destination subject-card ' + subject.id}>
     <div className="card-top"><span className="english">{subject.english}</span><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/></div>
