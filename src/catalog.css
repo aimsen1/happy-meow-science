@@ -69,6 +69,7 @@ progress::-webkit-progress-value { background:var(--accent); }
 @media(max-width:860px) {
   .chapter-grid { grid-template-columns:1fr; }
   .chapter-sidebar { display:none; }
+  .directory-drawer { margin:0 auto 0 0; width:min(370px,90vw); height:100dvh; max-height:100dvh; border-radius:0 14px 14px 0; }
   .drawer-button { display:flex; margin-bottom:1rem; }
 }
 @media(max-width:650px) {

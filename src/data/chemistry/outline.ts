@@ -1,4 +1,6 @@
-import { chapter, sectionContent } from '../outline'
+import { addLessons, chapter, sectionContent } from '../outline'
+import { particleLessons } from './particles'
+import { equationLessons } from './equations'
 import { conservationExercises } from './exercises'
 
 export const chemistry9a = [
@@ -22,6 +24,8 @@ sectionContent(chemistry9a[2].sections[1], '核外电子与离子', '原子得�
 sectionContent(chemistry9a[4].sections[0], '原子种类和数目守恒', '化学反应中原子重新组合，参加反应的各物质质量总和等于生成物质量总和。', '漏算逸出的气体', '把离开容器的气体也计入生成物。', '电解水时，氢、氧原子的个数在反应前后分别相等。')
 sectionContent(chemistry9b[1].sections[2], '溶质质量分数', '用溶质质量除以溶液总质量，再写成百分数。', '把溶剂质量当分母', '先把溶质和溶剂质量相加。', '5 g 食盐完全溶于 95 g 水，所得溶液的溶质质量分数为 5%。')
 chemistry9a[2].sections[1].animationIds.push('atom')
+addLessons(chemistry9a[2], particleLessons)
+addLessons(chemistry9a[4], equationLessons)
 chemistry9a[4].sections[0].animationIds.push('conservation')
 
 chemistry9a[4].sections[0].exercises.push(...conservationExercises)

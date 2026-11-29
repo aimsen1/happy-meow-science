@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 
-export function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+export function Dialog({ title, children, close, drawer = false }: { title: string; children: ReactNode; close: () => void; drawer?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   useEffect(() => {
@@ -9,7 +9,7 @@ export function Dialog({ title, children, close }: { title: string; children: Re
     dialog.showModal()
     return () => dialog.close()
   }, [])
-  return <dialog ref={ref} className="catalog-dialog" aria-labelledby={titleId}
+  return <dialog ref={ref} className={'catalog-dialog' + (drawer ? ' directory-drawer' : '')} aria-labelledby={titleId}
     onCancel={event => { event.preventDefault(); close() }}
     onClick={event => { if (event.target === ref.current) close() }}>
     <div className="dialog-inner"><div className="section-heading"><h2 id={titleId}>{title}</h2>

@@ -1,4 +1,6 @@
-import { chapter, sectionContent } from '../outline'
+import { addLessons, chapter, sectionContent } from '../outline'
+import { lensLessons } from './lenses'
+import { ohmLessons } from './ohm'
 import { ohmExercises } from './exercises'
 
 export const physics8a = [
@@ -34,6 +36,8 @@ sectionContent(physics8a[4].sections[2], '物距与焦距', '物体到凸透镜�
 sectionContent(physics8b[2].sections[0], '受力面积', '压力的作用效果与压力大小和受力面积都有关。', '把整个底面积当成受力面积', '找两物体实际接触、传递压力的部分。', '同一块砖平放比竖放时受力面积大，对地面的压强小。')
 sectionContent(physics9[4].sections[1], '欧姆定律', '电流、电压和电阻应对应同一段导体、同一时刻。', '用总电压除以局部电阻', '先在电路图上标出所研究的那段导体。', '电阻为 10 Ω 的导体两端电压是 3 V，通过它的电流为 0.3 A。')
 physics8a[4].sections[2].animationIds.push('lens')
+addLessons(physics8a[4], lensLessons)
+addLessons(physics9[4], ohmLessons)
 physics9[4].sections[1].animationIds.push('circuit')
 
 physics9[4].sections[1].exercises.push(...ohmExercises)

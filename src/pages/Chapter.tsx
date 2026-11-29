@@ -23,6 +23,7 @@ export function ChapterPage() {
   useEffect(() => { if (path) updateStudy({ recent: path }) }, [path])
   if (!book || !chapter || !section) return <NotFound/>
   const done = study.completed.includes(path)
+  const chapterDone = chapter.sections.every(s => study.completed.includes(sectionPath(book,chapter,s)))
   const subject = subjects.find(s => s.id === book.subject)!
   const directory = <BookTree book={book} completed={study.completed} current={path} onFollow={() => setDrawer(false)}/>
   return <><div className="breadcrumbs"><Link to={'/subject/'+subject.id}>{subject.name}</Link> / <Link to={bookPath(book)}>{book.title}</Link> / {chapter.title}</div>
@@ -31,9 +32,10 @@ export function ChapterPage() {
         <small className="muted">{book.edition} · 第 {chapter.number} {book.subject === 'chemistry' ? '单元' : '章'}</small><h1>{chapter.title}</h1>
         <div className="section-tabs" aria-label="本章小节">{chapter.sections.map(s => <Link key={s.id} to={sectionPath(book,chapter,s)} aria-current={s === section ? 'page' : undefined}>{s.title}</Link>)}</div>
         <h2>{section.title}</h2>
-        <ChapterModules key={path} section={section} study={study} bookUrl={bookPath(book)}/>
+        <ChapterModules key={path} section={section} chapter={chapter} study={study} bookUrl={bookPath(book)}/>
         <button className="btn-outline complete" aria-pressed={done} onClick={() => {
           updateStudy(({ completed }) => ({ completed: completed.includes(path) ? completed.filter(key => key !== path) : [...completed, path] }))
         }}>{done ? '已学完 · 撤销' : '标记本节已学完'}</button>
-      </article></div>{drawer && <Dialog title="分册目录" close={() => setDrawer(false)}>{directory}</Dialog>}</>
+        {chapterDone && <p className="chapter-badge" role="status"><img src={import.meta.env.BASE_URL+'cat.svg'} width="30" height="30" alt=""/>本章全部小节已学完，喵！</p>}
+      </article></div>{drawer && <Dialog drawer title="分册目录" close={() => setDrawer(false)}>{directory}</Dialog>}</>
 }

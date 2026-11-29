@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import type { Section } from '../types/curriculum'
+import type { Chapter, Section } from '../types/curriculum'
 import type { Study } from '../lib/study'
 import { Experiment } from './animations/Experiment'
 import { isAnimation } from './animations/registry'
@@ -12,20 +12,25 @@ const tabs = [
   { id: 'practice', name: '分层习题' }, { id: 'animations', name: '本节动画' },
 ]
 
-function Practice({ section, study }: { section: Section; study: Study }) {
+function Practice({ section, chapter, study }: { section: Section; chapter: Chapter; study: Study }) {
   const [difficulty, setDifficulty] = useState('')
   const [featured, setFeatured] = useState(false)
-  const questions = section.exercises.filter(q => (!difficulty || q.difficulty === difficulty) && (!featured || q.featured))
-  if (!section.exercises.length) return <p className="module-empty">本节暂未收录习题。</p>
-  return <><div className="practice-filters"><DifficultyFilter value={difficulty} change={setDifficulty}/>
+  const [whole, setWhole] = useState(false)
+  const chapterQuestions = chapter.sections.flatMap(s=>s.exercises)
+  const source = whole ? chapterQuestions : section.exercises
+  const questions = source.filter(q => (!difficulty || q.difficulty === difficulty) && (!featured || q.featured))
+  if (!chapterQuestions.length) return <p className="module-empty">本章暂未收录习题。</p>
+  return <><div className="practice-filters"><label>范围<select value={whole?'chapter':'section'} onChange={e=>setWhole(e.target.value==='chapter')}>
+    <option value="section">本节（{section.exercises.length}）</option><option value="chapter">全章（{chapterQuestions.length}）</option></select></label>
+    <DifficultyFilter value={difficulty} change={setDifficulty}/>
     <label className="check-filter"><input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)}/>只看重点习题</label>
     <small aria-live="polite">共 {questions.length} 道</small></div>
     {questions.map(q => <ExerciseCard key={q.id} question={q} study={study}/>)}
-    {!questions.length && <p className="module-empty">没有符合筛选条件的题目。<button className="text-link" onClick={() => {setDifficulty(''); setFeatured(false)}}>清除筛选</button></p>}
+    {!source.length ? <p className="module-empty">本节暂未收录习题，可切换至全章练习。</p> : !questions.length && <p className="module-empty">没有符合筛选条件的题目。<button className="text-link" onClick={() => {setDifficulty(''); setFeatured(false)}}>清除筛选</button></p>}
   </>
 }
 
-export function ChapterModules({ section, study, bookUrl }: { section: Section; study: Study; bookUrl: string }) {
+export function ChapterModules({ section, chapter, study, bookUrl }: { section: Section; chapter: Chapter; study: Study; bookUrl: string }) {
   const [params, setParams] = useSearchParams()
   const tab = tabs.find(tab => tab.id === params.get('tab')) ?? tabs[0]
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
@@ -53,7 +58,7 @@ export function ChapterModules({ section, study, bookUrl }: { section: Section; 
       {tab.id === 'pitfalls' && (section.pitfalls.length ? section.pitfalls.map(p => <dl className="pitfall" key={p.cause}>
         <dt>常见错因</dt><dd><FormulaText>{p.cause}</FormulaText></dd><dt>避坑指南</dt><dd><FormulaText>{p.guide}</FormulaText></dd>
         <dt>典型例题</dt><dd><FormulaText>{p.example}</FormulaText></dd></dl>) : <p className="module-empty">本节暂未收录易错题型。</p>)}
-      {tab.id === 'practice' && <Practice section={section} study={study}/>}
+      {tab.id === 'practice' && <Practice section={section} chapter={chapter} study={study}/>}
       {tab.id === 'animations' && (section.animationIds.length ? section.animationIds.filter(isAnimation).map(id=><Experiment key={id} id={id}/>) : <p className="module-empty">本节暂无关联动画。</p>)}
     </section></>
 }

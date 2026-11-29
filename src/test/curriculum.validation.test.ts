@@ -4,8 +4,46 @@ import { join } from 'node:path'
 import { books } from '../data/books'
 import { validateCurriculum } from '../lib/validateCurriculum'
 import type { Difficulty, Exercise } from '../types/curriculum'
+import { featuredChapters } from '../data/featured'
+import katex from 'katex'
+import 'katex/contrib/mhchem'
 
 describe('教材数据校验', () => {
+  it('三科各有至少两章完整样板，逐章检查三档习题与教学内容', () => {
+    const totals = { math:0, physics:0, chemistry:0 }
+    const seen = new Set<string>()
+    for (const ref of featuredChapters) {
+      const book = books.find(b => b.id === ref.bookId)!
+      const chapter = book.chapters.find(ch => ch.id === ref.chapterId)!
+      const key = book.id + '/' + chapter.id
+      expect(seen.has(key)).toBe(false)
+      seen.add(key)
+      totals[book.subject]++
+      for (const section of chapter.sections) expect(section.knowledge.length, section.title).toBeGreaterThanOrEqual(2)
+      expect(chapter.sections.flatMap(s=>s.examPoints).length, key).toBeGreaterThanOrEqual(3)
+      expect(chapter.sections.flatMap(s=>s.pitfalls).length, key).toBeGreaterThanOrEqual(2)
+      const questions = chapter.sections.flatMap(s=>s.exercises)
+      for (const level of ['easy','medium','hard']) expect(questions.filter(q=>q.difficulty===level).length,key).toBeGreaterThanOrEqual(3)
+      expect(questions.some(q=>q.featured)).toBe(true)
+    }
+    for (const count of Object.values(totals)) expect(count).toBeGreaterThanOrEqual(2)
+  })
+  it('实际题干、知识点、答案和解析中的公式均可由 KaTeX 与 mhchem 渲染', () => {
+    for (const section of books.flatMap(b=>b.chapters.flatMap(c=>c.sections))) {
+      const texts = [
+        ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '']),
+        ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),
+        ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps]),
+      ]
+      for (const text of texts) {
+        const formulas = text.match(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g) ?? []
+        for (const formula of formulas) {
+          const n = formula.startsWith('$$') ? 2 : 1
+          expect(()=>katex.renderToString(formula.slice(n,-n),{throwOnError:true,strict:'error'}),formula).not.toThrow()
+        }
+      }
+    }
+  })
   it('每册教材使用独立的官方阅读页与备用详情页', () => {
     const pepBooks = books.filter(b => b.edition.startsWith('人教版'))
     const readers = pepBooks.map(b => b.textbook.officialUrl)

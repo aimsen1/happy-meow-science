@@ -1,4 +1,6 @@
-import { chapter, sectionContent } from '../outline'
+import { addLessons, chapter, sectionContent } from '../outline'
+import { pythagorasLessons } from './pythagoras'
+import { quadraticLessons } from './quadratic'
 import { absoluteExercises, pythagorasExercises } from './exercises'
 
 export const math7a = [
@@ -50,6 +52,8 @@ sectionContent(math8b[1].sections[0], '直角边与斜边', '直角三角形两�
 sectionContent(math9a[1].sections[0], '顶点式与对称轴', '当 $a≠0$ 时，$y=a(x-h)^2+k$ 的顶点为 $(h,k)$。', '顶点横坐标符号看反', '让平方项里的括号等于零，再读出横坐标。', '$y=(x+2)^2-1$ 的对称轴为 $x=-2$。')
 sectionContent(math9b[0].sections[0], '反比例关系', '反比例函数中，自变量与函数值的积是非零常数。', '把两个分支连成一条曲线', '自变量不能取零，应分支描点。', '$y=6/x$ 的图象分布在第一、第三象限。')
 math8b[1].sections[0].animationIds.push('pythagoras')
+addLessons(math8b[1], pythagorasLessons)
+addLessons(math9a[1], quadraticLessons)
 math9a[1].sections[0].animationIds.push('parabola')
 
 math7a[0].sections[1].exercises.push(...absoluteExercises)

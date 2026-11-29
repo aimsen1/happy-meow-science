@@ -4,7 +4,8 @@ import { subjects } from '../data/subjects'
 import { StudyIllustration } from '../components/StudyIllustration'
 import { SubjectSketch } from '../components/SubjectSketch'
 import { books } from '../data/books'
-import { catalog } from '../lib/catalog'
+import { catalog, chapterPath } from '../lib/catalog'
+import { featuredChapters } from '../data/featured'
 import { useStudy } from '../hooks/useStudy'
 import { ExperimentPreviews } from '../components/ExperimentPreviews'
 
@@ -36,5 +37,13 @@ export function Home() {
     <div className="quick-grid"><Link to="/animations"><span className="quick-icon"><FlaskConical/></span><div><h3>动画实验室</h3><p>用图像与实验理解抽象概念</p></div></Link>
     <Link to="/mistakes"><span className="quick-icon amber"><BookOpen/></span><div><h3>我的错题本</h3><p>{pending} 道待复习错题</p></div></Link></div>
     <ExperimentPreviews/>
+    <section className="featured-chapters"><h2>精选章节</h2><div className="subject-grid">{featuredChapters.map(ref=>{
+      const book=books.find(b=>b.id===ref.bookId)!
+      const chapter=book.chapters.find(c=>c.id===ref.chapterId)!
+      return <Link key={book.id+chapter.id} to={chapterPath(book,chapter)} className="book-volume">
+        <small>{subjects.find(s=>s.id===book.subject)?.name} · {book.title}</small><h3>{chapter.title}</h3>
+        <span>{chapter.sections.length} 节 · {chapter.sections.reduce((n,s)=>n+s.exercises.length,0)} 道分层习题</span>
+      </Link>
+    })}</div></section>
   </>
 }
