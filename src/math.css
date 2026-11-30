@@ -17,7 +17,7 @@
   --fig-wash: #223a52;
   --fig-shade: #264a49;
 }
-.math-figure svg { display:block; width:min(100%, 520px); height:auto; margin:auto; fill:none; stroke:var(--fig-line); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+.math-figure svg[role="img"] { display:block; width:min(100%, 520px); height:auto; margin:auto; fill:none; stroke:var(--fig-line); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
 .math-figure text { font:14px system-ui,sans-serif; text-anchor:middle; fill:var(--ink); stroke:none; }
 .math-figure .fig-fill { fill:var(--fig-wash); }
 .math-figure .fig-shade { fill:var(--fig-shade); }
@@ -34,3 +34,25 @@
 .guided-example details p,.guided-example ol { margin:.5rem 0; }
 .guided-example ol { list-style:decimal; padding-inline-start:1.6rem; }
 .guided-example button { margin-top:.75rem; }
+.concept-card { padding:clamp(.8rem,2.4vw,1.35rem); border:1px solid var(--border); border-radius:12px; margin:1rem 0; }
+.concept-card h3 { font-size:1.11rem; margin:0 0 .45rem; }
+.concept-card > p { margin:.55rem 0; overflow-wrap:anywhere; }
+.concept-definition { color:var(--ink); font-weight:650; }
+.concept-card .math-figure { margin:.9rem 0; }
+.concept-card .reading.tip { margin:.85rem 0 0; }
+.concept-card .reading.tip p { margin:0; }
+.figure-zoom { display:flex; align-items:center; justify-content:center; gap:.35rem; margin:.6rem auto 0; font-size:.86rem; }
+.figure-zoom-view { overflow:auto; }
+.figure-zoom-view svg[role="img"] { width:100%; min-width:32rem; }
+.math-figure .chem-water { fill:#bbdcec; }
+.math-figure .chem-blue { fill:#92bde7; }
+.math-figure .chem-red { fill:#f1b7af; }
+.math-figure .chem-green { fill:#addcc8; }
+.math-figure .chem-gold { fill:#f4d398; }
+.math-figure .chem-mineral { fill:#c9ccd3; }
+.dark .math-figure .chem-water { fill:#2b5266; }
+.dark .math-figure .chem-blue { fill:#244d7b; }
+.dark .math-figure .chem-red { fill:#793d3d; }
+.dark .math-figure .chem-green { fill:#275a45; }
+.dark .math-figure .chem-gold { fill:#654a25; }
+.dark .math-figure .chem-mineral { fill:#4b505c; }

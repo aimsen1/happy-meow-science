@@ -5,7 +5,14 @@ export type Difficulty = 'easy' | 'medium' | 'hard'
 export interface KnowledgePoint {
   title: string
   explanation: string
+  details?: string[]
+  figure?: SectionFigure
   tip?: string
+}
+
+export interface KnowledgeCheck {
+  question: string
+  answer: string
 }
 
 export interface Pitfall {
@@ -46,6 +53,7 @@ export interface Section {
   exercises: Exercise[]
   animationIds: string[]
   figure?: SectionFigure
+  knowledgeCheck?: KnowledgeCheck
   workedExample?: WorkedExample
 }
 

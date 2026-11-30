@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Maximize2 } from 'lucide-react'
 import { FormulaText } from './FormulaText'
+import { Dialog } from './Dialog'
 import type { SectionFigure } from '../types/curriculum'
 import { cubeNets, faceLabels } from '../data/math/cubeNets'
 import { physicsFigures } from './PhysicsFigures'
@@ -134,9 +136,22 @@ export const lessonFigures = {
   ...Object.fromEntries(Object.entries(chemistryFigures).map(([id, drawing]) => ['chemistry-'+id, drawing])),
 }
 
-export function MathFigure({ figure }: { figure: SectionFigure }) {
-  return <figure className="math-figure">
-    <svg viewBox="0 0 384 184" role="img" aria-label={figure.caption}>{lessonFigures[figure.id]}</svg>
-    <figcaption><FormulaText>{figure.caption}</FormulaText></figcaption>
-  </figure>
+export function MathFigure({ figure, zoomTitle }: { figure: SectionFigure; zoomTitle?: string }) {
+  const [zoomed,setZoomed] = useState(false)
+  const drawing = <svg viewBox="0 0 384 184" role="img" aria-label={figure.caption}>{lessonFigures[figure.id]}</svg>
+  return <>
+    <figure className="math-figure">
+      {drawing}
+      <figcaption><FormulaText>{figure.caption}</FormulaText></figcaption>
+      {zoomTitle && <button className="figure-zoom text-link" onClick={()=>setZoomed(true)} aria-label={'放大图解：'+zoomTitle}>
+        <Maximize2 size={15} aria-hidden="true"/>放大图解
+      </button>}
+    </figure>
+    {zoomed && zoomTitle && <Dialog title={zoomTitle+' · 图解'} close={()=>setZoomed(false)}>
+      <figure className="math-figure">
+        <div className="figure-zoom-view" role="region" aria-label="放大后的图解，可横向滚动" tabIndex={0}>{drawing}</div>
+        <figcaption><FormulaText>{figure.caption}</FormulaText></figcaption>
+      </figure>
+    </Dialog>}
+  </>
 }

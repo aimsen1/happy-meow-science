@@ -9,7 +9,7 @@ export const sectionPath = (book: Book, chapter: Chapter, section: Section) => c
 export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => chapter.sections.map((section, index) => {
   const subjectName = subjects.find(subject => subject.id === book.subject)!.name
   const label = subjectName + ' · ' + book.title + ' · ' + chapter.title
-  const content = [section.title, chapter.title, subjectName, book.title, ...section.knowledge.flatMap(k => [k.title, k.explanation, k.tip ?? '']),
+  const content = [section.title, chapter.title, subjectName, book.title, ...section.knowledge.flatMap(k => [k.title, k.explanation, k.tip ?? '', ...(k.details ?? []), k.figure?.caption ?? '']),
     ...section.pitfalls.flatMap(p => [p.cause, p.guide, p.example]), ...section.examPoints.map(p => p.title), ...section.exercises.flatMap(q => q.tags)].join(' ')
   return { book, chapter, section, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }
 })))
@@ -29,7 +29,7 @@ export function searchCatalog(query: string) {
       if (!matches(section.title) && !matches(row.chapter.title)) {
         if (section.pitfalls.some(p => matches(p.cause + p.guide + p.example))) path += '&tab=pitfalls'
         else if (section.examPoints.some(p => matches(p.title))) path += '&tab=exams'
-        else if (section.exercises.some(q => q.tags.some(matches)) && !section.knowledge.some(k => matches(k.title+k.explanation))) path += '&tab=practice'
+        else if (section.exercises.some(q => q.tags.some(matches)) && !section.knowledge.some(k => matches([k.title,k.explanation,...(k.details ?? [])].join(' ')))) path += '&tab=practice'
       }
       return { ...row, path }
     })

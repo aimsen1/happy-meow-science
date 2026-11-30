@@ -72,6 +72,26 @@ describe('教材数据校验', () => {
       }
     }
   })
+  it('化学 42 个课时都配有五项精讲、至少两张不同图和一道自检', () => {
+    const sections = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))
+    let figures = 0
+    for (const section of sections) {
+      expect(section.knowledge.length,section.title).toBeGreaterThanOrEqual(5)
+      expect(section.knowledgeCheck?.question,section.title).toBeTruthy()
+      expect(section.knowledgeCheck?.answer,section.title).toBeTruthy()
+      const ids = new Set<string>()
+      for (const point of section.knowledge) {
+        expect(point.details?.length,point.title).toBeGreaterThanOrEqual(2)
+        if (!point.figure) continue
+        expect(Object.hasOwn(lessonFigures,point.figure.id),point.title).toBe(true)
+        expect(point.figure.caption.trim(),point.title).toBeTruthy()
+        ids.add(point.figure.id)
+        figures++
+      }
+      expect(ids.size,section.title).toBeGreaterThanOrEqual(2)
+    }
+    expect(figures).toBeGreaterThanOrEqual(90)
+  })
   it('数学六册每一节均有知识、联想、考点、易错辨析与原创练习', () => {
     const volumes = books.filter(book => book.subject === 'math')
     expect(volumes).toHaveLength(6)
@@ -128,7 +148,8 @@ describe('教材数据校验', () => {
       const texts = [
         ...(example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
         section.figure?.caption ?? '',
-        ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '']),
+        section.knowledgeCheck?.question ?? '', section.knowledgeCheck?.answer ?? '',
+        ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '',...(k.details ?? []),k.figure?.caption ?? '']),
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),
         ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps,q.figure?.caption ?? '']),
       ]

@@ -47,6 +47,7 @@ Vite 使用相对资源基址 `./`。章节链接以 `#/subject/…` 开头，�
 - 首页可按章节、知识点或易错点搜索，也可继续上次学习。在章节内切换小节及五个学习模块，手机通过“打开分册目录”导航。
 - 分层习题可按本节或全章、题型、难度、重点或未掌握状态筛选，也可搜索题干与知识点。选择题可以核对正误再决定是否展开解析；填空题与解答题可暂存本轮草稿。
 - 化学主页可进入“化学与生活”“趣味化学”“化学科学史”。三组共 12 篇图解，带思考题及课时入口，趣味主题也可进入对应模拟实验。
+- 化学 42 个课时各有 5 项概念精讲和 1 道自检。粒子模型、实验装置、对照表和曲线共插图 91 次，可点击放大。概念正文与图注均可用全站搜索查找。
 - 在错题本中切换错题、收藏夹、已掌握，按学科、年级、难度重练。批量移出只影响当前筛选下已掌握的错题。章节完成度由“标记本节已学完”记录。
 - 数据保存在本浏览器、本站点来源的 localStorage 中。更换设备、浏览器或清除站点数据前，可在错题本导出 JSON。导入会先检查格式、版本和引用，再合并去重；已有的最近学习位置优先保留。
 
@@ -55,7 +56,7 @@ Vite 使用相对资源基址 `./`。章节链接以 `#/subject/…` 开头，�
 `src/types/curriculum.ts` 定义 Book、Chapter、Section、Exercise 等接口。分册元数据在 `src/data/books.ts`，三科的 `outline.ts` 负责章、节顺序，独立课时文件保存内容。每个小节有知识点、考点、易错题型、习题、关联实验五组数据。
 
 1. 在相应学科的分册数组中用 `chapter(章序, 章名, 小节标题数组)` 创建新章。章号形成 `ch-N`，节号为 `s-N`；向既有目录中间插节、调序时请保留原小节 ID，已有深链和学习记录使用这些 ID。
-2. 使用 `addLessons(对应章节, lessons)` 补充指定小节，保留该小节已收录的内容。物理和化学的完整课时见各自目录下的 `grade*.ts`，通过 `src/data/subjectLessons.ts` 挂载。化学教材实验活动在 `activities.ts`，拓展内容在 `explore.ts`。
+2. 使用 `addLessons(对应章节, lessons)` 补充指定小节。物理课时和化学例题、习题见各自目录下的 `grade*.ts`，通过 `src/data/subjectLessons.ts` 挂载；化学精讲正文、自检和插图引用见 `src/data/chemistry/guide*.ts`。化学实验活动的基础配置在 `activities.ts`，拓展内容在 `explore.ts`。
 3. 习题 ID 在全站唯一。题型可选 `choice`、`fill`、`solution`，难度可选 `easy`、`medium`、`hard`。选择题提供选项和从 0 开始的 `correctOption`；所有题都要给答案、分步解析与考查标签。各学科的 `reviewSets.ts` 收录综合复习题，`quantitativePractice.ts` 收录按同一模型参数推导答案的变式题。
 4. 新版本使用独立分册 ID、版本说明和精准教材链接；保持 URL 中书、章、节与同一版本对应。完整样板章节可加入 `src/data/featured.ts`。执行验收命令后提交。
 
@@ -106,4 +107,4 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 题库共 1202 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。数学基础讲解见 `src/data/math/grade*.ts`，跟做例题见同目录的 `extend*.ts`，第四章折叠专题见 `geometryBasics.ts`。考点星级是本站编写者的复习参考。
 
-化学课题及实验活动顺序参照人民教育出版社目录。[九年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250692.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250711.shtml)
+化学课题及实验活动顺序参照人民教育出版社目录，溶解与粒子图参考美国化学会的中学化学教学资源。[九年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250692.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250711.shtml) · [美国化学会中学化学资源](https://www.acs.org/middleschoolchemistry/downloads.html)

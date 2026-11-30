@@ -1,4 +1,9 @@
 import type { ReactNode } from 'react'
+import { foundingChemistryFigures } from './chemistryFigures/Foundations'
+import { waterAndEquationFigures } from './chemistryFigures/WaterAndEquations'
+import { materialChemistryFigures } from './chemistryFigures/Materials'
+import { solutionChemistryFigures } from './chemistryFigures/Solutions'
+import { lifeChemistryFigures } from './chemistryFigures/Life'
 
 const label = (x: number, y: number, text: string) => <text x={x} y={y}>{text}</text>
 const line = (d: string, className?: string) => <path d={d} className={className}/>
@@ -22,6 +27,11 @@ const ions = [[29,58],[97,72],[37,100],[85,110],[146,105],[142,64],[182,87]]
 const color = ['#aa475e','#9773c5','#3973a6','#368676']
 
 export const chemistryFigures: Record<string, ReactNode> = {
+  ...foundingChemistryFigures,
+  ...waterAndEquationFigures,
+  ...materialChemistryFigures,
+  ...solutionChemistryFigures,
+  ...lifeChemistryFigures,
   changes: <>{steps('变化前','比较物质','变化后')}{label(191,139,'状态或形状改变？是否有新物质？')}</>,
   evidence: <>{steps('提出问题','对照实验','记录现象','证据解释')}{label(192,144,'每次只改变要检验的条件')}</>,
   'lab-tools': <>{rect(160,25,70,130)}

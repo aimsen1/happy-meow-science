@@ -7,6 +7,12 @@ import { lessons as intro } from './grade9aIntro'
 import { lessons as materials } from './grade9aMaterials'
 import { lessons as applications } from './grade9b'
 import { lessons as activities } from './activities'
+import { applyChemistryGuides } from './guide'
+import { guides as introGuides } from './guideIntro'
+import { guides as waterGuides } from './guideWater'
+import { guides as carbonGuides } from './guideCarbon'
+import { guides as solutionGuides } from './guideSolution'
+import { guides as lifeGuides } from './guideLife'
 
 export const chemistry9a = [
   chapter(1, '走进化学世界', ['物质的变化和性质', '化学是一门以实验为基础的科学', '走进化学实验室']),
@@ -43,6 +49,9 @@ for (const chapters of [chemistry9a, chemistry9b]) {
     ch.number, [...curriculum[ch.number as keyof typeof curriculum], ...(activities[ch.number as keyof typeof activities] ?? [])],
   ])))
 }
+applyChemistryGuides([...chemistry9a,...chemistry9b], {
+  ...introGuides, ...waterGuides, ...carbonGuides, ...solutionGuides, ...lifeGuides,
+})
 chemistry9a[2].sections[0].animationIds.push('atom')
 chemistry9a[3].sections[2].animationIds.push('conservation')
 chemistry9a[4].sections[1].animationIds.push('conservation')

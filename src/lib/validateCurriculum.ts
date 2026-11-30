@@ -25,7 +25,12 @@ export function validateCurriculum(books: Book[]): string[] {
         const sp = id(cp, s.id)
         if (!nonempty(s.title)) errors.push(sp + ' 缺少小节名称')
         if (s.animationIds.some(a => !Object.hasOwn(animationTopics, a))) errors.push(sp + ' 未知动画 ID')
-        if (s.knowledge.some(k => !nonempty(k.title) || !nonempty(k.explanation))) errors.push(sp + ' 知识点不完整')
+        if (s.knowledge.some(k => !nonempty(k.title) || !nonempty(k.explanation)
+          || (k.details !== undefined && !textList(k.details))
+          || (k.figure && ![k.figure.id,k.figure.caption].every(nonempty)))) errors.push(sp + ' 知识点不完整')
+        if (s.knowledgeCheck && ![s.knowledgeCheck.question,s.knowledgeCheck.answer].every(nonempty)) {
+          errors.push(sp + ' 知识自检不完整')
+        }
         if (s.examPoints.some(p => !nonempty(p.title) || ![1,2,3,4,5].includes(p.frequency) || !nonempty(p.method))) errors.push(sp + ' 考点不完整')
         if (s.pitfalls.some(p => ![p.cause,p.guide,p.example].every(nonempty))) errors.push(sp + ' 易错题型不完整')
         for (const q of s.exercises) {

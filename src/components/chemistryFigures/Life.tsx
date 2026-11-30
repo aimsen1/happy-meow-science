@@ -1,0 +1,87 @@
+import type { ReactNode } from 'react'
+import { arrow, atom, box, colorBox, cup, ink, row, text } from './shared'
+
+const chain = (x:number,y:number) => ink('M'+x+' '+y+'l18 11 18-11 18 11 18-11 18 11 18-11 18 11','fig-accent')
+
+export const lifeChemistryFigures: Record<string,ReactNode> = {
+  'salt-types': <>
+    {row([['名称','化学式','常见场景'],['食盐主要成分','NaCl','调味、工业'],['碳酸钠','Na₂CO₃','玻璃生产'],['碳酸氢钠','NaHCO₃','部分食品膨松'],['碳酸钙','CaCO₃','石灰石主要成分']],[128,84,147],20,29)}
+  </>,
+  precipitation: <>
+    {cup(26,39,119,97,.78)}{cup(237,39,120,97,.78)}
+    {atom(44,82,13,'blue','Ca²⁺')}{atom(106,78,15,'red','CO₃²⁻')}
+    {atom(64,113,13,'green','Cl⁻')}{atom(124,110,13,'gold','Na⁺')}
+    {arrow(153,87,230,87)}
+    {atom(260,76,13,'green','Cl⁻')}{atom(333,77,13,'gold','Na⁺')}
+    {colorBox(251,109,91,20,'mineral')}{text(297,124,'CaCO₃ ↓')}
+    {text(87,162,'混合时离子在水中')}{text(296,162,'生成碳酸钙沉淀')}
+  </>,
+  'fertilizer-label': <>
+    <path d="M141 37h103l-9 18 26 64q5 20-12 23H134q-17-3-12-23l26-64z" className="chem-shape chem-green"/>
+    {ink('M147 54h89','fig-accent')}{box(142,72,99,53)}{text(192,91,'氮 · 20%')}{text(192,111,'用量 300 g')}
+    {arrow(126,99,91,99)}{arrow(255,99,297,99)}{text(66,89,'先确认是')}{text(66,120,'哪项养分')}
+    {text(330,91,'300 × 20%')}{text(330,119,'含氮 60 g')}
+    {text(192,170,'标签上的数值要和基准质量一起读')}
+  </>,
+  'nutrient-path': <>
+    {ink('M31 112h142m-110 0V65m0 17-17-15m17 4 22-20m40 61V72m0 11-19-21m19 10 17-14','fig-accent')}
+    <path d="M31 112h142v21H31z" className="chem-shape chem-mineral"/>
+    {arrow(88,125,88,94)}{arrow(149,119,208,128)}
+    <path d="M216 114q30-17 61 0t68 0v27H216z" className="chem-shape chem-water"/>
+    {[243,270,314].map((x,i)=><g key={x}>{atom(x,123+(i%2)*4,5,'green')}</g>)}
+    {text(86,34,'部分养分供作物吸收')}{text(183,109,'径流')}{text(283,165,'多余养分可能进入水体')}
+  </>,
+  'salt-separation': <>
+    {cup(30,50,64,63,.57)}{atom(44,102,5,'mineral')}{atom(67,105,6,'mineral')}
+    {arrow(106,82,146,82)}
+    {ink('M151 48h72l-27 44v15h-13V92z','fig-fill')}
+    {ink('M159 57h56l-28 31z','fig-accent')}{atom(186,73,4,'mineral')}
+    {cup(159,112,63,29,.4)}
+    {arrow(231,82,270,82)}
+    {ink('M277 89h79q-4 21-19 27h-39q-15-6-21-27','fig-fill')}
+    {colorBox(297,96,40,11,'gold')}{arrow(307,80,307,60)}{arrow(326,80,326,55)}
+    {text(62,151,'溶解可溶盐')}{text(191,159,'过滤除泥沙')}{text(318,151,'蒸发回收盐')}
+  </>,
+  'recovery-bars': <>
+    {colorBox(37,42,307,30,'mineral')}{text(191,62,'6.0 g 粗盐')}
+    {colorBox(37,83,256,30,'blue')}{text(165,103,'理论含盐 5.0 g')}
+    {colorBox(37,124,205,30,'green')}{text(138,144,'回收食盐 4.0 g')}
+    {text(192,176,'盐回收率 = 4.0 ÷ 5.0 = 80%')}
+  </>,
+  'food-nutrients': <>
+    <circle cx="101" cy="87" r="62" className="fig-fill"/>
+    <circle cx="101" cy="87" r="51" className="chem-shape chem-green"/>
+    {ink('M53 73h96m-47-38v38','fig-accent')}
+    {text(78,62,'糖类')}{text(123,62,'油脂')}{text(102,101,'蛋白质')}{text(101,125,'都可供能')}
+    {box(194,31,154,38)}{box(194,75,154,38)}{box(194,119,154,38)}
+    {text(271,55,'维生素 · 参与调节')}{text(271,99,'无机盐 · 各有功能')}{text(271,143,'水 · 组成与介质')}
+    {text(191,177,'同一类还可有多种功能')}
+  </>,
+  'food-label': <>
+    {row([['项目','每 100 g','一份 25 g'],['钠','360 mg','90 mg'],['示例换算','× 25 ÷ 100','实际含量']],[105,105,126],36,35)}
+    {text(192,167,'统一基准再乘实际份量')}
+  </>,
+  'elements-health': <>
+    {ink('M37 99q-18-14-3-22 9-6 18 5l42-22q-1-15 11-14 16 2 7 19 7 15-8 17-6 0-11-5l-40 23q1 15-12 14-10-3-4-15z','fig-fill')}
+    <ellipse cx="192" cy="82" rx="34" ry="23" className="chem-shape chem-red"/>
+    <ellipse cx="192" cy="82" rx="17" ry="9" className="fig-fill"/>
+    <path d="M309 67q-15-29-30-7-8 21 11 38 10 8 19-5 9 13 19 5 19-17 11-38-15-22-30 7z" className="chem-shape chem-gold"/>
+    {text(70,143,'Ca · 骨骼')}{text(192,143,'Fe · 血红蛋白')}{text(309,143,'I · 甲状腺')}
+    {text(192,173,'元素名称说明组成，不表示金属单质')}
+  </>,
+  'polymer-chains': <>
+    {box(18,37,154,96)}{box(211,37,155,96)}
+    {chain(30,58)}{chain(30,88)}{chain(30,112)}
+    {chain(226,58)}{chain(226,88)}{chain(226,112)}
+    {ink('M262 59v29m54 1v23m-72-13v23m54-52v31','fig-second')}
+    {text(95,164,'链可较容易相对滑动')}{text(289,164,'交联使整体流动受约束')}
+  </>,
+  'materials-cycle': <>
+    {box(26,68,89,47)}{text(70,97,'制造')}
+    {box(149,68,88,47,'fig-shade')}{text(193,97,'使用')}
+    {box(269,68,90,47)}{text(314,97,'回收或处置')}
+    {arrow(120,92,144,92)}{arrow(242,92,264,92)}
+    {ink('M170 64q23-47 47 0m-9-6 9 6-1-10','fig-accent')}{text(193,28,'复用')}
+    {ink('M312 121q-99 83-241 19m11 1-11-1 6 8','fig-second')}{text(198,177,'合适材料可进入再加工')}
+  </>,
+}

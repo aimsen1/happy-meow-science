@@ -92,12 +92,20 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
       }}>{item.name}</button>)}</div>
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
-        {section.figure && <MathFigure figure={section.figure}/>}
+        {section.figure && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}
         {section.animationIds.some(isAnimation) && <div className="chapter-animation-link">
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
         </div>}
-        {section.knowledge.map(k => <div className="reading" key={k.title}><h3>{k.title}</h3>
-          <FormulaText>{k.explanation}</FormulaText>{k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
+        {section.knowledge.map(k => <div className={'reading'+(k.details?' concept-card':'')} key={k.title}><h3>{k.title}</h3>
+          <p className={k.details?'concept-definition':undefined}><FormulaText>{k.explanation}</FormulaText></p>
+          {k.figure && <MathFigure figure={k.figure} zoomTitle={k.title}/>}
+          {k.details?.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>)}
+          {k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
+        {section.knowledgeCheck && <section className="guided-example concept-check">
+          <h3>用自己的话解释</h3>
+          <p><FormulaText>{section.knowledgeCheck.question}</FormulaText></p>
+          <details><summary>核对你的解释</summary><p><FormulaText>{section.knowledgeCheck.answer}</FormulaText></p></details>
+        </section>}
         {section.workedExample && <GuidedExample example={section.workedExample} onPractice={()=>goTo('practice')}/>}
       </>
         : <p className="module-empty">本节已收录目录。<Link className="text-link" to={bookUrl}>查看本册电子教材</Link></p>)}
