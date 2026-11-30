@@ -35,6 +35,10 @@ export function validateCurriculum(books: Book[]): string[] {
             || typeof q.featured !== 'boolean' || (q.type === 'choice' && (!textList(q.options) || q.options!.length < 2))) {
             errors.push(sp + '/' + q.id + ' 习题难度或必填字段无效')
           }
+          if (q.correctOption !== undefined && (q.type !== 'choice' || !Number.isInteger(q.correctOption)
+            || q.correctOption < 0 || q.correctOption >= (q.options?.length ?? 0))) {
+            errors.push(sp + '/' + q.id + ' 正确选项索引无效')
+          }
         }
       }
     }

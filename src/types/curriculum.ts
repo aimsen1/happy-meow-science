@@ -21,6 +21,7 @@ export interface Exercise {
   featured: boolean
   prompt: string
   options?: string[]
+  correctOption?: number
   answer: string
   steps: string[]
   tags: string[]

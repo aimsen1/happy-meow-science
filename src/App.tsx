@@ -6,12 +6,14 @@ import { NotFound } from './pages/NotFound'
 import { AnimationLab } from './pages/AnimationLab'
 import { Home } from './pages/Home'
 import { Notebook } from './pages/Notebook'
+import { ChemistryExplorePage } from './pages/ChemistryExplore'
 
 export function App() {
   return <Routes><Route element={<Layout/>}>
     <Route index element={<Home/>}/><Route path="subject/:subjectId" element={<Subject/>}/>
     <Route path="subject/:subjectId/book/:bookId" element={<Subject/>}/>
     <Route path="subject/:subjectId/book/:bookId/chapter/:chapterId" element={<ChapterPage/>}/>
+    <Route path="subject/chemistry/explore/:moduleId" element={<ChemistryExplorePage/>}/>
     <Route path="animations" element={<AnimationLab/>}/><Route path="mistakes" element={<Notebook/>}/>
     <Route path="animations/:animationId" element={<AnimationLab/>}/>
     <Route path="*" element={<NotFound/>}/>

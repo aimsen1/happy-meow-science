@@ -6,7 +6,14 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      output: { manualChunks: { formulas: ['katex', 'katex/contrib/mhchem'] } },
+      output: {
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          if (id.includes('/node_modules/katex/')) return 'formulas'
+          const subject = id.match(/\/src\/data\/(math|physics|chemistry)\//)?.[1]
+          if (subject) return subject + '-curriculum'
+        },
+      },
     },
   },
   test: { environment: 'jsdom', setupFiles: ['./src/test/setup.ts'] },

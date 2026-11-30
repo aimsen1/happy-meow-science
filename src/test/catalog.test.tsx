@@ -74,4 +74,13 @@ describe('分册、章节与搜索', () => {
     expect(screen.getByTitle('数学 · 七年级上册 PDF')).toHaveAttribute('src', import.meta.env.BASE_URL + 'textbooks/test.pdf')
     expect(screen.getByRole('link', { name:'人教社阅读本册' })).toBeVisible()
   })
+  it('从化学主页打开拓展文章，并由拓展回到对应课时', async () => {
+    open('/subject/chemistry')
+    fireEvent.click(screen.getByRole('link',{name:/化学科学史/}))
+    expect(screen.getByRole('heading',{name:'拉瓦锡与定量称量'})).toBeVisible()
+    fireEvent.click(screen.getByRole('link',{name:'趣味化学'}))
+    expect(screen.getByRole('heading',{name:'一笔黑色里藏着几种颜色？'})).toBeVisible()
+    fireEvent.click(screen.getByRole('link',{name:'溶液的浓度'}))
+    expect(await screen.findByRole('heading',{name:'溶液的浓度'})).toBeVisible()
+  })
 })

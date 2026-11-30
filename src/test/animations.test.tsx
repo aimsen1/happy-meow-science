@@ -7,10 +7,12 @@ import { Conservation } from '../components/animations/Conservation'
 import { registry } from '../components/animations/registry'
 import { catalog } from '../lib/catalog'
 import { elements,shells } from '../data/chemistry/elements'
+import { BuoyancyLab, MotionLab, leverTorques } from '../components/animations/PhysicsExperiments'
+import { DilutionLab, IndicatorLab } from '../components/animations/ChemistryExperiments'
 
 describe('实验模型',()=>{
-  it('十二个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(12)
+  it('每个注册实验均有章节入口',()=>{
+    expect(Object.keys(registry)).toHaveLength(19)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
   })
   it.each([[30,15],[20,20],[15,30],[10,null],[5,-10]])('物距 %s 的像距为 %s', (u,v)=>{
@@ -40,5 +42,29 @@ describe('实验模型',()=>{
       expect(view.container.querySelectorAll('.particle-label')).toHaveLength(18)
       expect(screen.getAllByText('108')).toHaveLength(3)
     }
+  })
+  it('小车停留时刻计入全程平均速度',()=>{
+    render(<MotionLab/>)
+    fireEvent.change(screen.getByLabelText('运动进度'),{target:{value:'50'}})
+    expect(screen.getByText('停留 · 5 s')).toBeVisible()
+    expect(screen.getByText('3.6 m/s')).toBeVisible()
+  })
+  it('完全浸没后加深位置不改变排液体积和浮力',()=>{
+    render(<BuoyancyLab/>)
+    const depth=screen.getByLabelText('浸入深度（相对块高）')
+    for(const value of ['100','140']){
+      fireEvent.change(depth,{target:{value}})
+      expect(screen.getByText('1000 cm³')).toBeVisible()
+      expect(screen.getByText('10 N / 6 N')).toBeVisible()
+    }
+    expect(leverTorques(4,2,3)).toEqual({load:12,effort:12})
+  })
+  it('稀释保留溶质质量，紫甘蓝随样品酸碱改变颜色',()=>{
+    render(<><DilutionLab/><IndicatorLab/></>)
+    fireEvent.change(screen.getByLabelText('加水量'),{target:{value:'60'}})
+    expect(screen.getByText('120 g · 10%')).toBeVisible()
+    expect(screen.getByText('两杯的溶质质量').parentElement).toHaveTextContent('12 g')
+    fireEvent.click(screen.getByRole('button',{name:'食醋'}))
+    expect(screen.getByText('酸性 · 玫红')).toBeVisible()
   })
 })

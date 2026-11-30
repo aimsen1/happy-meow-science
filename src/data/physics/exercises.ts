@@ -5,6 +5,7 @@ export const ohmExercises: Exercise[] = [
     id: 'physics-ohm-1', type: 'choice', difficulty: 'easy', featured: false,
     prompt: "一个 20 Ω 的定值电阻两端电压为 6 V，流过它的电流是多少？",
     options: ["0.3 A","3 A","14 A","120 A"],
+    correctOption: 0,
     answer: "0.3 A。",
     steps: ["选取该电阻作为研究对象。","由 $I=U/R$，得 $I=6/20=0.3$ A。"],
     tags: ["欧姆定律"],

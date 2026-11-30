@@ -2,6 +2,11 @@ import type { Book, Chapter, Grade, SubjectId } from '../types/curriculum'
 import { math7a, math7b, math8a, math8b, math9a, math9b } from './math/outline'
 import { physics8a, physics8b, physics9 } from './physics/outline'
 import { chemistry9a, chemistry9b } from './chemistry/outline'
+import { reviewSets as mathReview } from './math/reviewSets'
+import { reviewSets as physicsReview } from './physics/reviewSets'
+import { reviewSets as chemistryReview } from './chemistry/reviewSets'
+import { quantitativePractice } from './quantitativePractice'
+import { addPracticeSets, type PracticeSets } from './practiceSets'
 
 const revisedEdition = '2022 课标修订本'
 
@@ -32,3 +37,9 @@ export const books: Book[] = [
   pepBook('chemistry-9a', 'chemistry', 9, '九年级上册', chemistry9a, reader('1342001301241', '8c419b19-b3a9-4dbf-a8b4-546b7d337528')),
   pepBook('chemistry-9b', 'chemistry', 9, '九年级下册', chemistry9b, reader('1342001302241', '1998204c-f017-4f49-9000-0ba0b93d2a4d')),
 ]
+
+const chapterReview: Record<SubjectId, PracticeSets> = { math:mathReview, physics:physicsReview, chemistry:chemistryReview }
+for (const book of books) {
+  addPracticeSets(book, chapterReview[book.subject], 'review')
+  addPracticeSets(book, quantitativePractice[book.subject], 'applied')
+}

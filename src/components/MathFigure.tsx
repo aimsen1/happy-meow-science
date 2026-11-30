@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { FormulaText } from './FormulaText'
 import type { SectionFigure } from '../types/curriculum'
 import { cubeNets, faceLabels } from '../data/math/cubeNets'
+import { physicsFigures } from './PhysicsFigures'
+import { chemistryFigures } from './ChemistryFigures'
 
 type Point = [x: number, y: number]
 const path = (points: Point[]) => points.map(point => point.join(',')).join(' ')
@@ -126,9 +128,15 @@ export const mathFigures: Record<string, ReactNode> = {
     {label(87,144,'长 × 高')}{label(191,144,'宽 × 高')}{label(300,144,'长 × 宽')}</>,
 }
 
+export const lessonFigures = {
+  ...mathFigures,
+  ...Object.fromEntries(Object.entries(physicsFigures).map(([id, drawing]) => ['physics-'+id, drawing])),
+  ...Object.fromEntries(Object.entries(chemistryFigures).map(([id, drawing]) => ['chemistry-'+id, drawing])),
+}
+
 export function MathFigure({ figure }: { figure: SectionFigure }) {
   return <figure className="math-figure">
-    <svg viewBox="0 0 384 184" role="img" aria-label={figure.caption}>{mathFigures[figure.id]}</svg>
+    <svg viewBox="0 0 384 184" role="img" aria-label={figure.caption}>{lessonFigures[figure.id]}</svg>
     <figcaption><FormulaText>{figure.caption}</FormulaText></figcaption>
   </figure>
 }

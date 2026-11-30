@@ -18,6 +18,7 @@ export function DifficultyFilter({ value, change }: { value: string; change: (va
 export function ExerciseCard({ question: q, study }: { question: Exercise; study: Study }) {
   const [open, setOpen] = useState(false)
   const [attempt, setAttempt] = useState('')
+  const [checked, setChecked] = useState(false)
   const id = useId()
   const mistake = study.mistakeIds.includes(q.id)
   const favorite = study.favoriteIds.includes(q.id)
@@ -28,11 +29,15 @@ export function ExerciseCard({ question: q, study }: { question: Exercise; study
     <h3 id={id + '-prompt'}><FormulaText>{q.prompt}</FormulaText></h3>
     {q.figure && <MathFigure figure={q.figure}/>}
     {q.type === 'choice' ? <fieldset className="choices"><legend className="sr-only">选择你的答案</legend>
-      {q.options?.map((option, index) => <label key={index}><input type="radio" name={id} checked={attempt === String(index)} onChange={() => setAttempt(String(index))}/>
+      {q.options?.map((option, index) => <label key={index}><input type="radio" name={id} checked={attempt === String(index)} onChange={() => { setAttempt(String(index)); setChecked(false) }}/>
         <span>{String.fromCharCode(65+index)}. <FormulaText>{option}</FormulaText></span></label>)}</fieldset>
       : <label className="draft">{q.type === 'solution' ? '我的解题过程' : '我的答案'}
         {q.type === 'solution' ? <textarea rows={3} value={attempt} onChange={e => setAttempt(e.target.value)}/> : <input value={attempt} onChange={e => setAttempt(e.target.value)}/>}
       </label>}
+    {q.correctOption !== undefined && <div className="choice-feedback">
+      <button className="btn-outline" disabled={attempt === ''} onClick={() => setChecked(true)}>核对选择</button>
+      <span role="status">{checked ? Number(attempt) === q.correctOption ? '答对了。' : '还没答对，可以再选一次。' : ''}</span>
+    </div>}
     <button className="answer-toggle" aria-expanded={open} aria-controls={id + '-answer'} onClick={() => setOpen(!open)}>
       {open ? <EyeOff size={16}/> : <Eye size={16}/>} {open ? '收起答案与解析' : '查看答案与解析'}
     </button>

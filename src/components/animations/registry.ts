@@ -15,7 +15,14 @@ export const registry = {
   pythagoras: {subject:'math', Component:lazy(()=>import('./Pythagoras').then(m=>({default:m.Pythagoras})))},
   lens: {subject:'physics', Component:lazy(()=>import('./Lens').then(m=>({default:m.Lens})))},
   circuit: {subject:'physics', Component:lazy(()=>import('./Circuit').then(m=>({default:m.Circuit})))},
+  'motion-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.MotionLab})))},
+  'sound-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.SoundLab})))},
+  'buoyancy-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.BuoyancyLab})))},
+  'lever-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.LeverLab})))},
   atom: {subject:'chemistry', Component:lazy(()=>import('./Atom').then(m=>({default:m.Atom})))},
   conservation: {subject:'chemistry', Component:lazy(()=>import('./Conservation').then(m=>({default:m.Conservation})))},
+  'indicator-lab': {subject:'chemistry', Component:lazy(()=>import('./ChemistryExperiments').then(m=>({default:m.IndicatorLab})))},
+  'chromatography-lab': {subject:'chemistry', Component:lazy(()=>import('./ChemistryExperiments').then(m=>({default:m.ChromatographyLab})))},
+  'dilution-lab': {subject:'chemistry', Component:lazy(()=>import('./ChemistryExperiments').then(m=>({default:m.DilutionLab})))},
 } satisfies Record<AnimationId,Entry>
 export function isAnimation(id:string):id is AnimationId {return Object.hasOwn(registry,id)}

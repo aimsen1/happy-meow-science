@@ -7,9 +7,71 @@ import type { Difficulty, Exercise } from '../types/curriculum'
 import { featuredChapters } from '../data/featured'
 import katex from 'katex'
 import 'katex/contrib/mhchem'
-import { mathFigures } from '../components/MathFigure'
+import { lessonFigures, mathFigures } from '../components/MathFigure'
+import { chemistryExploreIndex } from '../data/chemistry/explore'
+import { animationTopics } from '../data/animationTopics'
 
 describe('教材数据校验', () => {
+  it.each([
+    ['physics',3,22,85,444],
+    ['chemistry',2,12,42,273],
+  ] as const)('%s 全册均有讲解、示意图、跟做例题及分层题', (subject, bookCount, chapterCount, sectionCount, exerciseCount) => {
+    const volumes = books.filter(book=>book.subject===subject)
+    const chapters = volumes.flatMap(book=>book.chapters)
+    const sections = chapters.flatMap(chapter=>chapter.sections)
+    expect(volumes).toHaveLength(bookCount)
+    expect(chapters).toHaveLength(chapterCount)
+    expect(sections).toHaveLength(sectionCount)
+    expect(sections.flatMap(section=>section.exercises)).toHaveLength(exerciseCount)
+    for (const section of sections) {
+      expect(section.knowledge.length,section.title).toBeGreaterThanOrEqual(2)
+      expect(new Set(section.knowledge.map(point=>point.title)).size,section.title).toBe(section.knowledge.length)
+      expect(section.knowledge.some(point=>point.tip?.trim()),section.title).toBe(true)
+      expect(section.examPoints.length,section.title).toBeGreaterThan(0)
+      expect(new Set(section.examPoints.map(point=>point.title)).size,section.title).toBe(section.examPoints.length)
+      expect(section.pitfalls.length,section.title).toBeGreaterThan(0)
+      expect(section.workedExample?.steps.length,section.title).toBeGreaterThanOrEqual(2)
+      expect(section.figure?.caption.trim(),section.title).toBeTruthy()
+      expect(Object.hasOwn(lessonFigures,section.figure!.id),section.title).toBe(true)
+      expect(section.exercises.length,section.title).toBeGreaterThanOrEqual(4)
+      for (const difficulty of ['easy','medium','hard']) expect(section.exercises.some(q=>q.difficulty===difficulty),section.title).toBe(true)
+      expect(section.exercises.some(q=>q.featured),section.title).toBe(true)
+    }
+  })
+  it('三科每章均有新增客观题和综合题，答案与选项对应', () => {
+    let reviewed = 0
+    let applied = 0
+    for (const chapter of books.flatMap(book=>book.chapters)) {
+      const questions = chapter.sections.flatMap(section=>section.exercises)
+      const reviews = questions.filter(q=>/-review-\d+$/.test(q.id))
+      expect(reviews.some(q=>q.type==='choice'),chapter.title).toBe(true)
+      expect(reviews.some(q=>q.type==='solution'&&q.steps.length>=2),chapter.title).toBe(true)
+      for (const q of reviews.filter(q=>q.type==='choice')) {
+        expect(q.options?.[q.correctOption!],q.id).toBe(q.answer)
+        expect(new Set(q.options).size,q.id).toBe(4)
+      }
+      reviewed += reviews.length
+      applied += questions.filter(q=>/-applied-\d+$/.test(q.id)).length
+    }
+    expect(reviewed).toBe(138)
+    expect(applied).toBe(123)
+  })
+  it('化学拓展的图解、实验和课时链接均有效', () => {
+    expect(chemistryExploreIndex.map(([id])=>id)).toEqual(['life','fun','history'])
+    for (const [,module] of chemistryExploreIndex) {
+      expect(module.articles).toHaveLength(4)
+      for (const article of module.articles) {
+        const [book,chapter,section] = article.lesson
+        const lesson = books.find(b=>b.id===book)?.chapters.find(c=>c.number===chapter)?.sections[section-1]
+        expect(lesson,article.title).toBeDefined()
+        expect(Object.hasOwn(lessonFigures,article.figure.id),article.title).toBe(true)
+        if (article.experiment) {
+          expect(Object.hasOwn(animationTopics,article.experiment),article.title).toBe(true)
+          expect(lesson?.animationIds,article.title).toContain(article.experiment)
+        }
+      }
+    }
+  })
   it('数学六册每一节均有知识、联想、考点、易错辨析与原创练习', () => {
     const volumes = books.filter(book => book.subject === 'math')
     expect(volumes).toHaveLength(6)

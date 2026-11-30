@@ -49,7 +49,7 @@ describe('正方体展开图', () => {
     const rows=catalog.filter(row=>row.book.id==='math-7a' && row.chapter.number===4)
     expect(rows).toHaveLength(4)
     for(const {section} of rows) {
-      expect(section.exercises).toHaveLength(9)
+      expect(section.exercises.length).toBeGreaterThanOrEqual(9)
       expect(new Set(section.exercises.map(q=>q.difficulty)).size).toBe(3)
     }
     expect(rows.filter(row=>row.section.animationIds.includes('cube-net')).map(row=>row.section.id)).toEqual(['s-1','s-4'])

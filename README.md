@@ -1,8 +1,8 @@
 # 初中数理化学习-快乐喵
 
-面向七至九年级的静态学习网站。数学、物理、化学共 11 册，按人教版 2011 课标体系组织 63 个章或单元、208 个小节。数学六册 89 节均收录知识点、图解、联想、高频考点、易错辨析和带解析的练习。浏览器本地保存个人学习记录。
+面向七至九年级的静态学习网站。数学、物理、化学共 11 册，按人教版 2011 课标体系组织 63 个章或单元、216 个课时，含 8 个化学实验活动。每个课时都有知识点、图解、联想、跟做例题、高频考点、易错辨析和带解析的三档练习。浏览器本地保存个人学习记录。
 
-[学习首页](https://aimsen1.github.io/happy-meow-science/) · [互动实验室](https://aimsen1.github.io/happy-meow-science/#/animations) · [错题本](https://aimsen1.github.io/happy-meow-science/#/mistakes)
+[学习首页](https://aimsen1.github.io/happy-meow-science/) · [物理](https://aimsen1.github.io/happy-meow-science/#/subject/physics) · [化学](https://aimsen1.github.io/happy-meow-science/#/subject/chemistry) · [互动实验室](https://aimsen1.github.io/happy-meow-science/#/animations) · [错题本](https://aimsen1.github.io/happy-meow-science/#/mistakes)
 
 ## 本地启动
 
@@ -45,7 +45,8 @@ Vite 使用相对资源基址 `./`。章节链接以 `#/subject/…` 开头，�
 ## 学习与备份
 
 - 首页可按章节、知识点或易错点搜索，也可继续上次学习。在章节内切换小节及五个学习模块，手机通过“打开分册目录”导航。
-- 分层习题可按本节或全章、难度和重点标记筛选。先选答案或填写草稿，再独立展开每道题的参考答案、分步解析和知识点。作答草稿用于本轮练习。
+- 分层习题可按本节或全章、题型、难度、重点或未掌握状态筛选，也可搜索题干与知识点。选择题可以核对正误再决定是否展开解析；填空题与解答题可暂存本轮草稿。
+- 化学主页可进入“化学与生活”“趣味化学”“化学科学史”。三组共 12 篇图解，带思考题及课时入口，趣味主题也可进入对应模拟实验。
 - 在错题本中切换错题、收藏夹、已掌握，按学科、年级、难度重练。批量移出只影响当前筛选下已掌握的错题。章节完成度由“标记本节已学完”记录。
 - 数据保存在本浏览器、本站点来源的 localStorage 中。更换设备、浏览器或清除站点数据前，可在错题本导出 JSON。导入会先检查格式、版本和引用，再合并去重；已有的最近学习位置优先保留。
 
@@ -54,8 +55,8 @@ Vite 使用相对资源基址 `./`。章节链接以 `#/subject/…` 开头，�
 `src/types/curriculum.ts` 定义 Book、Chapter、Section、Exercise 等接口。分册元数据在 `src/data/books.ts`，三科的 `outline.ts` 负责章、节顺序，独立课时文件保存内容。每个小节有知识点、考点、易错题型、习题、关联实验五组数据。
 
 1. 在相应学科的分册数组中用 `chapter(章序, 章名, 小节标题数组)` 创建新章。章号形成 `ch-N`，节号为 `s-N`；向既有目录中间插节、调序时请保留原小节 ID，已有深链和学习记录使用这些 ID。
-2. 参考下面的 TS 文件，在同目录创建内容。使用 `addLessons(对应章节, lessons)` 挂载；可以只补充指定小节，同一节已有内容会保留。完整范例见 `src/data/math/quadratic.ts`、`src/data/physics/lenses.ts` 和 `src/data/chemistry/equations.ts`。
-3. 习题 ID 在全站唯一。题型可选 `choice`、`fill`、`solution`，难度可选 `easy`、`medium`、`hard`。选择题提供选项，所有题都要给答案、分步解析与考查标签。
+2. 使用 `addLessons(对应章节, lessons)` 补充指定小节，保留该小节已收录的内容。物理和化学的完整课时见各自目录下的 `grade*.ts`，通过 `src/data/subjectLessons.ts` 挂载。化学教材实验活动在 `activities.ts`，拓展内容在 `explore.ts`。
+3. 习题 ID 在全站唯一。题型可选 `choice`、`fill`、`solution`，难度可选 `easy`、`medium`、`hard`。选择题提供选项和从 0 开始的 `correctOption`；所有题都要给答案、分步解析与考查标签。各学科的 `reviewSets.ts` 收录综合复习题，`quantitativePractice.ts` 收录按同一模型参数推导答案的变式题。
 4. 新版本使用独立分册 ID、版本说明和精准教材链接；保持 URL 中书、章、节与同一版本对应。完整样板章节可加入 `src/data/featured.ts`。执行验收命令后提交。
 
 ```ts
@@ -84,7 +85,7 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 ## 扩充互动实验
 
-十二个实验使用 React 状态与原生 SVG，可通过滑块、拖动或播放控制。实验室和章节内嵌共用组件，支持全屏及深浅主题。数学八个实验覆盖数轴、面积拼图、正方体折叠、勾股割补、直线交点、抛物线、锐角三角函数和骰子频率。
+十九个实验使用 React 状态与原生 SVG，可通过滑块、拖动或播放控制。实验室和章节内嵌共用组件，支持全屏及深浅主题。物理可调实验覆盖运动、波形、浮力、杠杆、透镜和电路。化学可观察粒子重组、核外电子、紫甘蓝比色、纸层析和盐水稀释。
 
 1. 在 `src/components/animations/` 创建实验组件，按需复用 `Controls.tsx` 的滑块和播放控制。
 2. 在 `src/data/animationTopics.ts` 登记稳定 ID 和名称，并在 `src/components/animations/registry.ts` 配置学科及组件的懒加载入口。
@@ -95,12 +96,14 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 数据校验覆盖分册链接、目录 ID、实验引用、难度与题目必填字段，并检查精选章节的分层覆盖。Vitest 还覆盖路由、搜索、主题、错题增删、备份导入、公式渲染和实验模型。每次推送到主分支均通过工作流重新运行验收。
 
-### 首版交付清单
+### 课程覆盖
 
-| 学科 | 教材 | 完整样板章节 | 互动实验 | 题库 |
+| 学科 | 教材 | 已收录课时 | 互动实验 | 题库 |
 | --- | --- | --- | --- | --- |
-| 数学 | 6 册，29 章 | 89 节各有跟做例题，七上第 4 章有 36 道习题 | 8 个实验 | 397 题 |
-| 物理 | 3 册，22 章 | 透镜及其应用、欧姆定律 | 凸透镜光路、串并联电路 | 18 题 |
-| 化学 | 2 册，12 单元 | 物质构成的奥秘、化学方程式 | 原子与离子、电解水微观重组 | 18 题 |
+| 数学 | 6 册，29 章 | 89 节 | 8 个 | 485 题 |
+| 物理 | 3 册，22 章 | 85 节 | 6 个 | 444 题 |
+| 化学 | 2 册，12 单元 | 34 个课题及 8 个实验活动 | 5 个 | 273 题 |
 
-题库共 433 题。每个数学小节都有基础、提升、挑战三档题及解析，至少 4 道。基础讲解见 `src/data/math/grade*.ts`，跟做例题与拓展练习见同目录的 `extend*.ts`，第四章折叠专题见 `geometryBasics.ts`。考点星级是本站编写者的复习参考。
+题库共 1202 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。数学基础讲解见 `src/data/math/grade*.ts`，跟做例题见同目录的 `extend*.ts`，第四章折叠专题见 `geometryBasics.ts`。考点星级是本站编写者的复习参考。
+
+化学课题及实验活动顺序参照人民教育出版社目录。[九年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250692.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250711.shtml)

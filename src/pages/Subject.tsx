@@ -11,6 +11,7 @@ import { BookTree } from '../components/BookTree'
 import { TextbookReader } from '../components/TextbookReader'
 import type { Book } from '../types/curriculum'
 import { NotFound } from './NotFound'
+import { ChemistryExploreLinks } from './ChemistryExplore'
 
 export function Subject() {
   const { subjectId, bookId } = useParams()
@@ -34,6 +35,7 @@ export function Subject() {
           <Link className="btn-fill" to={expanded ? '/subject/' + subject.id : bookPath(book)} aria-expanded={expanded}><ListTree size={16}/>{expanded ? '收起章节目录' : '进入章节学习'}</Link></div></div>
         {expanded && <BookTree book={book} completed={completed}/>}</article>
     })}</section>
+    {subject.id === 'chemistry' && <ChemistryExploreLinks/>}
     <aside className={'subject-card '+subject.id}><div className="formula-note subject-tip"><h3>喵博士小贴士</h3><FormulaText>{subjectExamples[subject.id]}</FormulaText></div></aside>
     {reader && <TextbookReader book={reader} close={() => setReader(null)}/>}</>
 }

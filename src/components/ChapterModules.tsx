@@ -31,17 +31,40 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
   const [difficulty, setDifficulty] = useState('')
   const [featured, setFeatured] = useState(false)
   const [whole, setWhole] = useState(false)
+  const [type, setType] = useState('')
+  const [keyword, setKeyword] = useState('')
+  const [unfinished, setUnfinished] = useState(false)
+  const pageSize = 12
+  const [limit, setLimit] = useState(pageSize)
   const chapterQuestions = chapter.sections.flatMap(s=>s.exercises)
   const source = whole ? chapterQuestions : section.exercises
-  const questions = source.filter(q => (!difficulty || q.difficulty === difficulty) && (!featured || q.featured))
+  const query = keyword.normalize('NFKC').toLowerCase().trim()
+  const mastered = new Set(study.masteredIds)
+  const questions = source.filter(q => (!difficulty || q.difficulty === difficulty) && (!featured || q.featured)
+    && (!type || q.type === type) && (!unfinished || !mastered.has(q.id))
+    && (!query || [q.prompt, ...q.tags].some(text => text.normalize('NFKC').toLowerCase().includes(query))))
+  function clearFilters() {
+    setDifficulty('')
+    setFeatured(false)
+    setType('')
+    setKeyword('')
+    setUnfinished(false)
+    setLimit(pageSize)
+  }
   if (!chapterQuestions.length) return <p className="module-empty">本章暂未收录习题。</p>
-  return <><div className="practice-filters"><label>范围<select value={whole?'chapter':'section'} onChange={e=>setWhole(e.target.value==='chapter')}>
+  return <><div className="practice-filters" onChange={() => setLimit(pageSize)}><label>范围<select value={whole?'chapter':'section'} onChange={e=>setWhole(e.target.value==='chapter')}>
     <option value="section">本节（{section.exercises.length}）</option><option value="chapter">全章（{chapterQuestions.length}）</option></select></label>
     <DifficultyFilter value={difficulty} change={setDifficulty}/>
+    <label>题型<select value={type} onChange={e=>setType(e.target.value)}>
+      <option value="">全部题型</option><option value="choice">选择题</option><option value="fill">填空题</option><option value="solution">解答题</option>
+    </select></label>
+    <label>搜本组题目<input type="search" placeholder="题干或知识点" value={keyword} onChange={e=>setKeyword(e.target.value)}/></label>
     <label className="check-filter"><input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)}/>只看重点习题</label>
+    <label className="check-filter"><input type="checkbox" checked={unfinished} onChange={e => setUnfinished(e.target.checked)}/>只看未掌握</label>
     <small aria-live="polite">共 {questions.length} 道</small></div>
-    {questions.map(q => <ExerciseCard key={q.id} question={q} study={study}/>)}
-    {!source.length ? <p className="module-empty">本节暂未收录习题，可切换至全章练习。</p> : !questions.length && <p className="module-empty">没有符合筛选条件的题目。<button className="text-link" onClick={() => {setDifficulty(''); setFeatured(false)}}>清除筛选</button></p>}
+    {questions.slice(0,limit).map(q => <ExerciseCard key={q.id} question={q} study={study}/>)}
+    {questions.length > limit && <button className="btn-outline" onClick={() => setLimit(value=>value+pageSize)}>再显示 {Math.min(pageSize,questions.length-limit)} 道</button>}
+    {!source.length ? <p className="module-empty">本节暂未收录习题，可切换至全章练习。</p> : !questions.length && <p className="module-empty">没有符合筛选条件的题目。<button className="text-link" onClick={clearFilters}>清除筛选</button></p>}
   </>
 }
 

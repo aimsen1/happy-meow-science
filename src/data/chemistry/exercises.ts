@@ -5,6 +5,7 @@ export const conservationExercises: Exercise[] = [
     id: 'chemistry-conservation-1', type: 'choice', difficulty: 'easy', featured: false,
     prompt: "在化学反应前后，下列哪一项一定保持不变？",
     options: ["分子种类","分子总数","各元素的原子数目","物质种类"],
+    correctOption: 2,
     answer: "各元素的原子数目。",
     steps: ["化学反应的微观过程是原子重新组合。","每种元素的原子数目保持不变，但分子的种类和数目可能改变。"],
     tags: ["质量守恒","微观粒子"],

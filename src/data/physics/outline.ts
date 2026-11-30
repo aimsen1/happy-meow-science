@@ -2,6 +2,15 @@ import { addLessons, chapter, sectionContent } from '../outline'
 import { lensLessons } from './lenses'
 import { ohmLessons } from './ohm'
 import { ohmExercises } from './exercises'
+import { addVolumeLessons } from '../subjectLessons'
+import { lessons as motion } from './grade8a'
+import { lessons as optics } from './grade8aOptics'
+import { lessons as mechanics } from './grade8b'
+import { lessons as machines } from './grade8bMachines'
+import { lessons as heat } from './grade9Heat'
+import { lessons as electricity } from './grade9Electric'
+import { lessons as magnetism } from './grade9Magnetism'
+import { lessons as energy } from './grade9Energy'
 
 export const physics8a = [
   chapter(1, '机械运动', ['长度和时间的测量', '运动的描述', '运动的快慢', '测量平均速度']),
@@ -43,3 +52,16 @@ physics9[4].sections[1].animationIds.push('circuit')
 physics9[4].sections[1].exercises.push(...ohmExercises)
 physics9[4].sections[1].examPoints.push({ title: '串联电路的电压分配', frequency: 4, method: '先用总电压与总电阻求电流，再乘所求元件的电阻。' })
 physics9[4].sections[1].knowledge[0].tip = '先圈出研究对象，让电压、电流、电阻对应同一段电路。'
+
+addVolumeLessons('physics', physics8a, { ...motion, ...optics })
+addVolumeLessons('physics', physics8b, { ...mechanics, ...machines })
+addVolumeLessons('physics', physics9, { ...heat, ...electricity, ...magnetism, ...energy })
+
+for (const section of physics8a[0].sections.slice(1)) section.animationIds.push('motion-lab')
+physics8a[1].sections[1].animationIds.push('sound-lab')
+for (const i of [0,1,3]) physics8a[4].sections[i].animationIds.push('lens')
+for (const section of physics8b[3].sections) section.animationIds.push('buoyancy-lab')
+physics8b[5].sections[0].animationIds.push('lever-lab')
+for (const [chapterIndex, sectionIndex] of [[2,2],[2,4],[3,1],[3,3],[4,3]]) {
+  physics9[chapterIndex].sections[sectionIndex].animationIds.push('circuit')
+}

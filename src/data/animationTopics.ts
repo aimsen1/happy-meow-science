@@ -9,6 +9,13 @@ export const animationTopics = {
   pythagoras: '勾股定理动态割补证明',
   lens: '凸透镜成像动态光路模拟',
   circuit: '串并联电路与欧姆定律',
+  'motion-lab': '小车运动与路程—时间图',
+  'sound-lab': '音调与响度波形比较',
+  'buoyancy-lab': '浮力与浮沉实验',
+  'lever-lab': '杠杆平衡实验',
   atom: '原子结构与离子形成',
   conservation: '质量守恒定律微观模拟',
+  'indicator-lab': '紫甘蓝指示剂比色台',
+  'chromatography-lab': '纸层析 · 神秘墨水',
+  'dilution-lab': '盐水稀释与质量分数',
 } as const
