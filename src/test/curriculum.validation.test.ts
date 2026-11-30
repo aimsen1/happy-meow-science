@@ -65,6 +65,8 @@ describe('教材数据校验', () => {
         const lesson = books.find(b=>b.id===book)?.chapters.find(c=>c.number===chapter)?.sections[section-1]
         expect(lesson,article.title).toBeDefined()
         expect(Object.hasOwn(lessonFigures,article.figure.id),article.title).toBe(true)
+        expect(Object.hasOwn(lessonFigures,article.context.figure.id),article.title).toBe(true)
+        expect(article.context.explanation.trim(),article.title).toBeTruthy()
         if (article.experiment) {
           expect(Object.hasOwn(animationTopics,article.experiment),article.title).toBe(true)
           expect(lesson?.animationIds,article.title).toContain(article.experiment)
@@ -143,7 +145,7 @@ describe('教材数据校验', () => {
   })
   it('实际题干、知识点、答案和解析中的公式均可由 KaTeX 与 mhchem 渲染', () => {
     const errors: string[] = []
-    for (const section of books.flatMap(b=>b.chapters.flatMap(c=>c.sections))) {
+    const lessons = books.flatMap(b=>b.chapters.flatMap(c=>c.sections)).map(section => {
       const example=section.workedExample
       const texts = [
         ...(example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
@@ -153,6 +155,13 @@ describe('教材数据校验', () => {
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),
         ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps,q.figure?.caption ?? '']),
       ]
+      return { title:section.title, texts }
+    })
+    const articles = chemistryExploreIndex.flatMap(([,module])=>module.articles).map(article=>({
+      title:article.title, texts:[...article.paragraphs,article.question,article.answer,article.figure.caption,
+        article.context.explanation,article.context.figure.caption],
+    }))
+    for (const {title,texts} of [...lessons,...articles]) {
       for (const text of texts) {
         const formulas = text.match(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g) ?? []
         for (const formula of formulas) {
@@ -160,7 +169,7 @@ describe('教材数据校验', () => {
           try {
             katex.renderToString(formula.slice(n,-n), { throwOnError: true, strict: 'error' })
           } catch (error) {
-            errors.push(section.title + ' ' + formula + ' ' + String(error))
+            errors.push(title + ' ' + formula + ' ' + String(error))
           }
         }
       }

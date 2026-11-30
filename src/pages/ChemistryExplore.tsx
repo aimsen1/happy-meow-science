@@ -28,16 +28,21 @@ export function ChemistryExplorePage() {
     <div className="chemistry-articles">{module.articles.map(article=>{
       const [book,chapter,section,label] = article.lesson
       return <article className="book-volume chemistry-article" key={article.title}>
-        <div>{article.year && <p className="chemistry-year">{article.year}</p>}<h2>{article.title}</h2>
-          {article.paragraphs.map(paragraph=><p key={paragraph}><FormulaText>{paragraph}</FormulaText></p>)}
-          <details className="guided-example"><summary>{article.question}</summary><p><FormulaText>{article.answer}</FormulaText></p></details>
-          <div className="volume-actions">
-            <Link className="btn-outline" to={'/subject/chemistry/book/'+book+'/chapter/ch-'+chapter+'?section=s-'+section}><BookOpen size={16}/>{label}</Link>
-            {article.experiment && <Link className="btn-fill" to={'/animations/'+article.experiment}><FlaskConical size={16}/>打开互动实验</Link>}
-          </div>
-          {article.source && <p className="chemistry-source"><a className="text-link" href={article.source.url} target="_blank" rel="noreferrer">{article.source.label}</a></p>}
+        {article.year && <p className="chemistry-year">{article.year}</p>}<h2>{article.title}</h2>
+        <div className="chemistry-story-grid">
+          <div>{article.paragraphs.map(paragraph=><p key={paragraph}><FormulaText>{paragraph}</FormulaText></p>)}</div>
+          <MathFigure figure={article.figure} zoomTitle={article.title}/>
         </div>
-        <MathFigure figure={article.figure}/>
+        <div className="chemistry-story-grid chemistry-story-context">
+          <div><h3>{article.context.title}</h3><p><FormulaText>{article.context.explanation}</FormulaText></p></div>
+          <MathFigure figure={article.context.figure} zoomTitle={article.context.title}/>
+        </div>
+        <details className="guided-example"><summary>{article.question}</summary><p><FormulaText>{article.answer}</FormulaText></p></details>
+        <div className="volume-actions">
+          <Link className="btn-outline" to={'/subject/chemistry/book/'+book+'/chapter/ch-'+chapter+'?section=s-'+section}><BookOpen size={16}/>{label}</Link>
+          {article.experiment && <Link className="btn-fill" to={'/animations/'+article.experiment}><FlaskConical size={16}/>打开互动实验</Link>}
+        </div>
+        {article.source && <p className="chemistry-source"><a className="text-link" href={article.source.url} target="_blank" rel="noreferrer">{article.source.label}</a></p>}
       </article>
     })}</div>
   </section>

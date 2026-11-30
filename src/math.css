@@ -47,12 +47,14 @@
 .math-figure .chem-water { fill:#bbdcec; }
 .math-figure .chem-blue { fill:#92bde7; }
 .math-figure .chem-red { fill:#f1b7af; }
+.math-figure .chem-purple { fill:#c7a9e3; }
 .math-figure .chem-green { fill:#addcc8; }
 .math-figure .chem-gold { fill:#f4d398; }
 .math-figure .chem-mineral { fill:#c9ccd3; }
 .dark .math-figure .chem-water { fill:#2b5266; }
 .dark .math-figure .chem-blue { fill:#244d7b; }
 .dark .math-figure .chem-red { fill:#793d3d; }
+.dark .math-figure .chem-purple { fill:#664d80; }
 .dark .math-figure .chem-green { fill:#275a45; }
 .dark .math-figure .chem-gold { fill:#654a25; }
 .dark .math-figure .chem-mineral { fill:#4b505c; }

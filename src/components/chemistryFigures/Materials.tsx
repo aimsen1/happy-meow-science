@@ -41,7 +41,7 @@ export const materialChemistryFigures: Record<string,ReactNode> = {
   </>,
   'co2-water': <>
     {[18,138,258].map((x,i)=><g key={x}>
-      {box(x,56,108,52)}{colorBox(x+18,72,72,19,i===2?'red':'blue')}
+      {box(x,56,108,52)}{colorBox(x+18,72,72,19,i===2?'red':'purple')}
       {text(x+54,132,['干纸 + CO₂','湿纸 + 空气','湿纸 + CO₂'][i])}
       {text(x+54,155,i===2?'呈酸性红色':'保持原色')}</g>)}
     {text(192,34,'紫色石蕊试纸在三种条件下')}

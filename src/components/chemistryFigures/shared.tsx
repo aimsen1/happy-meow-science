@@ -1,4 +1,4 @@
-type Tone = 'water' | 'blue' | 'red' | 'green' | 'gold' | 'mineral'
+type Tone = 'water' | 'blue' | 'red' | 'purple' | 'green' | 'gold' | 'mineral'
 export const text = (x: number,y: number,value: string) => <text x={x} y={y}>{value}</text>
 export const ink = (d: string, className?: string) => <path d={d} className={className}/>
 export const box = (x: number,y: number,width: number,height: number, className = 'fig-fill') =>

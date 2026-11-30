@@ -4,6 +4,30 @@ import { arrow, atom, box, colorBox, cup, ink, row, text } from './shared'
 const chain = (x:number,y:number) => ink('M'+x+' '+y+'l18 11 18-11 18 11 18-11 18 11 18-11 18 11','fig-accent')
 
 export const lifeChemistryFigures: Record<string,ReactNode> = {
+  'kettle-scale': <>
+    {[27,152,274].map((x,i)=><g key={x}>{cup(x,61,84,74,.78)}
+      {(i===0?[[13,92],[35,98],[51,83],[69,113],[20,116]]:i===1?[[17,115],[43,109],[68,124],[40,126],[27,122]]:[[7,103],[7,116],[8,127],[18,129],[68,129],[76,123],[76,110]])
+        .map(([dx,y],j)=><g key={j}>{atom(x+dx,y,i?4.4:3.4,i?'mineral':'blue')}</g>)}
+      {text(x+42,160,['溶解物','形成固体','附着到壶壁'][i])}</g>)}
+    {arrow(115,102,145,102)}{arrow(238,102,266,102)}{text(130,72,'受热')}
+  </>,
+  chromatogram: <>
+    {box(65,26,255,115)}
+    {ink('M66 118h252')}{ink('M66 47h252','fig-dash')}
+    {colorBox(109,58,44,12,'red')}{colorBox(234,58,44,12,'red')}
+    {colorBox(109,83,44,12,'blue')}{colorBox(234,99,44,12,'blue')}
+    {text(130,160,'墨水甲')}{text(255,160,'墨水乙')}{text(37,122,'起点')}
+    {text(316,21,'溶剂前沿')}
+  </>,
+  'extraction-evidence': <>
+    {[63,192,320].map((x,i)=><g key={x}>
+      {box(x-41,43,82,80)}
+      {i===0?ink('M39 105V60h47v45zM45 69h35m-35 11h35m-35 11h25','fig-accent')
+        :i===1?<>{atom(x-17,71,6,'green')}{atom(x+13,65,6,'gold')}{atom(x-3,91,6,'red')}{atom(x+20,106,6,'green')}{atom(x-22,105,6,'gold')}</>
+        :<>{atom(x,68,9,'gold')}{atom(x,101,9,'gold')}{ink('M'+(x-21)+' 81h42','fig-dash')}</>}
+      {text(x,151,['文献线索','多组样品','分离后验证'][i])}</g>)}
+    {arrow(112,83,141,83)}{arrow(240,83,270,83)}{text(192,174,'箭头对应研究阶段，不表示实验操作步骤')}
+  </>,
   'salt-types': <>
     {row([['名称','化学式','常见场景'],['食盐主要成分','NaCl','调味、工业'],['碳酸钠','Na₂CO₃','玻璃生产'],['碳酸氢钠','NaHCO₃','部分食品膨松'],['碳酸钙','CaCO₃','石灰石主要成分']],[128,84,147],20,29)}
   </>,

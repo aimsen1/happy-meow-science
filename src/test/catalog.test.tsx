@@ -80,6 +80,8 @@ describe('分册、章节与搜索', () => {
     expect(screen.getByRole('heading',{name:'拉瓦锡与定量称量'})).toBeVisible()
     fireEvent.click(screen.getByRole('link',{name:'趣味化学'}))
     expect(screen.getByRole('heading',{name:'一笔黑色里藏着几种颜色？'})).toBeVisible()
+    expect(screen.getByRole('heading',{name:'不只数色带，也比位置'})).toBeVisible()
+    expect(screen.getByRole('button',{name:'放大图解：不只数色带，也比位置'})).toBeVisible()
     fireEvent.click(screen.getByRole('link',{name:'溶液的浓度'}))
     expect(await screen.findByRole('heading',{name:'溶液的浓度'})).toBeVisible()
   })

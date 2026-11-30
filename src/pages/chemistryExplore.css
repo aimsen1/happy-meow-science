@@ -7,8 +7,13 @@
 .chemistry-explore h1 { margin-top: .85rem; }
 .chemistry-explore-nav { margin: 1rem 0 1.5rem; }
 .chemistry-articles { display: grid; gap: 1rem; }
-.chemistry-article { margin: 0; display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 1.25rem; align-items: start; }
+.chemistry-article { margin:0; }
+.chemistry-story-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(.5rem,2vw,1.25rem); align-items:start; }
+.chemistry-story-grid .math-figure { margin:.3rem 0; }
+.chemistry-story-context { margin-top:.85rem; padding-top:.85rem; border-top:1px solid var(--border); }
+.chemistry-story-context h3 { font-weight:700; }
+.chemistry-article .guided-example { margin-bottom:.8rem; }
 .chemistry-article h2 { margin: 0 0 .5rem; }
 .chemistry-article p { margin: .6rem 0; line-height: 1.65; }
 .chemistry-year { color: var(--brand); font-weight: 650; }
-@media (max-width: 730px) { .chemistry-article { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 730px) { .chemistry-story-grid { grid-template-columns:minmax(0,1fr); } }
