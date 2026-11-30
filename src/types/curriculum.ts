@@ -29,6 +29,13 @@ export interface Exercise {
 
 export interface SectionFigure { id: string; caption: string }
 
+export interface WorkedExample {
+  prompt: string
+  strategy: string
+  answer: string
+  steps: string[]
+}
+
 export interface Section {
   id: string
   title: string
@@ -38,6 +45,7 @@ export interface Section {
   exercises: Exercise[]
   animationIds: string[]
   figure?: SectionFigure
+  workedExample?: WorkedExample
 }
 
 export interface Chapter {

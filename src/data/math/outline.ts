@@ -3,6 +3,13 @@ import { pythagorasLessons } from './pythagoras'
 import { quadraticLessons } from './quadratic'
 import { absoluteExercises, pythagorasExercises } from './exercises'
 import { addVolumeLessons } from './volumeLessons'
+import { addVolumeExtensions } from './volumeExtensions'
+import { extensions as extend7a } from './extend7a'
+import { extensions as extend7b } from './extend7b'
+import { extensions as extend8a } from './extend8a'
+import { extensions as extend8b } from './extend8b'
+import { extensions as extend9a } from './extend9a'
+import { extensions as extend9b } from './extend9b'
 import { geometryBasics } from './geometryBasics'
 import { lessons as grade7a } from './grade7a'
 import { lessons as grade7b } from './grade7b'
@@ -87,3 +94,16 @@ math7a[3].sections[0].figure = {
   id: 'labeled-cube-net',
   caption: '以 B 为底面。A、C、E、F 绕各自与 B 的公共边折起，D 随 C 转动后再折下来盖住顶面。',
 }
+
+addVolumeExtensions(math7a, extend7a)
+addVolumeExtensions(math7b, extend7b)
+addVolumeExtensions(math8a, extend8a)
+addVolumeExtensions(math8b, extend8b)
+addVolumeExtensions(math9a, extend9a)
+addVolumeExtensions(math9b, extend9b)
+
+for (const section of math7a[0].sections.slice(0,3)) section.animationIds.push('number-line')
+for (const section of math8a[3].sections) section.animationIds.push('area-product')
+for (const section of [math7b[3].sections[0], ...math8b[3].sections]) section.animationIds.push('linear-graphs')
+for (const section of math9b[2].sections) section.animationIds.push('right-triangle')
+for (const section of math9a[4].sections) section.animationIds.push('frequency-lab')

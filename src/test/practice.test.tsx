@@ -15,7 +15,7 @@ const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('butto
 const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }))
 
 describe('章节学习与分层习题', () => {
-  it('切换五个模块，展示对应知识、考点和错因', () => {
+  it('切换五个模块，展示对应知识、考点和错因', async () => {
     mount(row.path)
     expect(screen.getAllByRole('tab')).toHaveLength(5)
     expect(screen.getAllByText('喵博士小贴士')[0]).toBeVisible()
@@ -24,13 +24,13 @@ describe('章节学习与分层习题', () => {
     tab('易错题型')
     expect(screen.getAllByText('常见错因')[0]).toBeVisible()
     tab('本节动画')
-    expect(screen.getByText('本节暂无关联动画。')).toBeVisible()
+    expect(await screen.findByRole('heading',{name:'有理数数轴实验'})).toBeVisible()
     fireEvent.keyDown(screen.getByRole('tab', {name:'本节动画'}), {key:'ArrowLeft'})
     expect(screen.getByRole('tab',{name:'分层习题'})).toHaveAttribute('aria-selected','true')
   })
   it('难度与重点取交集，清除空筛选可恢复', () => {
     mount(practice)
-    expect(cards()).toHaveLength(5)
+    expect(cards()).toHaveLength(7)
     fireEvent.change(screen.getByLabelText('难度'), {target:{value:'easy'}})
     expect(cards()).toHaveLength(2)
     fireEvent.click(screen.getByLabelText('只看重点习题'))
@@ -38,7 +38,7 @@ describe('章节学习与分层习题', () => {
     click('清除筛选')
     fireEvent.change(screen.getByLabelText('难度'), {target:{value:'hard'}})
     fireEvent.click(screen.getByLabelText('只看重点习题'))
-    expect(cards()).toHaveLength(2)
+    expect(cards()).toHaveLength(3)
     expect(within(cards()[0]).getByText('解答题')).toBeVisible()
   })
   it('每道题独立作答和展开，再次收起保留输入', () => {

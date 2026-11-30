@@ -1,0 +1,4 @@
+.area-blocks { margin: .8rem 0 0; }
+.lab-canvas .area-tile-label { fill: #19344d; font-size: 19px; font-weight: 750; }
+.probability-history { margin-top:1rem; }
+.problem-lab-note { margin-top:.75rem; color:var(--muted); font-size:.92rem; line-height:1.7; }

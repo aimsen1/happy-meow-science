@@ -22,7 +22,13 @@ describe('教材数据校验', () => {
       expect(section.knowledge.some(point => point.tip?.trim()), section.title).toBe(true)
       expect(section.examPoints.length, section.title).toBeGreaterThan(0)
       expect(section.pitfalls.length, section.title).toBeGreaterThan(0)
-      expect(section.exercises.length, section.title).toBeGreaterThanOrEqual(2)
+      expect(section.exercises.length, section.title).toBeGreaterThanOrEqual(4)
+      expect(new Set(section.exercises.map(q=>q.difficulty)).size, section.title).toBe(3)
+      expect(section.workedExample, section.title).toBeDefined()
+      const example=section.workedExample!
+      expect(example.strategy.trim(),section.title).toBeTruthy()
+      expect(example.steps.length,section.title).toBeGreaterThanOrEqual(2)
+      expect(section.exercises.some(q=>q.prompt===example.prompt),section.title).toBe(false)
       expect(section.figure, section.title).toBeDefined()
       expect(Object.hasOwn(mathFigures, section.figure!.id), section.title).toBe(true)
       expect(section.figure!.caption.trim()).toBeTruthy()
@@ -56,7 +62,9 @@ describe('教材数据校验', () => {
   it('实际题干、知识点、答案和解析中的公式均可由 KaTeX 与 mhchem 渲染', () => {
     const errors: string[] = []
     for (const section of books.flatMap(b=>b.chapters.flatMap(c=>c.sections))) {
+      const example=section.workedExample
       const texts = [
+        ...(example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
         section.figure?.caption ?? '',
         ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '']),
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),

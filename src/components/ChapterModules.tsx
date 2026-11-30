@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import type { Chapter, Section } from '../types/curriculum'
+import type { Chapter, Section, WorkedExample } from '../types/curriculum'
 import type { Study } from '../lib/study'
 import { Experiment } from './animations/Experiment'
 import { isAnimation } from './animations/registry'
@@ -13,6 +13,19 @@ const tabs = [
   { id: 'knowledge', name: '核心知识点' }, { id: 'exams', name: '高频考点' }, { id: 'pitfalls', name: '易错题型' },
   { id: 'practice', name: '分层习题' }, { id: 'animations', name: '本节动画' },
 ]
+
+function GuidedExample({example, onPractice}: {example: WorkedExample; onPractice: () => void}) {
+  return <section className="guided-example">
+    <h3>跟做例题</h3>
+    <p><FormulaText>{example.prompt}</FormulaText></p>
+    <details><summary>给我一个思路</summary><p><FormulaText>{example.strategy}</FormulaText></p></details>
+    <details><summary>看分步推理</summary>
+      <ol>{example.steps.map((step,index)=><li key={index}><FormulaText>{step}</FormulaText></li>)}</ol>
+      <p><strong>结论</strong>　<FormulaText>{example.answer}</FormulaText></p>
+    </details>
+    <button className="btn-outline" onClick={onPractice}>去做本节练习</button>
+  </section>
+}
 
 function Practice({ section, chapter, study }: { section: Section; chapter: Chapter; study: Study }) {
   const [difficulty, setDifficulty] = useState('')
@@ -41,6 +54,10 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     next.set('tab', id)
     setParams(next)
   }
+  function goTo(id: string) {
+    select(id)
+    buttons.current[tabs.findIndex(item=>item.id===id)]?.focus()
+  }
   return <><div className="module-tabs" role="tablist" aria-label="章节学习模块">{tabs.map((item, index) =>
     <button key={item.id} id={'tab-'+item.id} role="tab" aria-selected={item === tab} tabIndex={item === tab ? 0 : -1}
       aria-controls="module-panel" ref={el => { buttons.current[index] = el }} onClick={() => select(item.id)}
@@ -53,11 +70,12 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
         {section.figure && <MathFigure figure={section.figure}/>}
-        {section.animationIds.includes('cube-net') && <div className="chapter-animation-link">
-          <button className="btn-fill" onClick={()=>select('animations')}>动手试一试 · {animationTopics['cube-net']}</button>
+        {section.animationIds.some(isAnimation) && <div className="chapter-animation-link">
+          <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
         </div>}
         {section.knowledge.map(k => <div className="reading" key={k.title}><h3>{k.title}</h3>
           <FormulaText>{k.explanation}</FormulaText>{k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
+        {section.workedExample && <GuidedExample example={section.workedExample} onPractice={()=>goTo('practice')}/>}
       </>
         : <p className="module-empty">本节已收录目录。<Link className="text-link" to={bookUrl}>查看本册电子教材</Link></p>)}
       {tab.id === 'exams' && (section.examPoints.length ? section.examPoints.map(point => <div className="reading tip" key={point.title}>

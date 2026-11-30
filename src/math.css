@@ -28,3 +28,9 @@
 .math-figure .fig-open { fill:var(--bg); stroke:var(--fig-accent); }
 .math-figure figcaption { max-width:520px; margin:.4rem auto 0; color:var(--muted); font-size:.92rem; line-height:1.6; }
 .chapter-animation-link { margin: .8rem 0 1.45rem; }
+.guided-example { margin-top:1.45rem; padding:clamp(.85rem,3vw,1.45rem); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:10px; line-height:1.8; overflow-wrap:anywhere; }
+.guided-example h3 { font-weight:750; color:var(--brand); margin-bottom:.35rem; }
+.guided-example details { border-top:1px solid var(--border); margin-top:.7rem; padding-top:.55rem; }
+.guided-example details p,.guided-example ol { margin:.5rem 0; }
+.guided-example ol { list-style:decimal; padding-inline-start:1.6rem; }
+.guided-example button { margin-top:.75rem; }

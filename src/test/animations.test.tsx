@@ -9,8 +9,8 @@ import { catalog } from '../lib/catalog'
 import { elements,shells } from '../data/chemistry/elements'
 
 describe('实验模型',()=>{
-  it('七个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(7)
+  it('十二个注册实验均有章节入口',()=>{
+    expect(Object.keys(registry)).toHaveLength(12)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
   })
   it.each([[30,15],[20,20],[15,30],[10,null],[5,-10]])('物距 %s 的像距为 %s', (u,v)=>{
