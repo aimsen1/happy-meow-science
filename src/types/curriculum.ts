@@ -24,7 +24,10 @@ export interface Exercise {
   answer: string
   steps: string[]
   tags: string[]
+  figure?: SectionFigure
 }
+
+export interface SectionFigure { id: string; caption: string }
 
 export interface Section {
   id: string
@@ -34,7 +37,7 @@ export interface Section {
   pitfalls: Pitfall[]
   exercises: Exercise[]
   animationIds: string[]
-  figure?: { id: string; caption: string }
+  figure?: SectionFigure
 }
 
 export interface Chapter {

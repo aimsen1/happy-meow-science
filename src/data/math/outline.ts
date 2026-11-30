@@ -3,6 +3,7 @@ import { pythagorasLessons } from './pythagoras'
 import { quadraticLessons } from './quadratic'
 import { absoluteExercises, pythagorasExercises } from './exercises'
 import { addVolumeLessons } from './volumeLessons'
+import { geometryBasics } from './geometryBasics'
 import { lessons as grade7a } from './grade7a'
 import { lessons as grade7b } from './grade7b'
 import { lessons as grade8a } from './grade8a'
@@ -77,3 +78,12 @@ addVolumeLessons(math8a, grade8a)
 addVolumeLessons(math8b, grade8b)
 addVolumeLessons(math9a, grade9a)
 addVolumeLessons(math9b, grade9b)
+
+addLessons(math7a[3], geometryBasics)
+for (const section of [math7a[3].sections[0], math7a[3].sections[3]]) {
+  section.animationIds.push('cube-net')
+}
+math7a[3].sections[0].figure = {
+  id: 'labeled-cube-net',
+  caption: '以 B 为底面。A、C、E、F 绕各自与 B 的公共边折起，D 随 C 转动后再折下来盖住顶面。',
+}

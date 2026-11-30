@@ -27,3 +27,4 @@
 .math-figure .fig-dot { stroke:none; fill:var(--fig-accent); }
 .math-figure .fig-open { fill:var(--bg); stroke:var(--fig-accent); }
 .math-figure figcaption { max-width:520px; margin:.4rem auto 0; color:var(--muted); font-size:.92rem; line-height:1.6; }
+.chapter-animation-link { margin: .8rem 0 1.45rem; }

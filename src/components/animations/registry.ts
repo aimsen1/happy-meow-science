@@ -5,6 +5,7 @@ import type { SubjectId } from '../../types/curriculum'
 export type AnimationId = keyof typeof animationTopics
 interface Entry { subject: SubjectId; Component: LazyExoticComponent<ComponentType> }
 export const registry = {
+  'cube-net': {subject:'math', Component:lazy(()=>import('./CubeNet').then(m=>({default:m.CubeNet})))},
   parabola: {subject:'math', Component:lazy(()=>import('./Parabola').then(m=>({default:m.Parabola})))},
   pythagoras: {subject:'math', Component:lazy(()=>import('./Pythagoras').then(m=>({default:m.Pythagoras})))},
   lens: {subject:'physics', Component:lazy(()=>import('./Lens').then(m=>({default:m.Lens})))},

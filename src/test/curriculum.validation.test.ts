@@ -26,6 +26,12 @@ describe('教材数据校验', () => {
       expect(section.figure, section.title).toBeDefined()
       expect(Object.hasOwn(mathFigures, section.figure!.id), section.title).toBe(true)
       expect(section.figure!.caption.trim()).toBeTruthy()
+      for (const question of section.exercises) {
+        if (question.figure) {
+          expect(Object.hasOwn(mathFigures, question.figure.id), question.id).toBe(true)
+          expect(question.figure.caption.trim()).toBeTruthy()
+        }
+      }
     }
   })
   it('三科各有至少两章完整样板，逐章检查三档习题与教学内容', () => {
@@ -54,7 +60,7 @@ describe('教材数据校验', () => {
         section.figure?.caption ?? '',
         ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '']),
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),
-        ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps]),
+        ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps,q.figure?.caption ?? '']),
       ]
       for (const text of texts) {
         const formulas = text.match(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g) ?? []

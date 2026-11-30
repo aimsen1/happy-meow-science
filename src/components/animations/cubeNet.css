@@ -1,0 +1,27 @@
+.cube-pattern { margin: 0 0 .8rem; }
+.cube-stage { touch-action: none; cursor: grab; }
+.cube-stage:active { cursor: grabbing; }
+.cube-lab { --cube-highlight: #a83204; }
+.dark .cube-lab { --cube-highlight: #ffc285; }
+.cube-stage .cube-face-letter { fill: #18304b; font-size: 22px; font-weight: 800; pointer-events: none; }
+.cube-hinge { fill: none; stroke: #944812; stroke-width: 4; stroke-dasharray: 7 4; }
+.dark .cube-hinge { stroke: #ffc285; }
+.cube-xray { fill: none; stroke: var(--cube-highlight); stroke-width: 2.5; stroke-dasharray: 4 3; }
+.cube-view { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.45rem; align-items:center; margin:.6rem 0; font-size:.88rem; color:var(--muted); }
+.cube-view .btn-outline { padding:.3rem .55rem; }
+.cube-step { margin:.65rem 0; }
+.cube-transport { margin: .75rem 0; }
+.cube-lab button:disabled { opacity:.55; cursor:default; }
+.cube-inquiry { margin-top:1rem; padding: .9rem 1rem; border-radius:9px; background:var(--tint); }
+.cube-faces { display:flex; flex-wrap:wrap; gap:.4rem; margin:.55rem 0; }
+.cube-faces button { display:flex; gap:.25rem; align-items:center; padding:.2rem .46rem; border:1px solid var(--border); border-radius:5px; }
+.cube-faces button[aria-pressed=true] { color:var(--brand); border-color:var(--brand); background:var(--surface); }
+.cube-faces span { width:.65rem; height:.65rem; border-radius:2px; }
+.cube-feedback:not(:empty) { margin-top:.55rem; }
+.cube-inquiry p { margin-bottom:.5rem; }
+@media(max-width:650px) {
+  .cube-stage .cube-face-letter { font-size:25px; }
+  .cube-step { font-size:.88rem; }
+  .cube-transport { gap:.4rem; }
+  .cube-transport button { padding:.45rem .62rem; }
+}

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { FormulaText } from './FormulaText'
+import type { SectionFigure } from '../types/curriculum'
+import { cubeNets, faceLabels } from '../data/math/cubeNets'
 
 type Point = [x: number, y: number]
 const path = (points: Point[]) => points.map(point => point.join(',')).join(' ')
@@ -52,6 +54,10 @@ export const mathFigures: Record<string, ReactNode> = {
     <path d="M48 55V40H336v15M156 62v36"/>{label(192,32,'总量')}{label(102,86,'甲部分')}{label(243,86,'乙部分')}{label(192,129,'甲部分 + 乙部分 = 总量')}</>,
   net: <>{([[0,1],[1,0],[1,1],[1,2],[2,1],[3,1]] as Point[]).map(([x,y])=><rect key={x+','+y} x={100+x*46} y={17+y*46} width="46" height="46" className={x===1&&y===1?'fig-shade':'fig-fill'}/>)}
     <path className="fig-dash" d="M146 63h46v46h-46zM192 63v46m46-46v46"/>{label(192,176,'沿相邻面的公共边折叠')}</>,
+  'labeled-cube-net': <>{cubeNets[0].cells.map(([x,y],index)=><g key={faceLabels[index]}>
+    <rect x={100+x*46} y={17+y*46} width="46" height="46" className={index===cubeNets[0].base?'fig-shade':'fig-fill'}/>
+    {label(123+x*46,45+y*46,faceLabels[index])}
+  </g>)}</>,
   angle: <><path d="M94 134H320M94 134L296 33M94 134l205-49"/><path className="fig-accent" d="M155 134a61 61 0 0 0-2-16m23-6a86 86 0 0 0-5-16"/>
     {label(82,154,'O')}{label(325,132,'A')}{label(303,29,'B')}{label(317,85,'P')}</>,
   crossing: <><path d="M65 91H319M99 19l186 144"/><path className="fig-accent" d="M233 91a41 41 0 0 1-8 25M151 91a41 41 0 0 1 8-25"/>
@@ -120,7 +126,7 @@ export const mathFigures: Record<string, ReactNode> = {
     {label(87,144,'长 × 高')}{label(191,144,'宽 × 高')}{label(300,144,'长 × 宽')}</>,
 }
 
-export function MathFigure({ figure }: { figure: { id: string; caption: string } }) {
+export function MathFigure({ figure }: { figure: SectionFigure }) {
   return <figure className="math-figure">
     <svg viewBox="0 0 384 184" role="img" aria-label={figure.caption}>{mathFigures[figure.id]}</svg>
     <figcaption><FormulaText>{figure.caption}</FormulaText></figcaption>

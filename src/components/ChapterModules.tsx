@@ -7,6 +7,7 @@ import { isAnimation } from './animations/registry'
 import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 import { MathFigure } from './MathFigure'
+import { animationTopics } from '../data/animationTopics'
 
 const tabs = [
   { id: 'knowledge', name: '核心知识点' }, { id: 'exams', name: '高频考点' }, { id: 'pitfalls', name: '易错题型' },
@@ -52,6 +53,9 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
         {section.figure && <MathFigure figure={section.figure}/>}
+        {section.animationIds.includes('cube-net') && <div className="chapter-animation-link">
+          <button className="btn-fill" onClick={()=>select('animations')}>动手试一试 · {animationTopics['cube-net']}</button>
+        </div>}
         {section.knowledge.map(k => <div className="reading" key={k.title}><h3>{k.title}</h3>
           <FormulaText>{k.explanation}</FormulaText>{k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
       </>
