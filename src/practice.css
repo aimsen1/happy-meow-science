@@ -16,6 +16,12 @@
 input[type=checkbox],input[type=radio] { accent-color:var(--brand); }
 .exercise-card { padding:clamp(.9rem,2.2vw,1.45rem); margin:1rem 0; border:1px solid var(--border); border-radius:12px; background:var(--surface); line-height:1.7; overflow-wrap:anywhere; }
 .exercise-card h3 { font-size:1.07rem; font-weight:650; margin:.75rem 0; }
+.exercise-table { overflow-x:auto; margin:.85rem 0; border:1px solid var(--border); border-radius:8px; padding:.65rem; }
+.exercise-table table { min-width:100%; border-collapse:collapse; text-align:center; }
+.exercise-table caption { caption-side:top; color:var(--muted); text-align:left; padding:.24rem .45rem .65rem; }
+.exercise-table th,.exercise-table td { padding:.45rem .55rem; border:1px solid var(--border); }
+.exercise-table th { background:var(--tint); }
+.evidence-series { margin:.55rem auto 0; max-width:520px; color:var(--muted); font-size:.88rem; }
 .question-meta span,.topic-tags span:not(:first-child) { font-size:.8rem; padding:.12rem .48rem; border-radius:5px; background:var(--tint); color:var(--brand); }
 .question-meta .medium,.question-meta .featured { background:#faedd3; color:#755114; }
 .question-meta .hard { background:#ede6f7; color:#684787; }

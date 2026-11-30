@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 
-const text = (x: number, y: number, value: string) => <text x={x} y={y}>{value}</text>
-const line = (d: string, className?: string) => <path d={d} className={className}/>
-const box = (x: number, y: number, width: number, height: number, className = 'fig-fill') =>
+export const text = (x: number, y: number, value: string) => <text x={x} y={y}>{value}</text>
+export const line = (d: string, className?: string) => <path d={d} className={className}/>
+export const box = (x: number, y: number, width: number, height: number, className = 'fig-fill') =>
   <rect x={x} y={y} width={width} height={height} rx="2" className={className}/>
-const point = (x: number, y: number, radius = 3) => <circle cx={x} cy={y} r={radius} className="fig-dot"/>
-const ring = (x: number, y: number, r: number) => <circle cx={x} cy={y} r={r} className="fig-fill"/>
+export const point = (x: number, y: number, radius = 3) => <circle cx={x} cy={y} r={radius} className="fig-dot"/>
+export const ring = (x: number, y: number, r: number) => <circle cx={x} cy={y} r={r} className="fig-fill"/>
 
-function arrow(x1: number, y1: number, x2: number, y2: number, tone = 'fig-accent') {
+export function arrow(x1: number, y1: number, x2: number, y2: number, tone = 'fig-accent') {
   const angle = Math.atan2(y2 - y1, x2 - x1)
   const x = x2 - 8 * Math.cos(angle)
   const y = y2 - 8 * Math.sin(angle)
@@ -15,7 +15,7 @@ function arrow(x1: number, y1: number, x2: number, y2: number, tone = 'fig-accen
   const dy = 4 * Math.cos(angle)
   return line('M'+x1+' '+y1+'L'+x2+' '+y2+'M'+(x-dx)+' '+(y+dy)+'L'+x2+' '+y2+' '+(x+dx)+' '+(y-dy), tone)
 }
-function flow(labels: string[], y = 78) {
+export function flow(labels: string[], y = 78) {
   const span = 348 / labels.length
   return labels.map((label, i) => {
     const x = 18 + i * span
@@ -23,15 +23,15 @@ function flow(labels: string[], y = 78) {
       {text(x+(span-19)/2, y+22, label)}{i<labels.length-1 && arrow(x+span-19,y+17,x+span,y+17)}</g>
   })
 }
-function wave(x: number, y: number, width: number, amplitude: number, cycles: number) {
+export function wave(x: number, y: number, width: number, amplitude: number, cycles: number) {
   const points = Array.from({length:121}, (_,i) => (x+width*i/120)+','+(y-amplitude*Math.sin(2*Math.PI*cycles*i/120)))
   return <polyline points={points.join(' ')} className="fig-accent"/>
 }
 const graph = (vertical: string, horizontal: string) => <>
   {arrow(55,143,55,24)}{arrow(55,143,348,143)}{text(63,19,vertical)}{text(309,167,horizontal)}
 </>
-const lamp = (x: number,y: number) => <g>{ring(x,y,13)}{line('M'+(x-8)+' '+(y-8)+'l16 16m0-16l-16 16')}</g>
-const meter = (x: number,y: number,unit: string) => <g>{ring(x,y,14)}{text(x,y+5,unit)}</g>
+export const lamp = (x: number,y: number) => <g>{ring(x,y,13)}{line('M'+(x-8)+' '+(y-8)+'l16 16m0-16l-16 16')}</g>
+export const meter = (x: number,y: number,unit: string) => <g>{ring(x,y,14)}{text(x,y+5,unit)}</g>
 const particles = [[54,60],[69,76],[87,54],[85,84],[107,66],[75,106],[102,99],[53,96],[96,120]]
 const emptyVessel = line('M97 34v119h190V34')
 const powerCircuit = <>
@@ -42,6 +42,36 @@ const powerCircuit = <>
 </>
 
 export const physicsFigures: Record<string, ReactNode> = {
+  'sound-medium': <>{arrow(91,47,313,47)}{text(204,33,'声波传播方向')}
+    {[53,121,244,308].map(x=><g key={x}>{[0,12,24].map(dx=><g key={dx}>{[78,98,118].map(y=><g key={y}>{point(x+dx,y,3)}</g>)}</g>)}</g>)}
+    {[170,205,278,357].map(x=><g key={x}>{[78,98,118].map(y=><g key={y}>{point(x,y,3)}</g>)}</g>)}
+    {text(66,149,'较密')}{text(185,149,'较疏')}{text(258,149,'较密')}{arrow(99,171,137,171,'fig-second')}
+    {arrow(137,171,99,171,'fig-second')}{text(221,176,'局部粒子往返振动')}</>,
+  'virtual-lens': <>{line('M32 103h320','fig-dash')}{line('M196 25q-18 78 0 146 18-68 0-146z','fig-fill')}
+    {line('M153 74H196L347 125M153 74L306 177','fig-accent')}
+    {line('M110 45L196 74M110 45L153 74','fig-dash')}{arrow(153,103,153,74)}{arrow(110,103,110,45,'fig-second')}
+    {point(110,103)}{point(196,103)}{point(282,103)}{text(110,124,'F')}{text(282,124,'F')}
+    {text(192,128,'O')}{text(155,148,'物体')}{text(111,29,'正立虚像')}{text(304,32,'出射光发散')}</>,
+  'depth-pressure': <>{line('M50 49v103h287V49','fig-fill')}{line('M50 60h287','fig-accent')}
+    {line('M107 60v63m0-31h104m-104 31h170','fig-dash')}{point(211,92)}{point(277,123)}
+    {text(211,86,'甲')}{text(279,117,'乙')}{text(77,82,'浅')}{text(75,118,'深')}
+    {arrow(215,92,246,92)}{arrow(282,123,329,123,'fig-second')}{text(193,176,'静止、均匀液体中，压强随深度增加')}</>,
+  'float-states': <>{[[29,52],[148,72],[267,91]].map(([x,y],i)=><g key={x}>
+    {box(x,71,88,71,'fig-shade')}{line('M'+x+' 57v85h88V57')}{box(x+30,y,28,34)}
+    {line(i===0?'M30 71h86':'M'+x+' 71h88','fig-accent')}
+    {text(x+44,166,['漂浮','悬浮','仍在下沉'][i])}
+    {arrow(x+44,y+17,x+44,y-10)}{arrow(x+44,y+19,x+44,y+(i===2?55:46),'fig-second')}
+  </g>)}</>,
+  'parallel-resistors': <>{line('M63 92V48h97m64 0h96v89h-96m-64 0H63V92M37 92h26M320 92h27')}
+    {box(160,39,64,18)}{box(160,128,64,18)}{text(191,27,'10 Ω')}{text(191,168,'10 Ω')}
+    {arrow(72,92,108,92)}{arrow(99,36,142,36)}{arrow(99,123,142,123)}
+    {text(188,96,'两支路跨接同一对节点')}{text(188,114,'对应相同电压')}{point(63,92)}{point(320,92)}</>,
+  'energy-bars': <>{text(66,54,'总功')}{box(105,35,244,29)}{text(226,55,'100 J')}
+    {text(62,116,'有用功')}{box(105,97,171,29,'fig-shade')}{text(190,117,'70 J')}
+    {box(276,97,73,29)}{text(313,117,'30 J')}{text(312,149,'额外功')}{text(191,174,'70 J + 30 J = 100 J')}</>,
+  'heat-balance': <>{box(45,61,95,53)}{box(245,61,95,53,'fig-shade')}{arrow(144,87,239,87,'fig-second')}
+    {text(93,93,'热水')}{text(291,93,'冷水')}{text(192,72,'传递能量')}
+    {text(92,139,'内能减少')}{text(289,139,'内能增加')}{text(191,173,'忽略与环境交换时，两者热量等大')}</>,
   ruler: <>{box(44,77,296,48)}{box(124,46,144,25,'fig-shade')}
     {Array.from({length:81},(_,i)=><g key={i}>{line('M'+(52+i*3.6)+' 77v'+(i%10===0?17:i%5===0?12:7))}
       {i%10===0 && text(52+i*3.6,113,String(i/10))}</g>)}

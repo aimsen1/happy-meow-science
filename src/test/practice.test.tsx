@@ -15,6 +15,24 @@ const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('butto
 const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }))
 
 describe('章节学习与分层习题', () => {
+  it('物理图表题和难度可组合筛选，折线数据与解析独立展开', () => {
+    mount('/subject/physics/book/physics-8a/chapter/ch-1?section=s-1&tab=practice')
+    fireEvent.click(screen.getByLabelText('只看图表题'))
+    expect(cards()).toHaveLength(1)
+    expect(within(cards()[0]).getByRole('img',{name:/木条/})).toBeVisible()
+    fireEvent.change(screen.getByLabelText('范围'),{target:{value:'chapter'}})
+    expect(cards()).toHaveLength(4)
+    expect(screen.getAllByRole('table')).toHaveLength(2)
+    fireEvent.change(screen.getByLabelText('难度'),{target:{value:'hard'}})
+    expect(cards()).toHaveLength(2)
+    const chart = within(cards()[0])
+    expect(chart.getByRole('img',{name:/累计路程/})).toBeVisible()
+    expect(chart.queryByText('参考答案')).toBeNull()
+    fireEvent.click(chart.getByRole('button',{name:'查看答案与解析'}))
+    expect(chart.getByText(/落后 8 m/)).toBeVisible()
+    expect(chart.getByText('展开图中数据').closest('details')).not.toHaveAttribute('open')
+    expect(within(cards()[1]).queryByText('参考答案')).toBeNull()
+  })
   it('切换五个模块，展示对应知识、考点和错因', async () => {
     mount(row.path)
     expect(screen.getAllByRole('tab')).toHaveLength(5)

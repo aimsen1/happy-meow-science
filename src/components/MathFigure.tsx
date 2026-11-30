@@ -5,6 +5,7 @@ import { Dialog } from './Dialog'
 import type { SectionFigure } from '../types/curriculum'
 import { cubeNets, faceLabels } from '../data/math/cubeNets'
 import { physicsFigures } from './PhysicsFigures'
+import { physicsExerciseFigures } from './PhysicsExerciseFigures'
 import { chemistryFigures } from './ChemistryFigures'
 
 type Point = [x: number, y: number]
@@ -133,6 +134,7 @@ export const mathFigures: Record<string, ReactNode> = {
 export const lessonFigures = {
   ...mathFigures,
   ...Object.fromEntries(Object.entries(physicsFigures).map(([id, drawing]) => ['physics-'+id, drawing])),
+  ...Object.fromEntries(Object.entries(physicsExerciseFigures).map(([id, drawing]) => ['physics-exercise-'+id, drawing])),
   ...Object.fromEntries(Object.entries(chemistryFigures).map(([id, drawing]) => ['chemistry-'+id, drawing])),
 }
 

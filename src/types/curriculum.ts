@@ -33,9 +33,28 @@ export interface Exercise {
   steps: string[]
   tags: string[]
   figure?: SectionFigure
+  evidence?: ExerciseEvidence
 }
 
 export interface SectionFigure { id: string; caption: string }
+
+export type ExerciseEvidence =
+  | { kind: 'table'; caption: string; headers: string[]; rows: string[][] }
+  | { kind: 'plot'; caption: string; x: string; y: string; xTicks: number[]; yTicks: number[];
+      series: { label: string; points: [number, number][] }[] }
+  | { kind: 'ruler'; caption: string; start: number; end: number; majorFrom: number; majorTo: number }
+
+export interface LessonPhoto {
+  file: string
+  width: number
+  height: number
+  alt: string
+  caption: string
+  author: string
+  source: string
+  license: string
+  licenseUrl?: string
+}
 
 export interface WorkedExample {
   prompt: string
@@ -55,6 +74,8 @@ export interface Section {
   figure?: SectionFigure
   knowledgeCheck?: KnowledgeCheck
   workedExample?: WorkedExample
+  photo?: LessonPhoto
+  reference?: string
 }
 
 export interface Chapter {

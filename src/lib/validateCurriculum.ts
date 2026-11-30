@@ -1,5 +1,27 @@
-import type { Book } from '../types/curriculum'
+import type { Book, ExerciseEvidence } from '../types/curriculum'
 import { animationTopics } from '../data/animationTopics'
+
+function validEvidence(evidence: ExerciseEvidence): boolean {
+  if (!evidence.caption.trim()) return false
+  if (evidence.kind === 'table') {
+    return evidence.headers.length > 1 && evidence.headers.every(cell => cell.trim())
+      && evidence.rows.length > 0 && evidence.rows.every(row =>
+        row.length === evidence.headers.length && row.every(cell => cell.trim()))
+  }
+  if (evidence.kind === 'ruler') {
+    const { start, end, majorFrom, majorTo } = evidence
+    return Number.isInteger(majorFrom) && Number.isInteger(majorTo)
+      && majorFrom >= 0 && majorTo-majorFrom <= 20 && majorFrom <= start && start < end && end <= majorTo
+  }
+  const { x, y, xTicks, yTicks, series } = evidence
+  const validTicks = (ticks: number[]) => ticks.length >= 2
+    && ticks.every((value,i) => Number.isFinite(value) && (i === 0 || value > ticks[i-1]))
+  const inRange = (value: number, ticks: number[]) => value >= ticks[0] && value <= ticks.at(-1)!
+  return !!x.trim() && !!y.trim() && validTicks(xTicks) && validTicks(yTicks)
+    && series.length >= 1 && series.length <= 2 && new Set(series.map(s => s.label)).size === series.length
+    && series.every(s => s.label.trim() && s.points.length >= 2
+      && s.points.every(([px,py],i) => inRange(px,xTicks) && inRange(py,yTicks) && (i === 0 || px >= s.points[i-1][0])))
+}
 
 /** Return all errors with their locations so editors can fix a whole import in one pass. */
 export function validateCurriculum(books: Book[]): string[] {
@@ -44,6 +66,7 @@ export function validateCurriculum(books: Book[]): string[] {
             || q.correctOption < 0 || q.correctOption >= (q.options?.length ?? 0))) {
             errors.push(sp + '/' + q.id + ' 正确选项索引无效')
           }
+          if (q.evidence && !validEvidence(q.evidence)) errors.push(sp + '/' + q.id + ' 题目图表数据无效')
         }
       }
     }

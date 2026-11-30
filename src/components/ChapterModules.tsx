@@ -7,6 +7,7 @@ import { isAnimation } from './animations/registry'
 import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 import { MathFigure } from './MathFigure'
+import { PhotoFigure } from './PhotoFigure'
 import { animationTopics } from '../data/animationTopics'
 
 const tabs = [
@@ -34,6 +35,7 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
   const [type, setType] = useState('')
   const [keyword, setKeyword] = useState('')
   const [unfinished, setUnfinished] = useState(false)
+  const [visual, setVisual] = useState(false)
   const pageSize = 12
   const [limit, setLimit] = useState(pageSize)
   const chapterQuestions = chapter.sections.flatMap(s=>s.exercises)
@@ -41,7 +43,7 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
   const query = keyword.normalize('NFKC').toLowerCase().trim()
   const mastered = new Set(study.masteredIds)
   const questions = source.filter(q => (!difficulty || q.difficulty === difficulty) && (!featured || q.featured)
-    && (!type || q.type === type) && (!unfinished || !mastered.has(q.id))
+    && (!type || q.type === type) && (!unfinished || !mastered.has(q.id)) && (!visual || q.evidence || q.figure)
     && (!query || [q.prompt, ...q.tags].some(text => text.normalize('NFKC').toLowerCase().includes(query))))
   function clearFilters() {
     setDifficulty('')
@@ -49,6 +51,7 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
     setType('')
     setKeyword('')
     setUnfinished(false)
+    setVisual(false)
     setLimit(pageSize)
   }
   if (!chapterQuestions.length) return <p className="module-empty">本章暂未收录习题。</p>
@@ -61,6 +64,7 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
     <label>搜本组题目<input type="search" placeholder="题干或知识点" value={keyword} onChange={e=>setKeyword(e.target.value)}/></label>
     <label className="check-filter"><input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)}/>只看重点习题</label>
     <label className="check-filter"><input type="checkbox" checked={unfinished} onChange={e => setUnfinished(e.target.checked)}/>只看未掌握</label>
+    {chapterQuestions.some(q=>q.evidence||q.figure)&&<label className="check-filter"><input type="checkbox" checked={visual} onChange={e=>setVisual(e.target.checked)}/>只看图表题</label>}
     <small aria-live="polite">共 {questions.length} 道</small></div>
     {questions.slice(0,limit).map(q => <ExerciseCard key={q.id} question={q} study={study}/>)}
     {questions.length > limit && <button className="btn-outline" onClick={() => setLimit(value=>value+pageSize)}>再显示 {Math.min(pageSize,questions.length-limit)} 道</button>}
@@ -96,9 +100,11 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
         {section.animationIds.some(isAnimation) && <div className="chapter-animation-link">
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
         </div>}
-        {section.knowledge.map(k => <div className={'reading'+(k.details?' concept-card':'')} key={k.title}><h3>{k.title}</h3>
+        {section.reference&&<p className="lesson-reference"><Link className="text-link" to={section.reference}>查本节的公式与单位</Link></p>}
+        {section.knowledge.map((k,index) => <div className={'reading'+(k.details?' concept-card':'')} key={k.title}><h3>{k.title}</h3>
           <p className={k.details?'concept-definition':undefined}><FormulaText>{k.explanation}</FormulaText></p>
           {k.figure && <MathFigure figure={k.figure} zoomTitle={k.title}/>}
+          {index===0&&section.photo&&<PhotoFigure photo={section.photo}/>}
           {k.details?.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>)}
           {k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
         {section.knowledgeCheck && <section className="guided-example concept-check">

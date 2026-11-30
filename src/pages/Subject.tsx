@@ -12,6 +12,7 @@ import { TextbookReader } from '../components/TextbookReader'
 import type { Book } from '../types/curriculum'
 import { NotFound } from './NotFound'
 import { ChemistryExploreLinks } from './ChemistryExplore'
+import { PhysicsResourceLinks } from './PhysicsResources'
 
 export function Subject() {
   const { subjectId, bookId } = useParams()
@@ -25,7 +26,7 @@ export function Subject() {
   if (!subject || (bookId && !volumes.some(b => b.id === bookId))) return <NotFound/>
   return <><section className={'destination subject-card ' + subject.id}>
     <div className="card-top"><span className="english">{subject.english}</span><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/></div>
-  </section><section className="library"><h2>教材与章节</h2>
+  </section>{subject.id==='physics'&&!bookId&&<PhysicsResourceLinks/>}<section className="library"><h2>教材与章节</h2>
     {volumes.map(book => {
       const rows = catalog.filter(row => row.book === book)
       const expanded = bookId === book.id

@@ -4,6 +4,7 @@ import type { Difficulty, Exercise } from '../types/curriculum'
 import { toggleExercise, type Study } from '../lib/study'
 import { FormulaText } from './FormulaText'
 import { MathFigure } from './MathFigure'
+import { ExerciseEvidenceView } from './ExerciseEvidenceView'
 
 const difficultyNames: Record<Difficulty, string> = { easy: '简单', medium: '中等', hard: '难' }
 const typeNames = { choice: '选择题', fill: '填空题', solution: '解答题' }
@@ -27,7 +28,8 @@ export function ExerciseCard({ question: q, study }: { question: Exercise; study
     <div className="question-meta"><span>{typeNames[q.type]}</span><span className={'level ' + q.difficulty}>{difficultyNames[q.difficulty]}</span>
       {q.featured && <span className="featured"><Star size={13}/>重点习题</span>}</div>
     <h3 id={id + '-prompt'}><FormulaText>{q.prompt}</FormulaText></h3>
-    {q.figure && <MathFigure figure={q.figure}/>}
+    {q.figure && <MathFigure figure={q.figure} zoomTitle="习题图示"/>}
+    {q.evidence && <ExerciseEvidenceView evidence={q.evidence}/>}
     {q.type === 'choice' ? <fieldset className="choices"><legend className="sr-only">选择你的答案</legend>
       {q.options?.map((option, index) => <label key={index}><input type="radio" name={id} checked={attempt === String(index)} onChange={() => { setAttempt(String(index)); setChecked(false) }}/>
         <span>{String.fromCharCode(65+index)}. <FormulaText>{option}</FormulaText></span></label>)}</fieldset>

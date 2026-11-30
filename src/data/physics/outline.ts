@@ -11,6 +11,18 @@ import { lessons as heat } from './grade9Heat'
 import { lessons as electricity } from './grade9Electric'
 import { lessons as magnetism } from './grade9Magnetism'
 import { lessons as energy } from './grade9Energy'
+import { applyPhysicsGuide } from './guide'
+import { guide as basicGuide } from './guideBasic'
+import { guide as opticsGuide } from './guideOptics'
+import { guide as mechanicsGuide } from './guideMechanics'
+import { guide as thermalGuide } from './guideThermal'
+import { guide as electricGuide } from './guideElectric'
+import { guide as modernGuide } from './guideModern'
+import { addVisualPractice } from './visualPractice'
+import { visual as visual8a } from './visual8a'
+import { visual as visual8b } from './visual8b'
+import { visual as visual9Foundations } from './visual9Foundations'
+import { visual as visual9Applications } from './visual9Applications'
 
 export const physics8a = [
   chapter(1, '机械运动', ['长度和时间的测量', '运动的描述', '运动的快慢', '测量平均速度']),
@@ -56,6 +68,12 @@ physics9[4].sections[1].knowledge[0].tip = '先圈出研究对象，让电压、
 addVolumeLessons('physics', physics8a, { ...motion, ...optics })
 addVolumeLessons('physics', physics8b, { ...mechanics, ...machines })
 addVolumeLessons('physics', physics9, { ...heat, ...electricity, ...magnetism, ...energy })
+applyPhysicsGuide([...physics8a,...physics8b,...physics9], {
+  ...basicGuide,...opticsGuide,...mechanicsGuide,...thermalGuide,...electricGuide,...modernGuide,
+})
+addVisualPractice([...physics8a,...physics8b,...physics9], {
+  ...visual8a,...visual8b,...visual9Foundations,...visual9Applications,
+})
 
 for (const section of physics8a[0].sections.slice(1)) section.animationIds.push('motion-lab')
 physics8a[1].sections[1].animationIds.push('sound-lab')

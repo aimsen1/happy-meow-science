@@ -10,10 +10,12 @@ import 'katex/contrib/mhchem'
 import { lessonFigures, mathFigures } from '../components/MathFigure'
 import { chemistryExploreIndex } from '../data/chemistry/explore'
 import { animationTopics } from '../data/animationTopics'
+import { lifePhysics } from '../data/physics/life'
+import { formulas, units } from '../data/physics/reference'
 
 describe('教材数据校验', () => {
   it.each([
-    ['physics',3,22,85,444],
+    ['physics',3,22,85,529],
     ['chemistry',2,12,42,273],
   ] as const)('%s 全册均有讲解、示意图、跟做例题及分层题', (subject, bookCount, chapterCount, sectionCount, exerciseCount) => {
     const volumes = books.filter(book=>book.subject===subject)
@@ -36,6 +38,45 @@ describe('教材数据校验', () => {
       expect(section.exercises.length,section.title).toBeGreaterThanOrEqual(4)
       for (const difficulty of ['easy','medium','hard']) expect(section.exercises.some(q=>q.difficulty===difficulty),section.title).toBe(true)
       expect(section.exercises.some(q=>q.featured),section.title).toBe(true)
+    }
+  })
+  it('物理每节含精讲、自检与原创图表题，各类证据都能显示', () => {
+    const sections = books.filter(book=>book.subject==='physics').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))
+    const evidence = new Set<string>()
+    for (const section of sections) {
+      expect(section.knowledge.length,section.title).toBeGreaterThanOrEqual(5)
+      expect(section.knowledge.filter(point=>(point.details?.length??0)>=2),section.title).toHaveLength(3)
+      expect(section.knowledgeCheck?.question,section.title).toBeTruthy()
+      expect(section.knowledgeCheck?.answer,section.title).toBeTruthy()
+      expect(section.reference,section.title).toMatch(/^\/subject\/physics\/reference\?group=/)
+      for (const point of section.knowledge) {
+        if (point.figure) expect(Object.hasOwn(lessonFigures,point.figure.id),point.title).toBe(true)
+      }
+      const visual = section.exercises.filter(q=>q.id.includes('-visual-'))
+      expect(visual,section.title).toHaveLength(1)
+      const question = visual[0]
+      if (question.figure) expect(Object.hasOwn(lessonFigures,question.figure.id),question.id).toBe(true)
+      expect(question.figure||question.evidence,question.id).toBeTruthy()
+      expect(question.steps.length,question.id).toBeGreaterThanOrEqual(2)
+      evidence.add(question.evidence?.kind??'figure')
+    }
+    expect(evidence).toEqual(new Set(['ruler','plot','table','figure']))
+  })
+  it('物理生活照片保存在静态目录，案例和速查项关联有效课时', () => {
+    const chapters = books.filter(book=>book.subject==='physics').flatMap(book=>book.chapters)
+    expect(lifePhysics).toHaveLength(10)
+    expect(formulas).toHaveLength(42)
+    expect(units).toHaveLength(30)
+    for (const {chapter,section,photo,figure} of lifePhysics) {
+      expect(chapters.find(ch=>ch.number===chapter)?.sections[section-1]?.photo).toBe(photo)
+      expect(existsSync(join('public',photo.file)),photo.file).toBe(true)
+      expect(photo.source).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+      expect(photo.author).toBeTruthy()
+      expect(photo.license).toBeTruthy()
+      expect(Object.hasOwn(lessonFigures,figure.id)).toBe(true)
+    }
+    for (const [,chapter,title] of [...formulas,...units]) {
+      expect(chapters.some(ch=>ch.number===chapter),title).toBe(true)
     }
   })
   it('三科每章均有新增客观题和综合题，答案与选项对应', () => {
@@ -153,7 +194,8 @@ describe('教材数据校验', () => {
         section.knowledgeCheck?.question ?? '', section.knowledgeCheck?.answer ?? '',
         ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '',...(k.details ?? []),k.figure?.caption ?? '']),
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),
-        ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps,q.figure?.caption ?? '']),
+        ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps,q.figure?.caption ?? '',
+          q.evidence?.caption ?? '',...(q.evidence?.kind==='table'?[...q.evidence.headers,...q.evidence.rows.flat()]:[])]),
       ]
       return { title:section.title, texts }
     })
@@ -161,7 +203,12 @@ describe('教材数据校验', () => {
       title:article.title, texts:[...article.paragraphs,article.question,article.answer,article.figure.caption,
         article.context.explanation,article.context.figure.caption],
     }))
-    for (const {title,texts} of [...lessons,...articles]) {
+    const physics = [
+      ...formulas.map(([, ,title,equation,...details])=>({title,texts:['$'+equation+'$',...details]})),
+      ...units.map(([, ,title,...texts])=>({title,texts})),
+      ...lifePhysics.map(({title,body,why,answer,figure})=>({title,texts:[body,why,answer,figure.caption]})),
+    ]
+    for (const {title,texts} of [...lessons,...articles,...physics]) {
       for (const text of texts) {
         const formulas = text.match(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g) ?? []
         for (const formula of formulas) {
@@ -206,9 +253,11 @@ describe('教材数据校验', () => {
     section.animationIds.push('missing-animation')
     const q: Exercise = { id:'test-q', type:'choice', difficulty:'easy', featured:true, prompt:'计算 1+1。', options:['1','2'], answer:'2', steps:['相加得到 2。'], tags:['加法'] }
     section.exercises.push(q, { ...q, difficulty:'invalid' as Difficulty, steps:[] })
+    q.evidence = { kind:'plot', caption:'矛盾数据', x:'自变量', y:'因变量', xTicks:[0,0], yTicks:[0,1], series:[] }
     const errors = validateCurriculum([book]).join(' ')
     expect(errors).toContain('未知动画 ID')
     expect(errors).toContain('习题难度或必填字段')
+    expect(errors).toContain('题目图表数据无效')
     expect(errors).toContain('book/math-7a/ch-1 ID')
     expect(errors).toContain('exercise/test-q ID')
   })

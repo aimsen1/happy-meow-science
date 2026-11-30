@@ -17,6 +17,32 @@ beforeAll(() => {
 })
 
 describe('分册、章节与搜索', () => {
+  it('物理速查可过滤公式和换算，并回到关联章节', () => {
+    open('/subject/physics')
+    fireEvent.click(screen.getByRole('link',{name:/物理公式合集/}))
+    const search = screen.getByRole('searchbox',{name:'搜索名称、符号或单位'})
+    fireEvent.change(search,{target:{value:'阿基米德'}})
+    expect(screen.getByRole('heading',{name:'阿基米德原理'})).toBeVisible()
+    expect(screen.queryByRole('heading',{name:'固体压强'})).toBeNull()
+    fireEvent.click(screen.getByRole('link',{name:'浮力'}))
+    expect(screen.getByRole('heading',{name:'浮力',level:1})).toBeVisible()
+    fireEvent.click(screen.getByRole('link',{name:'查本节的公式与单位'}))
+    fireEvent.click(screen.getByRole('button',{name:'单位与换算'}))
+    fireEvent.change(screen.getByRole('searchbox',{name:'搜索名称、符号或单位'}),{target:{value:'kWh'}})
+    expect(screen.queryByRole('rowheader',{name:'电能'})).toBeNull()
+    fireEvent.change(screen.getByRole('combobox',{name:'主题'}),{target:{value:'electric'}})
+    expect(screen.getByRole('rowheader',{name:'电能'})).toBeVisible()
+  })
+  it('生活中的物理展示照片署名、放大图和关联课时', () => {
+    open('/subject/physics/life')
+    expect(screen.getAllByRole('button',{name:/放大照片/})).toHaveLength(10)
+    fireEvent.click(screen.getAllByRole('button',{name:/放大照片/})[0])
+    expect(screen.getByRole('dialog',{name:'实物照片'})).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'关闭弹窗'}))
+    fireEvent.click(screen.getByRole('link',{name:'长度和时间的测量'}))
+    expect(screen.getByRole('heading',{name:'长度和时间的测量'})).toBeVisible()
+    expect(screen.getByRole('link',{name:/Wikimedia Commons/})).toHaveAttribute('href',expect.stringMatching(/^https:\/\/commons\.wikimedia\.org/))
+  })
   it.each(books)('$id 的目录链接与每个章节入口均可访问', book => {
     const view = open(bookPath(book))
     const links = Array.from(view.container.querySelectorAll('a.tree-section'), a => a.getAttribute('href'))
