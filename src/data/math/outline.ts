@@ -2,6 +2,13 @@ import { addLessons, chapter, sectionContent } from '../outline'
 import { pythagorasLessons } from './pythagoras'
 import { quadraticLessons } from './quadratic'
 import { absoluteExercises, pythagorasExercises } from './exercises'
+import { addVolumeLessons } from './volumeLessons'
+import { lessons as grade7a } from './grade7a'
+import { lessons as grade7b } from './grade7b'
+import { lessons as grade8a } from './grade8a'
+import { lessons as grade8b } from './grade8b'
+import { lessons as grade9a } from './grade9a'
+import { lessons as grade9b } from './grade9b'
 
 export const math7a = [
   chapter(1, '有理数', ['正数和负数', '有理数', '有理数的加减法', '有理数的乘除法', '有理数的乘方']),
@@ -63,3 +70,10 @@ math7a[0].sections[1].knowledge[0].tip = '先画数轴，再读距离。'
 math8b[1].sections[0].exercises.push(...pythagorasExercises)
 math8b[1].sections[0].examPoints.push({ title: '把生活情境转化为直角三角形', frequency: 4, method: '标出直角与斜边，统一长度单位后列平方关系。' })
 math8b[1].sections[0].knowledge[0].tip = '直角对斜边，斜边的平方单独放在等号一边。'
+
+addVolumeLessons(math7a, grade7a)
+addVolumeLessons(math7b, grade7b)
+addVolumeLessons(math8a, grade8a)
+addVolumeLessons(math8b, grade8b)
+addVolumeLessons(math9a, grade9a)
+addVolumeLessons(math9b, grade9b)

@@ -7,8 +7,27 @@ import type { Difficulty, Exercise } from '../types/curriculum'
 import { featuredChapters } from '../data/featured'
 import katex from 'katex'
 import 'katex/contrib/mhchem'
+import { mathFigures } from '../components/MathFigure'
 
 describe('教材数据校验', () => {
+  it('数学六册每一节均有知识、联想、考点、易错辨析与原创练习', () => {
+    const volumes = books.filter(book => book.subject === 'math')
+    expect(volumes).toHaveLength(6)
+    const chapters = volumes.flatMap(book => book.chapters)
+    const sections = chapters.flatMap(chapter => chapter.sections)
+    expect(chapters).toHaveLength(29)
+    expect(sections).toHaveLength(89)
+    for (const section of sections) {
+      expect(section.knowledge.length, section.title).toBeGreaterThanOrEqual(2)
+      expect(section.knowledge.some(point => point.tip?.trim()), section.title).toBe(true)
+      expect(section.examPoints.length, section.title).toBeGreaterThan(0)
+      expect(section.pitfalls.length, section.title).toBeGreaterThan(0)
+      expect(section.exercises.length, section.title).toBeGreaterThanOrEqual(2)
+      expect(section.figure, section.title).toBeDefined()
+      expect(Object.hasOwn(mathFigures, section.figure!.id), section.title).toBe(true)
+      expect(section.figure!.caption.trim()).toBeTruthy()
+    }
+  })
   it('三科各有至少两章完整样板，逐章检查三档习题与教学内容', () => {
     const totals = { math:0, physics:0, chemistry:0 }
     const seen = new Set<string>()
@@ -29,8 +48,10 @@ describe('教材数据校验', () => {
     for (const count of Object.values(totals)) expect(count).toBeGreaterThanOrEqual(2)
   })
   it('实际题干、知识点、答案和解析中的公式均可由 KaTeX 与 mhchem 渲染', () => {
+    const errors: string[] = []
     for (const section of books.flatMap(b=>b.chapters.flatMap(c=>c.sections))) {
       const texts = [
+        section.figure?.caption ?? '',
         ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '']),
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),
         ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps]),
@@ -39,10 +60,15 @@ describe('教材数据校验', () => {
         const formulas = text.match(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g) ?? []
         for (const formula of formulas) {
           const n = formula.startsWith('$$') ? 2 : 1
-          expect(()=>katex.renderToString(formula.slice(n,-n),{throwOnError:true,strict:'error'}),formula).not.toThrow()
+          try {
+            katex.renderToString(formula.slice(n,-n), { throwOnError: true, strict: 'error' })
+          } catch (error) {
+            errors.push(section.title + ' ' + formula + ' ' + String(error))
+          }
         }
       }
     }
+    expect(errors).toEqual([])
   })
   it('每册教材使用独立的官方阅读页与备用详情页', () => {
     const pepBooks = books.filter(b => b.edition.startsWith('人教版'))

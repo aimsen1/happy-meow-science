@@ -6,6 +6,7 @@ import { Experiment } from './animations/Experiment'
 import { isAnimation } from './animations/registry'
 import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
+import { MathFigure } from './MathFigure'
 
 const tabs = [
   { id: 'knowledge', name: '核心知识点' }, { id: 'exams', name: '高频考点' }, { id: 'pitfalls', name: '易错题型' },
@@ -49,8 +50,11 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
         e.preventDefault(); select(tabs[target].id); buttons.current[target]?.focus()
       }}>{item.name}</button>)}</div>
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}>
-      {tab.id === 'knowledge' && (section.knowledge.length ? section.knowledge.map(k => <div className="reading" key={k.title}><h3>{k.title}</h3>
-        <FormulaText>{k.explanation}</FormulaText>{k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)
+      {tab.id === 'knowledge' && (section.knowledge.length ? <>
+        {section.figure && <MathFigure figure={section.figure}/>}
+        {section.knowledge.map(k => <div className="reading" key={k.title}><h3>{k.title}</h3>
+          <FormulaText>{k.explanation}</FormulaText>{k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
+      </>
         : <p className="module-empty">本节已收录目录。<Link className="text-link" to={bookUrl}>查看本册电子教材</Link></p>)}
       {tab.id === 'exams' && (section.examPoints.length ? section.examPoints.map(point => <div className="reading tip" key={point.title}>
         <h3>{point.title}</h3><small aria-label={'考频参考 '+point.frequency+' 星'}>考频参考 {'★'.repeat(point.frequency)}{'☆'.repeat(5-point.frequency)}</small>

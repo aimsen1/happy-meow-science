@@ -6,6 +6,7 @@ import './styles.css'
 import './catalog.css'
 import './practice.css'
 import './lab.css'
+import './math.css'
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

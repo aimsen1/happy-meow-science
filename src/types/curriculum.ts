@@ -34,6 +34,7 @@ export interface Section {
   pitfalls: Pitfall[]
   exercises: Exercise[]
   animationIds: string[]
+  figure?: { id: string; caption: string }
 }
 
 export interface Chapter {

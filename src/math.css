@@ -1,0 +1,29 @@
+.math-figure {
+  --fig-line: #345a88;
+  --fig-accent: #166f92;
+  --fig-second: #9c4a15;
+  --fig-wash: #deedf8;
+  --fig-shade: #b8dfdb;
+  margin: 1rem 0 1.4rem;
+  padding: .75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.dark .math-figure {
+  --fig-line: #b0cdf6;
+  --fig-accent: #83d5ec;
+  --fig-second: #ffbf80;
+  --fig-wash: #223a52;
+  --fig-shade: #264a49;
+}
+.math-figure svg { display:block; width:min(100%, 520px); height:auto; margin:auto; fill:none; stroke:var(--fig-line); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+.math-figure text { font:14px system-ui,sans-serif; text-anchor:middle; fill:var(--ink); stroke:none; }
+.math-figure .fig-fill { fill:var(--fig-wash); }
+.math-figure .fig-shade { fill:var(--fig-shade); }
+.math-figure .fig-accent { stroke:var(--fig-accent); }
+.math-figure .fig-second { stroke:var(--fig-second); }
+.math-figure .fig-dash { stroke-dasharray:4 4; }
+.math-figure .fig-dot { stroke:none; fill:var(--fig-accent); }
+.math-figure .fig-open { fill:var(--bg); stroke:var(--fig-accent); }
+.math-figure figcaption { max-width:520px; margin:.4rem auto 0; color:var(--muted); font-size:.92rem; line-height:1.6; }
