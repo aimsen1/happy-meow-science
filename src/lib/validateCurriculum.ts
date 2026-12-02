@@ -73,10 +73,12 @@ export function validateCurriculum(books: Book[]): string[] {
             errors.push(sp + ' 易混概念对照不完整')
           }
         }
-        for (const example of [s.workedExample,s.followUpExample]) {
+        for (const example of [s.workedExample,s.followUpExample,s.visualExample]) {
           if (example && (![example.prompt,example.strategy,example.answer].every(nonempty)
             || !textList(example.steps) || example.steps.length < 2)) errors.push(sp + ' 跟做例题不完整')
+          if (example?.evidence && !validEvidence(example.evidence)) errors.push(sp + ' 例题图表数据无效')
         }
+        if (s.visualExample && !s.visualExample.evidence) errors.push(sp + ' 图解例题缺少图表')
         if (s.lessonMap) {
           const { kind,takeaway,nodes,figure } = s.lessonMap
           if (!['compare','process','model'].includes(kind) || !nonempty(takeaway)

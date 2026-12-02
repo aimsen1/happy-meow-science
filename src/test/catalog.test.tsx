@@ -149,7 +149,7 @@ describe('分册、章节与搜索', () => {
   })
   it.each([
     ['/subject/physics/book/physics-8b/chapter/ch-8?section=s-2','相互作用力','同一物体'],
-    ['/subject/chemistry/book/chemistry-9a/chapter/ch-5?section=s-1','从称量看','4 个 H'],
+    ['/subject/chemistry/book/chemistry-9a/chapter/ch-5?section=s-1','圈出称量边界','称量边界'],
   ])('科学课时先展示重点和图，概念例子可独立展开', (path,label,caption) => {
     const view = open(path)
     const map = view.container.querySelector('.lesson-map')!

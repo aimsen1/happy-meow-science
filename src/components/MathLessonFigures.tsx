@@ -173,24 +173,6 @@ export const mathLessonFigures: Record<string,ReactNode> = {
         {text(x+55,154,['两个实根','一个重根','无实根'][i])}</g>
     })}
   </>,
-  'parabola-transform': <>
-    {[23,212].map((left,index)=>{
-      const xOrigin=left+56,axis=xOrigin+25,sign=index===0?1:-1
-      const y=(value:number)=>93-19*value
-      const curve=Array.from({length:57},(_,i)=>{
-        const x=-1+4*i/56
-        return (xOrigin+25*x)+','+y(sign*((x-1)**2-2))
-      }).join(' ')
-      return <g key={left}>
-        {arrow(left,93,left+144,93,'')}{arrow(xOrigin,148,xOrigin,34,'')}
-        {wire(axis,36,axis,147)}<polyline className="fig-accent" points={curve}/>
-        {dot(axis,y(-2*sign))}{dot(xOrigin,y(-sign))}{dot(xOrigin+50,y(-sign))}
-        {text(left+82,23,index===0?'y = (x − 1)² − 2':'y = −(x − 1)² + 2')}
-        {text(axis,159,'x = 1')}
-        {text(left+83,180,index===0?'顶点 (1, −2)':'顶点 (1, 2)')}
-      </g>
-    })}
-  </>,
   'parabola-sign': <>
     {arrow(30,94,350,94,'')}{arrow(193,156,193,19,'')}
     {ink('M70 40Q192 222 314 40','fig-accent')}{dot(114,94)}{dot(270,94)}
@@ -236,13 +218,5 @@ export const mathLessonFigures: Record<string,ReactNode> = {
     {ink('M44 151h296M76 151v-35h229V26M305 116v35M76 116L305 26')}
     {ink('M291 116v-14h14M111 116a35 35 0 0 0-2-13','fig-accent')}
     {text(132,107,'仰角')}{text(197,137,'水平距离')}{text(55,138,'眼高')}{text(331,74,'高度差')}
-  </>,
-  'blocks-max': <>
-    {box(45,42,86,86)}{grid(45,42,2,2,43,'')}
-    {text(66,69,'2')}{text(109,69,'1')}{text(66,114,'1')}{text(109,114,'3')}
-    {arrow(87,165,87,137)}{arrow(152,86,216,86)}
-    {box(243,85,32,49)}{box(275,61,32,73,'fig-shade')}{grid(243,85,1,2,24,'')}
-    {ink('M275 85h32m-32 24h32')}{text(260,154,'2 格')}{text(293,154,'3 格')}
-    {text(289,40,'主视轮廓')}
   </>,
 }

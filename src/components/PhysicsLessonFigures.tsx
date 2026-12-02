@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { arrow, box, lamp, line, meter, point, ring, text } from './PhysicsFigures'
+import { arrow, box, line, meter, point, ring, text } from './PhysicsFigures'
 
 const track = 'M32 127h318'
 
@@ -17,14 +17,6 @@ export const physicsLessonFigures: Record<string,ReactNode> = {
     {text(43,140,'后')}{line('M62 164h286')}{carriage(186,110)}{point(284,164)}
     {line('M284 67v99','fig-dash')}{text(284,56,'站台标记')}
     {line('M137 65L249 139','fig-dash')}
-  </>,
-  'lens-zones': <>
-    {box(25,72,79,42)}{box(106,72,87,42,'fig-shade')}{box(195,72,74,42)}
-    {text(65,98,'缩小实像')}{text(149,98,'放大实像')}{text(232,98,'放大虚像')}
-    {line('M25 123h330')}{line('M105 61v70m89-70v70','fig-dash')}
-    {line('M283 29q-22 64 0 128 22-64 0-128z','fig-fill')}{point(283,123)}
-    {text(105,150,'2F')}{text(194,150,'F')}{text(283,174,'光心')}
-    {text(105,46,'等大实像')}{text(194,46,'出射光平行')}
   </>,
   'density-slope': <>
     {arrow(65,146,65,29)}{arrow(65,146,341,146)}
@@ -47,12 +39,6 @@ export const physicsLessonFigures: Record<string,ReactNode> = {
     {line('M76 104l54-72m-4.5 6 6 4.5 4.5-6','fig-accent')}
     {text(64,92,'O')}{text(90,51,'力臂')}{text(225,88,'作用点')}{point(226,104)}
     {text(263,172,'力的作用线')}{text(148,145,'由 O 作垂线')}
-  </>,
-  topology: <>
-    {line('M24 89h23m26 0h41m26 0h24M222 89h24m94 0h22M246 89V52h33m26 0h35v74h-35m-26 0h-33V89')}
-    {lamp(60,89)}{lamp(127,89)}{lamp(292,52)}{lamp(292,126)}{point(246,89)}{point(340,89)}
-    {text(91,41,'一条路径')}{text(291,26,'两条支路')}
-    {text(90,163,'串联')}{text(290,163,'并联')}
   </>,
   'phase-heat': <>
     {arrow(57,144,57,29)}{arrow(57,144,347,144)}

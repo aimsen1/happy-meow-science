@@ -10,6 +10,7 @@ import { MathFigure } from './MathFigure'
 import { PhotoFigure } from './PhotoFigure'
 import { ConceptDetails, LessonMap } from './LessonMap'
 import { ConceptComparisons } from './ConceptComparisons'
+import { ExerciseEvidenceView } from './ExerciseEvidenceView'
 import { animationTopics } from '../data/animationTopics'
 
 const tabs = [
@@ -17,18 +18,19 @@ const tabs = [
   { id: 'practice', name: '分层习题' }, { id: 'animations', name: '本节动画' },
 ]
 
-function GuidedExample({example, onPractice, showSteps, title = '跟做例题'}: {
-  example: WorkedExample; onPractice?: () => void; showSteps?: boolean; title?: string
+function GuidedExample({example, onPractice, showSteps, practiceLabel = '去做本节练习', title = '跟做例题'}: {
+  example: WorkedExample; onPractice?: () => void; showSteps?: boolean; practiceLabel?: string; title?: string
 }) {
   return <section className="guided-example">
     <h3>{title}</h3>
     <p><FormulaText>{example.prompt}</FormulaText></p>
+    {example.evidence && <ExerciseEvidenceView evidence={example.evidence} example/>}
     <details><summary>给我一个思路</summary><p><FormulaText>{example.strategy}</FormulaText></p></details>
     <details open={showSteps}><summary>看分步推理</summary>
       <ol>{example.steps.map((step,index)=><li key={index}><FormulaText>{step}</FormulaText></li>)}</ol>
       <p><strong>结论</strong>　<FormulaText>{example.answer}</FormulaText></p>
     </details>
-    {onPractice&&<button className="btn-outline" onClick={onPractice}>去做本节练习</button>}
+    {onPractice&&<button className="btn-outline" onClick={onPractice}>{practiceLabel}</button>}
   </section>
 }
 
@@ -134,7 +136,9 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
         {section.lessonMap&&<LessonMap map={section.lessonMap}
-          onPractice={section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice','visual'):undefined}/>}
+          onPractice={!section.visualExample&&section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice','visual'):undefined}/>}
+        {section.visualExample && <GuidedExample example={section.visualExample} title="跟做图解例题"
+          practiceLabel="做本节图表题" onPractice={()=>goTo('practice','visual')}/>}
         {section.figure && section.figure.id!==section.lessonMap?.figure?.id && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}
         {section.animationIds.some(isAnimation) && <div className="chapter-animation-link">
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>

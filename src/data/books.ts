@@ -7,6 +7,7 @@ import { reviewSets as physicsReview } from './physics/reviewSets'
 import { reviewSets as chemistryReview } from './chemistry/reviewSets'
 import { quantitativePractice } from './quantitativePractice'
 import { addPracticeSets, type PracticeSets } from './practiceSets'
+import { addVisualTeaching } from './visualTeaching'
 
 const revisedEdition = '2022 课标修订本'
 
@@ -43,3 +44,4 @@ for (const book of books) {
   addPracticeSets(book, chapterReview[book.subject], 'review')
   addPracticeSets(book, quantitativePractice[book.subject], 'applied')
 }
+addVisualTeaching(books)

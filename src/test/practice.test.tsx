@@ -20,6 +20,24 @@ beforeAll(() => {
 })
 
 describe('章节学习与分层习题', () => {
+  it('重点课时的例题图可放大，并直达隐藏解析的变式练习', () => {
+    mount('/subject/chemistry/book/chemistry-9b/chapter/ch-9?section=s-2')
+    const example = within(screen.getByRole('heading',{name:'跟做图解例题'}).closest('section')!)
+    expect(example.getByText('看分步推理').closest('details')).not.toHaveAttribute('open')
+    fireEvent.click(example.getByRole('button',{name:'放大例题图'}))
+    expect(screen.getByRole('dialog',{name:'跟做图解例题'})).toBeVisible()
+    click('关闭弹窗')
+    fireEvent.click(example.getByText('看分步推理'))
+    expect(example.getByText(/溶液质量 65 g/)).toBeVisible()
+    fireEvent.click(example.getByRole('button',{name:'做本节图表题'}))
+    expect(screen.getByLabelText('只看图表题')).toBeChecked()
+    const practice = within(cards()[0])
+    expect(practice.getByText(/缓慢降到 20 ℃/)).toBeVisible()
+    expect(practice.queryByText('参考答案')).toBeNull()
+    fireEvent.click(practice.getByRole('button',{name:'查看答案与解析'}))
+    expect(practice.getByText('析出 10 g 晶体。')).toBeVisible()
+  })
+
   it('由数学重点图转到展开图题，支持放大、核对选项和展开解析', () => {
     mount('/subject/math/book/math-7a/chapter/ch-4?section=s-1')
     expect(screen.getByRole('heading',{name:'本节重点'})).toBeVisible()

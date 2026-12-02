@@ -79,6 +79,7 @@ export interface WorkedExample {
   strategy: string
   answer: string
   steps: string[]
+  evidence?: ExerciseEvidence
 }
 
 export interface ConceptComparison {
@@ -103,6 +104,7 @@ export interface Section {
   knowledgeCheck?: KnowledgeCheck
   workedExample?: WorkedExample
   followUpExample?: WorkedExample
+  visualExample?: WorkedExample
   photo?: LessonPhoto
   reference?: string
   lessonMap?: LessonMap

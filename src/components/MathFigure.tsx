@@ -10,6 +10,7 @@ import { physicsExerciseFigures } from './PhysicsExerciseFigures'
 import { physicsLessonFigures } from './PhysicsLessonFigures'
 import { chemistryFigures } from './ChemistryFigures'
 import { chemistryLessonFigures } from './chemistryFigures/LessonMaps'
+import { teachingFigures } from './TeachingFigures'
 
 type Point = [x: number, y: number]
 const path = (points: Point[]) => points.map(point => point.join(',')).join(' ')
@@ -30,6 +31,7 @@ function curve(start:number,end:number,calculate:(x:number)=>number) {
 
 export const mathFigures: Record<string, ReactNode> = {
   ...Object.fromEntries(Object.entries(mathLessonFigures).map(([id,drawing])=>['math-'+id,drawing])),
+  ...Object.fromEntries(Object.entries(teachingFigures).filter(([id]) => id.startsWith('math-'))),
   line: <><path d="M27 83H357m-8-5 8 5-8 5M192 48H99m7-4-7 4 7 4m86-4h93m-7-4 7 4-7 4" className="fig-accent"/>
     {[-4,-3,-2,-1,0,1,2,3,4].map(n=><g key={n}><path d={'M'+(192+n*31)+' 78v10'}/>{label(192+n*31,111,String(n))}</g>)}
     {dot(99,83)}{dot(285,83)}{label(146,37,'3 个单位')}{label(239,37,'3 个单位')}{label(192,137,'原点')}</>,
@@ -137,6 +139,7 @@ export const mathFigures: Record<string, ReactNode> = {
 
 export const lessonFigures = {
   ...mathFigures,
+  ...teachingFigures,
   ...Object.fromEntries(Object.entries({...physicsFigures,...physicsLessonFigures}).map(([id, drawing]) => ['physics-'+id, drawing])),
   ...Object.fromEntries(Object.entries(physicsExerciseFigures).map(([id, drawing]) => ['physics-exercise-'+id, drawing])),
   ...Object.fromEntries(Object.entries({...chemistryFigures,...chemistryLessonFigures}).map(([id, drawing]) => ['chemistry-'+id, drawing])),

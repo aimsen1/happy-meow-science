@@ -9,6 +9,9 @@ function Plot({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'plot'}> 
   const px = (value: number) => 59 + (value-xTicks[0])/(xTicks.at(-1)!-xTicks[0])*311
   const py = (value: number) => 187 - (value-yTicks[0])/(yTicks.at(-1)!-yTicks[0])*136
   return <>
+    <ul className="evidence-legend" aria-label="图例">
+      {series.map(({ label }) => <li key={label}>{label}</li>)}
+    </ul>
     <svg viewBox="0 0 430 243" role="img" aria-label={evidence.caption}>
       <path d="M59 42v145h320" className={axes==='cartesian'?'fig-dash':undefined}/>
       <text x="71" y="24">{y}</text><text x="345" y="232">{x}</text>
@@ -18,8 +21,6 @@ function Plot({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'plot'}> 
       {series.map(({label,points},i)=><g key={label} className={i===0?'fig-accent':'fig-second'}>
         <polyline strokeWidth="3" strokeDasharray={i===0?undefined:'7 4'} points={points.map(([a,b])=>px(a)+','+py(b)).join(' ')}/>
         {points.map(([a,b],j)=><circle key={j} cx={px(a)} cy={py(b)} r="3.5" className="fig-open"/>)}
-        <text x={i===0?210:314} y="22">{label}</text>
-        <path d={'M'+(i===0?160:263)+' 18h23'} strokeDasharray={i===0?undefined:'7 4'}/>
       </g>)}
     </svg>
     <details className="evidence-series"><summary>展开图中数据</summary>
@@ -80,7 +81,7 @@ function Ruler({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'ruler'}
   </svg>
 }
 
-export function ExerciseEvidenceView({ evidence }: { evidence: ExerciseEvidence }) {
+export function ExerciseEvidenceView({ evidence, example = false }: { evidence: ExerciseEvidence; example?: boolean }) {
   const [zoomed,setZoomed] = useState(false)
   if (evidence.kind==='table') return <div className="exercise-table" tabIndex={0} role="region" aria-label={evidence.caption}>
     <table>
@@ -97,9 +98,9 @@ export function ExerciseEvidenceView({ evidence }: { evidence: ExerciseEvidence 
   return <>
     <figure className="math-figure practice-diagram">
       {drawing}{caption}
-      <button className="figure-zoom text-link" onClick={()=>setZoomed(true)}><Maximize2 size={15} aria-hidden="true"/>放大题图</button>
+      <button className="figure-zoom text-link" onClick={()=>setZoomed(true)}><Maximize2 size={15} aria-hidden="true"/>{example ? '放大例题图' : '放大题图'}</button>
     </figure>
-    {zoomed&&<Dialog title="读图题" close={()=>setZoomed(false)}>
+    {zoomed&&<Dialog title={example ? '跟做图解例题' : '读图题'} close={()=>setZoomed(false)}>
       <figure className="math-figure">
         <div className="figure-zoom-view" role="region" aria-label="放大后的题图，可横向滚动" tabIndex={0}>{drawing}</div>
         {caption}

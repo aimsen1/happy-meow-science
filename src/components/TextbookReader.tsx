@@ -10,6 +10,7 @@ export function TextbookReader({ book, close }: { book: Book; close: () => void 
   const pdf = book.textbook.localPdf && import.meta.env.BASE_URL + book.textbook.localPdf
   return <Dialog title={name + '电子课本'} close={close}>
     <p className="muted">电子课本 · {book.textbook.edition}　｜　站内目录 · {book.edition}</p>
+    {book.textbook.edition === '2022 课标修订本' && <p className="muted">两版的课题顺序或课名可能有调整。在电子课本目录中可按课题名称查找。</p>}
     {pdf ? <><iframe title={name + ' PDF'} src={pdf}/><a className="text-link" href={pdf} target="_blank" rel="noreferrer">在新窗口打开 PDF</a></>
       : <div className="pdf-note"><BookOpen/><h3>在线阅读《{name}》</h3>
         <p>若直链显示 403，请进入<a className="text-link" href={publisherCatalog} target="_blank" rel="noopener">人教社{subjectName}书目</a>，选择{book.title.slice(0, 3)}，再点击《{name}》的“在线阅读”。</p>

@@ -13,6 +13,7 @@ import { animationTopics } from '../data/animationTopics'
 import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
 import { chemistryLessonFigures } from '../components/chemistryFigures/LessonMaps'
+import { teachingFigures } from '../components/TeachingFigures'
 import { lifePhysics } from '../data/physics/life'
 import { formulas, units } from '../data/physics/reference'
 
@@ -32,6 +33,8 @@ describe('教材数据校验', () => {
         expect(figure.id,section.title).toMatch(new RegExp('^'+book.subject+'-'))
         expect(lessonFigures[figure.id],section.title).toBeTruthy()
         figureIds.add(figure.id)
+        if (section.figure) figureIds.add(section.figure.id)
+        for (const point of section.knowledge) if (point.figure) figureIds.add(point.figure.id)
       }
     }
     expect(takeaways.size).toBe(127)
@@ -40,8 +43,8 @@ describe('教材数据校验', () => {
     }
   })
   it.each([
-    ['physics',3,22,85,614],
-    ['chemistry',2,12,42,273],
+    ['physics',3,22,85,618],
+    ['chemistry',2,12,42,277],
   ] as const)('%s 全册均有讲解、示意图、跟做例题及分层题', (subject, bookCount, chapterCount, sectionCount, exerciseCount) => {
     const volumes = books.filter(book=>book.subject===subject)
     const chapters = volumes.flatMap(book=>book.chapters)
@@ -64,6 +67,25 @@ describe('教材数据校验', () => {
       for (const difficulty of ['easy','medium','hard']) expect(section.exercises.some(q=>q.difficulty===difficulty),section.title).toBe(true)
       expect(section.exercises.some(q=>q.featured),section.title).toBe(true)
     }
+  })
+  it('三科各四个重点课时有独立图解、跟做例题和不同条件的先做图表题', () => {
+    const figureIds = new Set<string>()
+    for (const subject of ['math','physics','chemistry']) {
+      const sections = books.filter(book=>book.subject===subject)
+        .flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections)).filter(section=>section.visualExample)
+      expect(sections).toHaveLength(4)
+      for (const section of sections) {
+        const id = section.lessonMap!.figure!.id
+        expect(teachingFigures[id], section.title).toBeTruthy()
+        figureIds.add(id)
+        const practice = section.exercises[0]
+        expect(practice.id, section.title).toContain('-diagram-transfer-')
+        expect(practice.evidence, section.title).toBeDefined()
+        expect(practice.prompt, section.title).not.toBe(section.visualExample!.prompt)
+        expect(practice.steps.length, section.title).toBeGreaterThanOrEqual(2)
+      }
+    }
+    expect(figureIds).toEqual(new Set(Object.keys(teachingFigures)))
   })
   it('物理每节含精讲、自检与原创图表题，各类证据都能显示', () => {
     const sections = books.filter(book=>book.subject==='physics').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))
@@ -204,7 +226,7 @@ describe('教材数据校验', () => {
     const sections = chapters.flatMap(chapter => chapter.sections)
     expect(chapters).toHaveLength(29)
     expect(sections).toHaveLength(89)
-    expect(sections.flatMap(section=>section.exercises)).toHaveLength(574)
+    expect(sections.flatMap(section=>section.exercises)).toHaveLength(578)
     const usedNewFigures = new Set<string>()
     const evidenceTypes = new Set<string>()
     const questionTypes = new Set<string>()
@@ -216,7 +238,7 @@ describe('教材数据校验', () => {
       expect(section.lessonMap?.takeaway,section.title).toBeTruthy()
       const mapFigure = section.lessonMap!.figure!
       expect(mathFigures[mapFigure.id],section.title).toBeTruthy()
-      if (mapFigure.id.startsWith('math-')) usedNewFigures.add(mapFigure.id.slice(5))
+      if (Object.hasOwn(mathLessonFigures,mapFigure.id.slice(5))) usedNewFigures.add(mapFigure.id.slice(5))
       expect(section.knowledge.some(point => point.tip?.trim()), section.title).toBe(true)
       expect(section.examPoints.length, section.title).toBeGreaterThan(0)
       expect(section.pitfalls.length, section.title).toBeGreaterThan(0)
@@ -277,9 +299,10 @@ describe('教材数据校验', () => {
   it('实际题干、知识点、答案和解析中的公式均可由 KaTeX 与 mhchem 渲染', () => {
     const errors: string[] = []
     const lessons = books.flatMap(b=>b.chapters.flatMap(c=>c.sections)).map(section => {
-      const examples=[section.workedExample,section.followUpExample]
+      const examples=[section.workedExample,section.followUpExample,section.visualExample]
       const texts = [
-        ...examples.flatMap(example=>example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
+        ...examples.flatMap(example=>example ? [example.prompt,example.strategy,example.answer,...example.steps,
+          example.evidence?.caption ?? '', ...(example.evidence?.kind==='table'?[...example.evidence.headers,...example.evidence.rows.flat()]:[])] : []),
         section.figure?.caption ?? '',
         section.knowledgeCheck?.question ?? '', section.knowledgeCheck?.answer ?? '',
         section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',

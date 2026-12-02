@@ -83,7 +83,7 @@ export const solutionChemistryFigures: Record<string,ReactNode> = {
   'indicator-table': <>
     {row([['指示剂','酸性','近中性','常见碱性'],['紫色石蕊','红','紫','蓝'],['酚酞','无色','无色','粉红或红']],[107,59,63,116],41,35)}
     {colorBox(148,105,19,5,'red')}{colorBox(212,105,19,5,'purple')}{colorBox(278,105,17,5,'blue')}{colorBox(277,139,17,5,'red')}
-    {text(192,174,'弱碱性样品可能不足以使酚酞显色')}
+    {text(192,174,'碱性较弱时，酚酞也可能无色')}
   </>,
   'neutralization-particles': <>
     {box(25,50,132,85)}{box(225,50,134,85)}
