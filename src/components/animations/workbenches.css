@@ -1,56 +1,157 @@
-.workbench { min-width:0; }
-.bench-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-bottom:.7rem; }
-.bench-toolbar .lab-switch { margin:0; }
-.bench-instructions { color:var(--muted); line-height:1.6; margin:.55rem 0 .7rem; font-size:.91rem; }
-.bench-instructions.bench-alert { color:var(--orange); font-weight:750; }
-.circuit-bench,.optics-bench { max-height:none; }
-.optics-bench { width:min(100%, 860px); margin-inline:auto; }
-.circuit-bench .bench-part-card { fill:var(--surface); stroke:var(--border); }
-.circuit-bench .bench-symbol { fill:var(--surface); stroke:var(--ink); stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
-.circuit-bench .bench-symbol text { stroke:none; text-anchor:middle; font-weight:800; }
-.circuit-bench .bench-caption { text-anchor:middle; font-weight:700; }
-.circuit-bench .bench-lead { fill:none; stroke-width:3; stroke-linecap:round; }
-.circuit-bench .bench-probe { stroke:var(--muted); stroke-width:2; stroke-dasharray:4 5; }
-.circuit-bench .bench-lamp-glow { fill:#ffc74d; stroke:none; }
-.circuit-bench .bench-lamp-lit { fill:#ffdd82; }
-.circuit-bench .bench-direction { fill:var(--green); text-anchor:middle; font-size:19px; font-weight:800; }
-.bench-terminal { cursor:pointer; touch-action:manipulation; }
-.bench-terminal-ring { fill:var(--surface); stroke:var(--ink); stroke-width:2.5; }
-.bench-terminal[aria-pressed="true"] .bench-terminal-ring,
-.bench-terminal:hover .bench-terminal-ring,
-.bench-terminal:focus-visible .bench-terminal-ring { fill:var(--brand); stroke:var(--surface); outline:none; }
-.bench-terminal[aria-pressed="true"] .bench-terminal-hit,
-.bench-terminal:focus-visible .bench-terminal-hit { fill:var(--tint); stroke:var(--brand); stroke-width:2; }
-.bench-terminal:focus-visible { outline:none; }
-.bench-terminal text.probe-0 { fill:var(--orange); }
-.bench-wires { margin-top:.8rem; border:1px solid var(--border); border-radius:9px; padding:.55rem .75rem; }
-.bench-wires summary { cursor:pointer; }
+
+.workbench {
+  --bench-board:#15282a;
+  --bench-edge:#325052;
+  --bench-ink:#e9f4f2;
+  --bench-dim:#9ab6b5;
+  --bench-accent:#7be2c1;
+  --bench-box:#243c3e;
+  min-width:0;
+  container-type:inline-size;
+}
+.bench-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.bench-scenarios { margin-bottom:.9rem; }
+.bench-scenarios [aria-pressed=true],.bench-power [aria-pressed=true] { color:var(--brand); background:var(--tint); border-color:var(--brand); }
+.bench-toolbar button:disabled,.bench-station button:disabled { opacity:.48; cursor:default; }
+.bench-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(205px,.38fr); gap:clamp(.75rem,2vw,1.25rem); align-items:start; }
+.bench-station,.bench-console { min-width:0; }
+.bench-station { padding:clamp(.65rem,1.7vw,1rem); border:1px solid var(--border); border-radius:14px; background:var(--bg); }
+.bench-station-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem; }
+.bench-mode { gap:.3rem; }
+.bench-station .bench-mode { margin:0; }
+.bench-mode button { display:inline-flex; align-items:center; gap:.35rem; font-weight:680; min-height:2.45rem; }
+.bench-optical-modes { margin-bottom:1rem; }
+.bench-optical-modes button { padding:.5rem .9rem; }
+.bench-optical-examples label { display:none; }
+.bench-instructions { color:var(--muted); line-height:1.6; min-height:1.45em; margin:.68rem 0; font-size:.89rem; }
+.workbench .bench-canvas {
+  display:block; width:100%; height:auto; max-height:none; overflow:hidden;
+  background:var(--bench-board); border:1px solid var(--bench-edge); border-radius:11px;
+  user-select:none; -webkit-user-select:none;
+}
+.workbench .bench-canvas text { fill:var(--bench-ink); font-family:inherit; font-size:17px; }
+.bench-grid-line { stroke:#294244; stroke-width:.7; fill:none; }
+.bench-wire { cursor:pointer; }
+.bench-wire path,.bench-pin-stem { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.bench-wire-insulation { stroke:var(--bench-board); stroke-width:10; }
+.bench-lead { stroke-width:4; }
+.bench-wire[data-selected=true] .bench-lead,.bench-wire:hover .bench-lead,.bench-wire:focus-visible .bench-lead { stroke-width:7; }
+.bench-wire[data-fault=true] .bench-lead { stroke:#ff9589; stroke-width:6; }
+.bench-wire-hit { stroke:transparent; stroke-width:19; pointer-events:stroke; }
+.bench-current { stroke:#f5fff2; stroke-width:2.3; stroke-dasharray:3 20; animation:bench-current 1.5s linear infinite; pointer-events:none; }
+.bench-current.reverse { animation-direction:reverse; }
+@keyframes bench-current { to { stroke-dashoffset:-23; } }
+.circuit-bench[data-tool=cut] .bench-wire { cursor:crosshair; }
+.bench-part-card { fill:var(--bench-box); stroke:#456263; stroke-width:1.2; }
+.bench-module { touch-action:none; cursor:grab; }
+.bench-module:active { cursor:grabbing; }
+.bench-terminal,.bench-wire { touch-action:manipulation; }
+.bench-module[data-selected=true] .bench-part-card,.bench-module:focus-visible .bench-part-card { stroke:var(--bench-accent); stroke-width:2; }
+.bench-pin-stem,.bench-symbol { stroke:#d5eeea; stroke-width:2.2; }
+.bench-symbol { fill:var(--bench-box); stroke-linecap:round; stroke-linejoin:round; }
+.bench-symbol path { fill:none; }
+.workbench .bench-symbol text { stroke:none; text-anchor:middle; font-weight:750; }
+.bench-grip { stroke:#6b9090; stroke-width:1.8; }
+.workbench .bench-caption { text-anchor:middle; font-size:16px; font-weight:700; }
+.bench-lamp-glow { fill:#e9b852; stroke:none; }
+.bench-lamp-lit { fill:#ffe797; stroke:#ffe797; }
+.bench-lamp-lit+path { stroke:#263431; }
+.bench-terminal { cursor:pointer; }
+.bench-terminal-ring { fill:#203737; stroke:#aacccb; stroke-width:2.25; }
+.bench-terminal-dot { fill:#d5ebe7; }
+.bench-terminal[aria-pressed=true] .bench-terminal-ring,.bench-terminal:hover .bench-terminal-ring,
+.bench-terminal:focus-visible .bench-terminal-ring { fill:#2c6757; stroke:var(--bench-accent); stroke-width:3; }
+.bench-terminal[aria-pressed=true] .bench-terminal-hit,.bench-terminal:focus-visible .bench-terminal-hit { stroke:var(--bench-accent); stroke-width:1.6; }
+.bench-terminal:focus-visible,.bench-module:focus-visible,.bench-wire:focus-visible { outline:none; }
+.workbench .bench-probe-label { font-size:14px; text-anchor:middle; paint-order:stroke; stroke:var(--bench-board); stroke-width:3; }
+.workbench .probe-0 { fill:#ffb190; }
+.bench-legend { display:flex; justify-content:space-between; gap:.5rem 1rem; flex-wrap:wrap; color:var(--muted); font-size:.8rem; margin:.63rem 0 0; }
+.bench-legend i { display:inline-block; vertical-align:middle; width:1rem; height:0; border-top:2px solid var(--brand); margin-right:.27rem; }
+.bench-legend i.legend-probe { border-top-style:dashed; border-color:var(--muted); }
+.bench-legend i.legend-incoming { border-color:var(--orange); }
+.bench-legend i.legend-reflected { border-color:var(--blue); }
+.bench-legend i.legend-refracted { border-color:var(--green); }
+.bench-feedback,.bench-task { border-radius:9px; padding:.68rem .82rem; margin-top:.7rem; background:var(--surface); color:var(--ink); font-size:.89rem; line-height:1.65; overflow-wrap:anywhere; }
+.bench-feedback.bench-alert { border-inline-start:3px solid var(--orange); color:var(--orange); font-weight:720; }
+.bench-feedback.bench-positive,.bench-task { background:var(--tint); color:var(--ink); }
+.bench-active-wire { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; justify-content:space-between; padding:.55rem 0 .2rem; font-size:.85rem; }
+.bench-console { display:grid; gap:.65rem; }
+.bench-console-block { border:1px solid var(--border); border-radius:12px; padding:.8rem; background:var(--surface); min-width:0; }
+.bench-console h3,.bench-records h3 { display:flex; gap:.4rem; align-items:center; font-weight:750; margin:0 0 .65rem; }
+.bench-console h3 svg,.bench-records h3 svg { color:var(--brand); }
+.bench-measurements { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; }
+.bench-measurements > div { background:var(--tint); border-radius:8px; padding:.48rem .55rem; min-width:0; }
+.bench-measurements b { display:block; font-size:.76rem; color:var(--muted); font-weight:660; }
+.bench-measurements strong { display:block; font-size:clamp(.93rem,2vw,1.23rem); color:var(--brand); font-weight:820; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.bench-small,.bench-image-type { font-size:.82rem; margin:.55rem 0 0; color:var(--muted); line-height:1.5; }
+.bench-image-type { font-weight:750; color:var(--brand); margin:.4rem 0 .55rem; }
+.bench-control-stack { display:grid; gap:.63rem; margin-top:.65rem; }
+.bench-control-stack .lab-slider { min-width:0; }
+.bench-control-stack .lab-slider span { font-size:.84rem; }
+.bench-control-stack .lab-slider input { margin:0; }
+.bench-inspector label:has(select) { display:flex; align-items:center; justify-content:space-between; gap:.4rem; color:var(--muted); font-size:.84rem; }
+.bench-inspector select { max-width:100%; border:1px solid var(--border); border-radius:7px; background:var(--bg); color:var(--ink); padding:.35rem .4rem; }
+.bench-inspector dl { display:grid; gap:.28rem; margin:.6rem 0 .05rem; }
+.bench-inspector dl > div { display:flex; justify-content:space-between; gap:.45rem; font-size:.82rem; }
+.bench-inspector dl dd { color:var(--brand); font-weight:720; }
+.bench-wires,.bench-records { margin-top:.8rem; border:1px solid var(--border); border-radius:10px; padding:.65rem .75rem; }
+.bench-wires summary { cursor:pointer; font-size:.9rem; font-weight:680; }
 .bench-wires .bench-toolbar { margin:.65rem 0 .1rem; }
-.bench-wires .btn-outline { font-size:.84rem; }
-.bench-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(9rem, 13rem); align-items:start; gap:1rem; max-width:1020px; }
-.bench-measurements { display:grid; grid-template-columns:1fr; gap:.7rem; margin-top:0; }
-.bench-selectors { margin:.85rem 0 0; }
-.bench-selectors label { display:flex; align-items:center; gap:.5rem; font-size:.93rem; }
-.bench-selectors select { border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:.4rem .55rem; color:var(--ink); }
-.bench-lens { fill:var(--wash); stroke:var(--blue); stroke-width:2; }
-.bench-ray { fill:none; stroke-width:2.3; stroke-linecap:round; }
-.bench-ray.incoming { stroke:var(--orange); }
-.bench-ray.reflected { stroke:var(--blue); }
-.bench-ray.refracted { stroke:var(--green); }
-.bench-screen { stroke:var(--muted); stroke-width:3; }
-.bench-image,.bench-object { fill:none; stroke:var(--brand); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
-.bench-object { stroke:var(--ink); }
-.bench-light { fill:var(--orange); stroke:var(--surface); stroke-width:2; }
-.bench-boundary { stroke-width:2.5 !important; }
-.bench-medium,.bench-mirror-plane { fill:var(--tint); }
-.bench-mirror-plane { opacity:.65; }
-.bench-drag { cursor:grab; touch-action:none; }
+.bench-wires .btn-outline { font-size:.82rem; }
+.bench-records-heading { display:flex; justify-content:space-between; align-items:center; gap:.55rem; flex-wrap:wrap; }
+.bench-records h3 { margin:0; }
+.bench-table-scroll { margin-top:.65rem; overflow:auto; max-height:19rem; border-radius:7px; }
+.bench-table-scroll table { width:100%; border-collapse:collapse; font-size:.82rem; }
+.bench-table-scroll td,.bench-table-scroll th { padding:.55rem .7rem; border-bottom:1px solid var(--border); text-align:left; white-space:nowrap; }
+.bench-table-scroll th { position:sticky; top:0; background:var(--tint); font-weight:750; }
+.bench-axis { fill:none; stroke:#7e9b9d; stroke-width:1.4; }
+.bench-ray { fill:none; stroke-width:2.55; stroke-linejoin:round; stroke-linecap:round; }
+.bench-ray.incoming { stroke:#f8be72; }
+.bench-ray.reflected { stroke:#8dcbff; }
+.bench-ray.reflected.weak { opacity:.76; stroke-dasharray:5 4; }
+.bench-ray.refracted { stroke:#79dfcb; }
+.bench-lens { stroke:#8acafa; stroke-width:2.6; fill:#467e9d; fill-opacity:.38; }
+.bench-screen { fill:#a8ccd1; fill-opacity:.28; stroke:#a8ccd1; stroke-width:2; }
+.bench-screen.focused { fill:#70ddba; stroke:#91efd3; }
+.bench-object,.bench-image { fill:none; stroke:#e2f0ee; stroke-width:3.8; stroke-linecap:round; stroke-linejoin:round; }
+.bench-image { stroke:#a7efce; }
+.bench-drag { touch-action:none; cursor:grab; }
 .bench-drag:active { cursor:grabbing; }
-.bench-drag text { pointer-events:none; }
-@media(max-width:620px) {
-  .bench-stage { display:block; }
-  .bench-measurements { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:.65rem; }
-  .circuit-bench .bench-caption { font-size:19px; }
-  .optics-bench text { font-size:20px; }
-  .workbench .lab-switch button,.bench-toolbar button { min-height:2.5rem; }
+.bench-drag text,.optics-position-handle,.laser-halo,.bench-light { pointer-events:none; }
+.optics-position-handle,.optics-hit { fill:var(--bench-accent); }
+.optics-focal-mark path { fill:none; stroke:#597b7b; stroke-dasharray:3 5; }
+.optics-focal-mark circle { fill:#c9eed2; }
+.optics-virtual-line { stroke-dasharray:4 6; opacity:.78; }
+.optics-rail { fill:#395758; }
+.workbench .optics-object-label,.workbench .optics-medium-label { font-weight:720; paint-order:stroke; stroke:var(--bench-board); stroke-width:3; }
+.bench-mirror-plane { fill:#2b4145; }
+.bench-medium { fill:#244746; }
+.bench-boundary { stroke:#b7d4d1; stroke-width:2.3; }
+.optics-angle-grid > path:first-child,.optics-angle-grid line { stroke:#638182; fill:none; }
+.workbench .optics-angle-grid text { fill:#aec7c6; }
+.laser-halo { fill:#fabd74; opacity:.25; }
+.bench-light { fill:#f8be72; stroke:#ffe1ab; stroke-width:1.8; }
+.optics-screen-preview { width:100%; max-height:105px; display:block; margin:.15rem auto; }
+.screen-preview-frame { fill:#183233; stroke:#527170; }
+.screen-preview-cross { fill:none; stroke:#668381; stroke-width:.65; stroke-dasharray:3 4; }
+.screen-preview-image { fill:none; stroke:#b6f6cd; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.screen-preview-spot { fill:#a5d5b6; opacity:.34; }
+@media(prefers-reduced-motion:reduce) { .bench-current { animation:none; } }
+@container (max-width:690px) {
+  .bench-layout { grid-template-columns:1fr; }
+  .bench-console { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .circuit-workbench .bench-inspector { grid-column:1/-1; }
+}
+@container (max-width:440px) {
+  .bench-console { grid-template-columns:1fr; }
+  .bench-mode button,.bench-toolbar button,.bench-station-head > button { font-size:.8rem; min-height:40px; }
+  .workbench .bench-canvas text { font-size:23px; }
+  .workbench .bench-caption { font-size:21px; }
+  .workbench .bench-probe-label { font-size:19px; }
+  .optics-minor-number { display:none; }
+  .bench-wire-hit { stroke-width:25; }
+  .bench-terminal-hit { r:27px; }
+  .bench-optical-examples > button { display:none; }
+  .bench-optical-examples label { display:flex; gap:.55rem; align-items:center; font-size:.86rem; }
+  .bench-optical-examples select { border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:.45rem .6rem; color:var(--ink); }
 }

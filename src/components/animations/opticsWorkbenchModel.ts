@@ -2,17 +2,17 @@ export const objectHeight = 6
 export const screenHalfHeight = 18
 export type BenchPositions = { object: number; lens: number; screen: number }
 
-export function traceBench({ object, lens, screen }: BenchPositions, focalLength: number) {
+export function traceBench({ object, lens, screen }: BenchPositions, focalLength: number, heightOfObject = objectHeight) {
   const u = lens - object
   const screenDistance = screen - lens
   const inverseV = 1 / focalLength - 1 / u
   const v = Math.abs(inverseV) < 1e-10 ? null : 1 / inverseV
   const magnification = v === null ? null : -v / u
   const image = v === null || magnification === null ? null : {
-    x: lens + v, height: objectHeight * magnification, real: v > 0,
+    x: lens + v, height: heightOfObject * magnification, real: v > 0,
   }
-  const rays = [objectHeight, 0, -4].map(height => {
-    const slope = (height - objectHeight) / u - height / focalLength
+  const rays = [heightOfObject, 0, -4].map(height => {
+    const slope = (height - heightOfObject) / u - height / focalLength
     return { height, slope, screenHeight: height + screenDistance * slope }
   })
   const intersections = rays.map(ray => ray.screenHeight)

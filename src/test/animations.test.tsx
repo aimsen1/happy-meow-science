@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { lensResult } from '../components/animations/Lens'
 import { circuitResult } from '../components/animations/Circuit'
 import { Parabola } from '../components/animations/Parabola'
@@ -10,7 +10,8 @@ import { elements,shells } from '../data/chemistry/elements'
 import { BuoyancyLab, MotionLab, leverTorques } from '../components/animations/PhysicsExperiments'
 import { DilutionLab, IndicatorLab } from '../components/animations/ChemistryExperiments'
 import { CircuitWorkbench } from '../components/animations/CircuitWorkbench'
-import { type Lead, presets, solveCircuit } from '../components/animations/circuitWorkbenchModel'
+import { type Lead, presets, shortPath, solveCircuit } from '../components/animations/circuitWorkbenchModel'
+import { initialLayout, movePart, routeLeads } from '../components/animations/circuitBoard'
 import { OpticsWorkbench } from '../components/animations/OpticsWorkbench'
 import { interfaceAngles, traceBench } from '../components/animations/opticsWorkbenchModel'
 
@@ -54,6 +55,23 @@ describe('实验模型',()=>{
     expect(short.short).toBe(true)
     expect(short.measure('source:a','source:b')).toBeNull()
   })
+  it('有唯一分流路径的导线支持带方向电流，理想导线环路不捏造电流分配',()=>{
+    const parallel=solveCircuit(presets.parallel,6,true,20,10)
+    const series=solveCircuit(presets.series,6,true,20,10)
+    expect(series.leadCurrent(0)).toBeCloseTo(series.total,8)
+    expect(parallel.leadCurrent(3)).toBeCloseTo(parallel.readings.resistor1.current,8)
+    const cycle:Lead[]=[['source:a','lamp:a'],['lamp:a','switch:a'],['switch:a','source:a'],['lamp:b','source:b']]
+    expect(solveCircuit(cycle,6,false,20,10).leadCurrent(0)).toBeNull()
+    const fault:Lead[]=[['source:a','switch:a'],['switch:b','source:b'],['resistor2:a','ammeter:a']]
+    expect(shortPath(fault,true)).toEqual([0,1])
+    expect(shortPath(fault,false)).toEqual([])
+  })
+  it('移动元件后重算线径，并保留元件碰撞边界',()=>{
+    const moved=movePart(initialLayout,'lamp',49,22)
+    expect(moved).not.toBe(initialLayout)
+    expect(routeLeads(presets.series,moved)).not.toEqual(routeLeads(presets.series,initialLayout))
+    expect(movePart(moved,'lamp',30,7)).toBe(moved)
+  })
   it('电路台可用键盘接线，识别短路和超量程，并能拆除导线',()=>{
     render(<CircuitWorkbench/>)
     expect(screen.getByText('电源电流').parentElement).toHaveTextContent('0.2 A')
@@ -71,6 +89,20 @@ describe('实验模型',()=>{
     fireEvent.click(screen.getByRole('button',{name:'电压表测量'}))
     fireEvent.click(pin('电源负极')); fireEvent.click(pin('电源正极'))
     expect(screen.getByText('-6 V')).toBeVisible()
+  })
+  it('可从图上剪线、撤销并保留不同电源状态的实验记录',()=>{
+    render(<CircuitWorkbench/>)
+    fireEvent.click(screen.getByRole('button',{name:'剪线'}))
+    const board=within(screen.getByRole('group',{name:'电路接线板'}))
+    fireEvent.click(board.getByRole('button',{name:'拆除电源正极与开关左端之间的导线'}))
+    expect(screen.getByText('电源电流').parentElement).toHaveTextContent('0 A')
+    fireEvent.click(screen.getByRole('button',{name:'撤销接线'}))
+    expect(screen.getByText('电源电流').parentElement).toHaveTextContent('0.2 A')
+    fireEvent.click(screen.getByRole('button',{name:'记录当前读数'}))
+    fireEvent.click(screen.getByRole('button',{name:'电源开启'}))
+    fireEvent.click(screen.getByRole('button',{name:'记录当前读数'}))
+    expect(screen.getByRole('table').querySelectorAll('tbody tr')).toHaveLength(2)
+    expect(screen.getByRole('table')).toHaveTextContent('关闭')
   })
   it('光具座将实像、虚像和平行光算在正确一侧，屏上三条光线对焦时重合',()=>{
     const focused=traceBench({object:10,lens:40,screen:70},15)
@@ -94,14 +126,21 @@ describe('实验模型',()=>{
     expect(screen.getByText('光屏接近清晰成像位置')).toBeVisible()
     fireEvent.change(screen.getByLabelText('光屏位置'),{target:{value:'55'}})
     expect(screen.getByText('光屏尚未对焦')).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'自动对焦'}))
+    expect(screen.getByLabelText('光屏位置')).toHaveValue('70')
+    fireEvent.click(screen.getByRole('button',{name:'记录当前读数'}))
     fireEvent.click(screen.getByRole('button',{name:'凹透镜成像'}))
     expect(screen.getByText('正立缩小虚像')).toBeVisible()
+    expect(screen.getByRole('button',{name:'自动对焦'})).toBeDisabled()
     fireEvent.click(screen.getByRole('button',{name:'平面镜反射'}))
     fireEvent.change(screen.getByLabelText('入射角'),{target:{value:'55'}})
-    expect(screen.getByText('入射角 55° · 反射角 55°')).toBeVisible()
+    expect(screen.getByText('反射角').parentElement).toHaveTextContent('55°')
     fireEvent.click(screen.getByRole('button',{name:'介质界面折射'}))
     fireEvent.click(screen.getByRole('button',{name:'全反射示例'}))
     expect(screen.getByText(/发生全反射/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'透镜成像'}))
+    expect(screen.getByText('正立缩小虚像')).toBeVisible()
+    expect(screen.getByRole('table').querySelectorAll('tbody tr')).toHaveLength(1)
   })
   it('前 20 号元素及离子电子层守恒',()=>{
     expect(elements.length).toBe(20)

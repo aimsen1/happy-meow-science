@@ -33,6 +33,22 @@ export const presets = {
 const sameLead = (lead: Lead, a: Terminal, b: Terminal) => (lead[0] === a && lead[1] === b) || (lead[0] === b && lead[1] === a)
 export const hasLead = (leads: readonly Lead[], a: Terminal, b: Terminal) => leads.some(lead => sameLead(lead, a, b))
 
+export function shortPath(leads: readonly Lead[], closed: boolean) {
+  const visited = new Set<Terminal>(['source:a'])
+  const queue: {node:Terminal; wires:number[]}[] = [{node:'source:a',wires:[]}]
+  const edges: Lead[] = closed ? [...leads,['switch:a','switch:b']] : [...leads]
+  for (const {node,wires} of queue) {
+    if (node === 'source:b') return wires
+    edges.forEach(([a,b],index)=>{
+      const next = node === a ? b : node === b ? a : undefined
+      if (!next || visited.has(next)) return
+      visited.add(next)
+      queue.push({node:next,wires:index < leads.length ? [...wires,index] : wires})
+    })
+  }
+  return []
+}
+
 class Nodes {
   private links = new Map<Terminal, Terminal>()
 
@@ -123,5 +139,19 @@ export function solveCircuit(leads: readonly Lead[], voltage: number, closed: bo
     return conductive.root(nodeA) === conductive.root(nodeB) ? 0 : null
   }
 
-  return { short, total, readings, measure }
+  function leadCurrent(index: number) {
+    if (short) return null
+    const [a,b] = leads[index]
+    const cut = new Nodes()
+    leads.forEach(([left,right],i)=>{if(i!==index)cut.join(left,right)})
+    if (closed) cut.join('switch:a','switch:b')
+    const side = cut.root(a)
+    if (side === cut.root(b)) return null
+    function orientation(part: PartId) {
+      return Number(cut.root(`${part}:a`) === side) - Number(cut.root(`${part}:b`) === side)
+    }
+    return total * orientation('source') - loadIds.reduce((sum,part)=>sum + readings[part].current * orientation(part),0)
+  }
+
+  return { short, total, readings, measure, leadCurrent }
 }
