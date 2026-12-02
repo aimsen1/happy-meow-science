@@ -8,6 +8,7 @@ import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 import { MathFigure } from './MathFigure'
 import { PhotoFigure } from './PhotoFigure'
+import { ConceptDetails, LessonMap } from './LessonMap'
 import { animationTopics } from '../data/animationTopics'
 
 const tabs = [
@@ -94,18 +95,20 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
         if (typeof target !== 'number') return
         e.preventDefault(); select(tabs[target].id); buttons.current[target]?.focus()
       }}>{item.name}</button>)}</div>
-    <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}>
+    <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
+      className={tab.id==='knowledge'&&section.lessonMap?'science-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
-        {section.figure && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}
+        {section.lessonMap&&<LessonMap map={section.lessonMap}/>}
+        {section.figure && section.figure.id!==section.lessonMap?.figure?.id && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}
         {section.animationIds.some(isAnimation) && <div className="chapter-animation-link">
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
         </div>}
         {section.reference&&<p className="lesson-reference"><Link className="text-link" to={section.reference}>查本节的公式与单位</Link></p>}
         {section.knowledge.map((k,index) => <div className={'reading'+(k.details?' concept-card':'')} key={k.title}><h3>{k.title}</h3>
           <p className={k.details?'concept-definition':undefined}><FormulaText>{k.explanation}</FormulaText></p>
-          {k.figure && <MathFigure figure={k.figure} zoomTitle={k.title}/>}
+          {k.figure && k.figure.id!==section.lessonMap?.figure?.id && <MathFigure figure={k.figure} zoomTitle={k.title}/>}
           {index===0&&section.photo&&<PhotoFigure photo={section.photo}/>}
-          {k.details?.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>)}
+          {k.details&&(section.lessonMap?<ConceptDetails details={k.details}/>:k.details.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>))}
           {k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
         {section.knowledgeCheck && <section className="guided-example concept-check">
           <h3>用自己的话解释</h3>

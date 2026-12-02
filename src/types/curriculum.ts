@@ -38,6 +38,13 @@ export interface Exercise {
 
 export interface SectionFigure { id: string; caption: string }
 
+export interface LessonMap {
+  kind: 'compare' | 'process' | 'model'
+  takeaway: string
+  nodes: [label: string, explanation: string][]
+  figure?: SectionFigure
+}
+
 export type ExerciseEvidence =
   | { kind: 'table'; caption: string; headers: string[]; rows: string[][] }
   | { kind: 'plot'; caption: string; x: string; y: string; xTicks: number[]; yTicks: number[];
@@ -76,6 +83,7 @@ export interface Section {
   workedExample?: WorkedExample
   photo?: LessonPhoto
   reference?: string
+  lessonMap?: LessonMap
 }
 
 export interface Chapter {

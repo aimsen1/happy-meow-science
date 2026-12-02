@@ -128,4 +128,23 @@ describe('分册、章节与搜索', () => {
     expect(view.container.querySelector('.concept-check details p')).toHaveTextContent('饱和溶液')
     expect(searchCatalog('过饱和').some(row=>row.section.title==='溶解度')).toBe(true)
   })
+  it.each([
+    ['/subject/physics/book/physics-8b/chapter/ch-8?section=s-2','相互作用力','同一物体'],
+    ['/subject/chemistry/book/chemistry-9a/chapter/ch-5?section=s-1','从称量看','4 个 H'],
+  ])('科学课时先展示重点和图，概念例子可独立展开', (path,label,caption) => {
+    const view = open(path)
+    const map = view.container.querySelector('.lesson-map')!
+    expect(map.querySelector('h3')).toHaveTextContent('本节重点')
+    expect(map.querySelector('ol')).toHaveTextContent(label)
+    expect(map.querySelector('svg[role=img]')).toHaveAccessibleName(expect.stringContaining(caption))
+    fireEvent.click(screen.getByRole('button',{name:'放大图解：本节重点'}))
+    expect(screen.getByRole('dialog',{name:'本节重点 · 图解'}).querySelector('svg[role=img]')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:'关闭弹窗'}))
+    const [first,second] = screen.getAllByText('看解释与例子')
+    expect(first.closest('details')).not.toHaveAttribute('open')
+    fireEvent.click(first)
+    expect(first.closest('details')).toHaveTextContent('怎么理解')
+    expect(first.closest('details')).toHaveTextContent('举个例子')
+    expect(second.closest('details')).not.toHaveAttribute('open')
+  })
 })

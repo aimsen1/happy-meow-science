@@ -53,6 +53,12 @@ export function validateCurriculum(books: Book[]): string[] {
         if (s.knowledgeCheck && ![s.knowledgeCheck.question,s.knowledgeCheck.answer].every(nonempty)) {
           errors.push(sp + ' 知识自检不完整')
         }
+        if (s.lessonMap) {
+          const { kind,takeaway,nodes,figure } = s.lessonMap
+          if (!['compare','process','model'].includes(kind) || !nonempty(takeaway)
+            || nodes.length < 2 || nodes.length > 3 || nodes.some(node=>!node.every(nonempty))
+            || !figure || ![figure.id,figure.caption].every(nonempty)) errors.push(sp + ' 重点图解不完整')
+        }
         if (s.examPoints.some(p => !nonempty(p.title) || ![1,2,3,4,5].includes(p.frequency) || !nonempty(p.method))) errors.push(sp + ' 考点不完整')
         if (s.pitfalls.some(p => ![p.cause,p.guide,p.example].every(nonempty))) errors.push(sp + ' 易错题型不完整')
         for (const q of s.exercises) {

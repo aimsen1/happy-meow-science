@@ -13,6 +13,6 @@ export const FormulaText = memo(function FormulaText({ children }: { children: s
     const html = katex.renderToString(segment.slice(delimiter, -delimiter), {
       displayMode, throwOnError: false, trust: false,
     })
-    return <span key={index} dangerouslySetInnerHTML={{ __html: html }} />
+    return <span key={index} className={displayMode ? undefined : 'formula-inline'} dangerouslySetInnerHTML={{ __html: html }} />
   })}</>
 })

@@ -10,10 +10,34 @@ import 'katex/contrib/mhchem'
 import { lessonFigures, mathFigures } from '../components/MathFigure'
 import { chemistryExploreIndex } from '../data/chemistry/explore'
 import { animationTopics } from '../data/animationTopics'
+import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
+import { chemistryLessonFigures } from '../components/chemistryFigures/LessonMaps'
 import { lifePhysics } from '../data/physics/life'
 import { formulas, units } from '../data/physics/reference'
 
 describe('教材数据校验', () => {
+  it('物理和化学 127 节都有重点、分项解释和可渲染的图，全部新图都有课时使用', () => {
+    const figureIds = new Set<string>()
+    const takeaways = new Set<string>()
+    for (const book of books.filter(b=>b.subject!=='math')) {
+      for (const chapter of book.chapters) for (const section of chapter.sections) {
+        const map = section.lessonMap!
+        expect(map,section.title).toBeDefined()
+        expect(map.takeaway,section.title).toBeTruthy()
+        expect(takeaways.has(map.takeaway),section.title).toBe(false)
+        takeaways.add(map.takeaway)
+        expect(new Set(map.nodes.map(([label])=>label)).size,section.title).toBe(map.nodes.length)
+        const figure = map.figure!
+        expect(figure.id,section.title).toMatch(new RegExp('^'+book.subject+'-'))
+        expect(lessonFigures[figure.id],section.title).toBeTruthy()
+        figureIds.add(figure.id)
+      }
+    }
+    expect(takeaways.size).toBe(127)
+    for (const [prefix,figures] of [['physics',physicsLessonFigures],['chemistry',chemistryLessonFigures]] as const) {
+      for (const id of Object.keys(figures)) expect(figureIds.has(prefix+'-'+id),id).toBe(true)
+    }
+  })
   it.each([
     ['physics',3,22,85,529],
     ['chemistry',2,12,42,273],
@@ -192,6 +216,7 @@ describe('教材数据校验', () => {
         ...(example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
         section.figure?.caption ?? '',
         section.knowledgeCheck?.question ?? '', section.knowledgeCheck?.answer ?? '',
+        section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []), section.lessonMap?.figure?.caption ?? '',
         ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '',...(k.details ?? []),k.figure?.caption ?? '']),
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),
         ...section.exercises.flatMap(q=>[q.prompt,...(q.options ?? []),q.answer,...q.steps,q.figure?.caption ?? '',

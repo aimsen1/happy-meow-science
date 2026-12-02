@@ -6,7 +6,9 @@ import type { SectionFigure } from '../types/curriculum'
 import { cubeNets, faceLabels } from '../data/math/cubeNets'
 import { physicsFigures } from './PhysicsFigures'
 import { physicsExerciseFigures } from './PhysicsExerciseFigures'
+import { physicsLessonFigures } from './PhysicsLessonFigures'
 import { chemistryFigures } from './ChemistryFigures'
+import { chemistryLessonFigures } from './chemistryFigures/LessonMaps'
 
 type Point = [x: number, y: number]
 const path = (points: Point[]) => points.map(point => point.join(',')).join(' ')
@@ -133,9 +135,9 @@ export const mathFigures: Record<string, ReactNode> = {
 
 export const lessonFigures = {
   ...mathFigures,
-  ...Object.fromEntries(Object.entries(physicsFigures).map(([id, drawing]) => ['physics-'+id, drawing])),
+  ...Object.fromEntries(Object.entries({...physicsFigures,...physicsLessonFigures}).map(([id, drawing]) => ['physics-'+id, drawing])),
   ...Object.fromEntries(Object.entries(physicsExerciseFigures).map(([id, drawing]) => ['physics-exercise-'+id, drawing])),
-  ...Object.fromEntries(Object.entries(chemistryFigures).map(([id, drawing]) => ['chemistry-'+id, drawing])),
+  ...Object.fromEntries(Object.entries({...chemistryFigures,...chemistryLessonFigures}).map(([id, drawing]) => ['chemistry-'+id, drawing])),
 }
 
 export function MathFigure({ figure, zoomTitle }: { figure: SectionFigure; zoomTitle?: string }) {

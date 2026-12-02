@@ -1,0 +1,43 @@
+.lesson-map {
+  margin:1rem 0 1.4rem;
+  padding:clamp(.85rem,2.8vw,1.45rem);
+  border:1px solid var(--border);
+  border-inline-start:4px solid var(--brand);
+  border-radius:14px;
+  background:var(--tint);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.lesson-map h3,.lesson-map-kind {
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  color:var(--brand);
+  font-weight:740;
+}
+.lesson-map h3 { font-size:1.13rem; }
+.lesson-map-takeaway { margin:.48rem 0 .9rem; font-size:clamp(1rem,2.1vw,1.14rem); font-weight:720; line-height:1.65; }
+.lesson-map-kind { font-size:.87rem; margin:.75rem 0 .5rem; }
+.lesson-map-nodes { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; margin:0; padding:0; list-style:none; }
+.lesson-map-nodes li { position:relative; min-width:0; padding:.65rem .7rem; border:1px solid var(--border); border-radius:9px; background:var(--bg); }
+.lesson-map-nodes strong { display:block; margin-bottom:.28rem; color:var(--brand); line-height:1.45; }
+.lesson-map-nodes p { margin:0; font-size:.94rem; line-height:1.6; }
+.lesson-map-compare li:nth-child(2) { border-style:dashed; }
+.lesson-map-arrow { position:absolute; z-index:1; right:-.91rem; top:50%; transform:translateY(-50%); color:var(--brand); background:var(--tint); }
+.lesson-map .math-figure { margin:.7rem 0 .85rem; }
+.concept-more { border-top:1px solid var(--border); margin-top:.75rem; padding-top:.55rem; }
+.concept-more summary { cursor:pointer; color:var(--brand); font-weight:650; }
+.concept-more dl { margin:.65rem 0 .15rem; }
+.concept-more dt { margin-top:.55rem; color:var(--brand); font-size:.88rem; font-weight:700; }
+.concept-more dd { margin:.15rem 0 .55rem; }
+.science-knowledge .formula-inline {
+  display:inline-block;
+  max-width:100%;
+  overflow-x:auto;
+  vertical-align:middle;
+  scrollbar-width:thin;
+}
+@media(max-width:650px) {
+  .lesson-map-nodes { grid-auto-flow:row; grid-auto-columns:auto; gap:.75rem; }
+  .lesson-map-arrow { right:auto; left:1rem; top:auto; bottom:-.83rem; transform:rotate(90deg); }
+}

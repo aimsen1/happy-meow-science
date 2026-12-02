@@ -111,4 +111,6 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 物理精讲和自检位于 `src/data/physics/guide*.ts`。图表题位于同目录的 `visual*.ts`，使用 `figure` 引用图解，或在 `evidence` 中保存表格、坐标图或刻度尺数据。原生 SVG 图解登记在 `src/components/PhysicsExerciseFigures.tsx`。生活案例、照片署名和许可保存在 `life.ts`，本地照片放在 `public/physics/photos/`。公式与单位条目在 `reference.ts`。[生活中的物理](https://aimsen1.github.io/happy-meow-science/#/subject/physics/life) · [公式与单位](https://aimsen1.github.io/happy-meow-science/#/subject/physics/reference)
 
+物理、化学的 `map*.ts` 按章号和节 ID 定义本节重点、两到三项对照或步骤，以及可选的专用图解。编写时先确定学生容易卡住的判断，再用简短的条件和例子说明。专用图解位于 `src/components/PhysicsLessonFigures.tsx` 和 `src/components/chemistryFigures/LessonMaps.tsx`。
+
 化学课题及实验活动顺序参照人民教育出版社目录，溶解与粒子图参考美国化学会的中学化学教学资源。[九年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250692.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250711.shtml) · [美国化学会中学化学资源](https://www.acs.org/middleschoolchemistry/downloads.html)

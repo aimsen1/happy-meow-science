@@ -3,6 +3,10 @@ import { lensLessons } from './lenses'
 import { ohmLessons } from './ohm'
 import { ohmExercises } from './exercises'
 import { addVolumeLessons } from '../subjectLessons'
+import { addLessonMaps } from '../lessonMaps'
+import { maps as motionMaps } from './map8a'
+import { maps as mechanicsMaps } from './map8b'
+import { maps as energyMaps } from './map9'
 import { lessons as motion } from './grade8a'
 import { lessons as optics } from './grade8aOptics'
 import { lessons as mechanics } from './grade8b'
@@ -71,6 +75,7 @@ addVolumeLessons('physics', physics9, { ...heat, ...electricity, ...magnetism, .
 applyPhysicsGuide([...physics8a,...physics8b,...physics9], {
   ...basicGuide,...opticsGuide,...mechanicsGuide,...thermalGuide,...electricGuide,...modernGuide,
 })
+addLessonMaps('physics', [...physics8a,...physics8b,...physics9], {...motionMaps,...mechanicsMaps,...energyMaps})
 addVisualPractice([...physics8a,...physics8b,...physics9], {
   ...visual8a,...visual8b,...visual9Foundations,...visual9Applications,
 })
