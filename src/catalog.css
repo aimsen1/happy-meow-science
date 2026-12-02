@@ -84,3 +84,10 @@ progress::-webkit-progress-value { background:var(--accent); }
   .book-tree { padding-inline:.75rem; }
   .chapter-main h1 { font-size:1.6rem; }
 }
+@media(max-width:365px) {
+  .topbar .brand { gap:.4rem; }
+  .topbar .brand img { width:34px; height:34px; }
+  .topbar .brand small { font-size:.65rem; }
+  .catalog-search label { padding-inline:.4rem; }
+  .catalog-search input { width:4rem; }
+}
