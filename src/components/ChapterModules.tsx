@@ -9,6 +9,7 @@ import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 import { MathFigure } from './MathFigure'
 import { PhotoFigure } from './PhotoFigure'
 import { ConceptDetails, LessonMap } from './LessonMap'
+import { ConceptComparisons } from './ConceptComparisons'
 import { animationTopics } from '../data/animationTopics'
 
 const tabs = [
@@ -139,8 +140,9 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
         </div>}
         {section.reference&&<p className="lesson-reference"><Link className="text-link" to={section.reference}>查本节的公式与单位</Link></p>}
+        {section.conceptComparisons&&<ConceptComparisons comparisons={section.conceptComparisons}/>}
         {section.conceptNote&&<aside className="chem-study-aid">
-          <h3>概念辨析</h3>
+          <h3>联系实验与资料</h3>
           <p><strong><FormulaText>{section.conceptNote.question}</FormulaText></strong></p>
           <p><FormulaText>{section.conceptNote.answer}</FormulaText></p>
           <div className="volume-actions">{section.conceptNote.links.map(({path,label})=><Link key={path} className="btn-outline" to={path}>{label}</Link>)}</div>
@@ -173,9 +175,10 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
       {tab.id === 'exams' && (section.examPoints.length ? section.examPoints.map(point => <div className="reading tip" key={point.title}>
         <h3>{point.title}</h3><small aria-label={'考频参考 '+point.frequency+' 星'}>考频参考 {'★'.repeat(point.frequency)}{'☆'.repeat(5-point.frequency)}</small>
         <p><strong>解题方法</strong>　<FormulaText>{point.method}</FormulaText></p></div>) : <p className="module-empty">本节暂未收录高频考点。</p>)}
-      {tab.id === 'pitfalls' && (section.pitfalls.length ? section.pitfalls.map(p => <dl className="pitfall" key={p.cause}>
+      {tab.id === 'pitfalls' && <>{section.conceptComparisons&&<ConceptComparisons comparisons={section.conceptComparisons}/>}
+        {section.pitfalls.length ? section.pitfalls.map(p => <dl className="pitfall" key={p.cause}>
         <dt>常见错因</dt><dd><FormulaText>{p.cause}</FormulaText></dd><dt>避坑指南</dt><dd><FormulaText>{p.guide}</FormulaText></dd>
-        <dt>典型例题</dt><dd><FormulaText>{p.example}</FormulaText></dd></dl>) : <p className="module-empty">本节暂未收录易错题型。</p>)}
+        <dt>典型例题</dt><dd><FormulaText>{p.example}</FormulaText></dd></dl>) : !section.conceptComparisons&&<p className="module-empty">本节暂未收录易错题型。</p>}</>}
       {tab.id === 'practice' && <Practice section={section} chapter={chapter} study={study}/>}
       {tab.id === 'animations' && (section.animationIds.length ? section.animationIds.filter(isAnimation).map(id=><Experiment key={id} id={id}/>) : <p className="module-empty">本节暂无关联动画。</p>)}
     </section></>

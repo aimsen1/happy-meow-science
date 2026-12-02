@@ -66,6 +66,13 @@ export function validateCurriculum(books: Book[]): string[] {
         if (s.knowledgeCheck && ![s.knowledgeCheck.question,s.knowledgeCheck.answer].every(nonempty)) {
           errors.push(sp + ' 知识自检不完整')
         }
+        for (const comparison of s.conceptComparisons ?? []) {
+          const {title,criterion,sides,check}=comparison
+          if (![title,criterion,check.question,check.answer].every(nonempty) || sides.length!==2 ||
+              sides[0].label===sides[1].label || sides.some(side=>![side.label,side.explanation,side.example].every(nonempty))) {
+            errors.push(sp + ' 易混概念对照不完整')
+          }
+        }
         for (const example of [s.workedExample,s.followUpExample]) {
           if (example && (![example.prompt,example.strategy,example.answer].every(nonempty)
             || !textList(example.steps) || example.steps.length < 2)) errors.push(sp + ' 跟做例题不完整')

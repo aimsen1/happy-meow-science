@@ -17,6 +17,25 @@ beforeAll(() => {
 })
 
 describe('分册、章节与搜索', () => {
+  it('能搜到化学易混概念，查看两边例子并独立展开判断过程', () => {
+    const route = '/subject/chemistry/book/chemistry-9b/chapter/ch-9?section=s-2'
+    expect(searchCatalog('溶解度曲线的下方与上方').map(row => row.path)).toContain(route)
+    const view = open(route)
+    expect(screen.getByRole('heading', { name: '易混概念对照' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: '加入量低于曲线' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: '加入量高于曲线' })).toBeVisible()
+    const checks = view.container.querySelectorAll<HTMLDetailsElement>('.comparison-check details')
+    expect(checks).toHaveLength(2)
+    expect(checks[1].open).toBe(false)
+    fireEvent.click(checks[1].querySelector('summary')!)
+    expect(checks[1].open).toBe(true)
+    expect(checks[1]).toHaveTextContent('留下 5 g 固体')
+    expect(checks[0].open).toBe(false)
+    fireEvent.click(screen.getByRole('tab', { name: '易错题型' }))
+    expect(screen.getByRole('heading', { name: '易混概念对照' })).toBeVisible()
+    expect(view.container.querySelector('.pitfall')).toBeVisible()
+  })
+
   it('物理速查可过滤公式和换算，并回到关联章节', () => {
     open('/subject/physics')
     fireEvent.click(screen.getByRole('link',{name:/物理公式合集/}))

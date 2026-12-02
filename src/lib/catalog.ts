@@ -5,12 +5,16 @@ import type { Book, Chapter, Section } from '../types/curriculum'
 export const bookPath = (book: Book) => '/subject/' + book.subject + '/book/' + book.id
 export const chapterPath = (book: Book, chapter: Chapter) => bookPath(book) + '/chapter/' + chapter.id
 export const sectionPath = (book: Book, chapter: Chapter, section: Section) => chapterPath(book, chapter) + '?section=' + section.id
+const comparisonText = (section: Section) => section.conceptComparisons?.flatMap(({ title, criterion, sides, check }) => [
+  title, criterion, ...sides.flatMap(side => [side.label, side.explanation, side.example]), check.question, check.answer,
+]).join(' ') ?? ''
 
 export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => chapter.sections.map((section, index) => {
   const subjectName = subjects.find(subject => subject.id === book.subject)!.name
   const label = subjectName + ' · ' + book.title + ' · ' + chapter.title
   const content = [section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
     section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',
+    comparisonText(section),
     ...section.knowledge.flatMap(k => [k.title, k.explanation, k.tip ?? '', ...(k.details ?? []), k.figure?.caption ?? '']),
     ...section.pitfalls.flatMap(p => [p.cause, p.guide, p.example]), ...section.examPoints.map(p => p.title), ...section.exercises.flatMap(q => q.tags)].join(' ')
   return { book, chapter, section, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }
@@ -28,7 +32,8 @@ export function searchCatalog(query: string) {
       const matches = (text: string) => terms.some(term => normalize(text).includes(term))
       const section = row.section
       let path = row.path
-      if (!matches(section.title) && !matches(row.chapter.title)) {
+      const comparisons = normalize(comparisonText(section))
+      if (!matches(section.title) && !matches(row.chapter.title) && !terms.every(term => comparisons.includes(term))) {
         if (section.pitfalls.some(p => matches(p.cause + p.guide + p.example))) path += '&tab=pitfalls'
         else if (section.examPoints.some(p => matches(p.title))) path += '&tab=exams'
         else if (section.exercises.some(q => q.tags.some(matches)) && !section.knowledge.some(k => matches([k.title,k.explanation,...(k.details ?? [])].join(' ')))) path += '&tab=practice'

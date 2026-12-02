@@ -81,6 +81,16 @@ export interface WorkedExample {
   steps: string[]
 }
 
+export interface ConceptComparison {
+  title: string
+  criterion: string
+  sides: readonly [
+    { label: string; explanation: string; example: string },
+    { label: string; explanation: string; example: string },
+  ]
+  check: KnowledgeCheck
+}
+
 export interface Section {
   id: string
   title: string
@@ -97,6 +107,7 @@ export interface Section {
   reference?: string
   lessonMap?: LessonMap
   conceptNote?: KnowledgeCheck & { links: { label:string; path:string }[] }
+  conceptComparisons?: readonly ConceptComparison[]
 }
 
 export interface Chapter {

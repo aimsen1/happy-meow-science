@@ -155,6 +155,20 @@ describe('化学实验与速查数据',()=>{
     }
   })
 
+  it('化学 42 个课时都有包含依据、双边例证与自检的概念对照', () => {
+    expect(lessonPaths).toHaveLength(42)
+    const titles = new Set<string>()
+    for (const { section } of lessonPaths) {
+      expect(section.conceptComparisons?.length, section.title).toBeGreaterThanOrEqual(1)
+      for (const { title, sides, check } of section.conceptComparisons!) {
+        expect(titles.has(title), title).toBe(false)
+        titles.add(title)
+        expect(sides[0].example, title).not.toBe(sides[1].example)
+        expect(check.answer, title).not.toBe(check.question)
+      }
+    }
+  })
+
   it('42 节概念辨析的链接打开对应实验、元素或非空筛选',()=>{
     const titles=new Set<string>()
     expect(lessonPaths).toHaveLength(42)
