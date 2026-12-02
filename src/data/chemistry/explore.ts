@@ -22,59 +22,8 @@ interface Module {
 export const chemistryExplore = {
   life: {
     title: '化学与生活',
-    description: '读食品标签、找水垢成因、比较材料，把课本里的概念用到身边。',
-    articles: [
-      {
-        title:'水壶里的白色水垢从哪里来？',
-        figure:{id:'chemistry-water-filter',caption:'滤纸能截留颗粒，普通过滤除不去溶解的钙、镁离子。'},
-        context:{title:'水垢形成前，有些颗粒还看不见',explanation:'在部分硬水中，含钙的溶解物受热后可形成固态碳酸钙。壶壁多次受热、干湿交替时，固体可逐渐累积。比较两个水样的硬度时，应使用等量的水和同样的肥皂液来对照泡沫和浮渣。',figure:{id:'chemistry-kettle-scale',caption:'从左到右观察溶解物、有新固体、壶壁附着。圆点为简化模型。'}},
-        paragraphs:[
-          '水的硬度与其中溶解的钙、镁有关。某些硬水受热时会形成碳酸钙等固体，附着在壶壁或加热面。壶里出现的是一部分溶解物转成了固体。',
-          '沉降、过滤与降低硬度解决的是不同问题。若两份水同样澄清，光凭肉眼看不出它们的硬度高低。',
-        ],
-        question:'一壶水过滤后仍可能在加热时产生水垢吗？',
-        answer:'可能。过滤去掉的是可截留的固体，产生水垢所需的溶解物可能依然存在。',
-        lesson:['chemistry-9a',4,2,'水的净化'],
-        source:{label:'美国地质调查局 · 水的硬度',url:'https://www.usgs.gov/water-science-school/science/hardness-water'},
-      },
-      {
-        title:'一包零食到底吃进多少钠？',
-        figure:{id:'chemistry-nutrition',caption:'每 100 g 的标示适合比较，实际摄入量要按吃下的质量换算。'},
-        context:{title:'从包装份量换算',explanation:'如果同一袋饼干有两份，每份 25 g，吃完整袋要按 50 g 算，即 $360\\times50/100=180\\,\\mathrm{mg}$ 钠。若想比较两袋的实际摄入量，就先各求实际吃下的质量，再按各自标签换算。',figure:{id:'chemistry-food-label',caption:'将每 100 g 数据乘实际份量占 100 g 的比例。'}},
-        paragraphs:[
-          '一款饼干标示每 100 g 含钠 360 mg。吃 25 g，就摄入约 $360\\times25/100=90\\,\\mathrm{mg}$ 钠。标签里的钠表示来自各种配料的钠元素总量。',
-          '比较两个包装时，先统一成每 100 g 或相同份量；再根据实际食用量估算摄入。包装更小和每 100 g 钠更少是两个不同的结论。',
-        ],
-        question:'A 每 100 g 含钠 300 mg、吃 40 g；B 每 100 g 含钠 220 mg、吃 60 g。哪次摄入更多？',
-        answer:'B。A 摄入 120 mg，B 摄入 132 mg。',
-        lesson:['chemistry-9b',12,2,'化学元素与人体健康'],
-      },
-      {
-        title:'为什么有的锅柄适合隔热？',
-        figure:{id:'chemistry-polymer',caption:'高分子链的连接方式是材料热行为的影响因素之一。'},
-        context:{title:'同一个产品，两份选材清单',explanation:'锅底考虑如何把热量迅速、较均匀地传给食物；锅柄考虑热量会不会传到手上，以及柄在受热时会不会软化、松脱。即使两处材料都“耐热”，具体要比较的性质也不同。',figure:{id:'chemistry-metal-properties',caption:'图中导热和延展是两种不同物理性质，需要不同证据。'}},
-        paragraphs:[
-          '锅体常选导热好的金属，让热更快传给食物。锅柄需要降低手部受热，还要求耐用并适合长期承重。木材和某些耐热树脂可以满足其中部分要求。',
-          '从厨房到交通工具，选材要先列任务再看数据。导热、强度、热稳定性、重量和成本往往需要权衡。',
-        ],
-        question:'锅柄材料的导热性越高越好吗？',
-        answer:'锅柄通常希望导热较慢，此外还应考虑工作温度下的耐热、机械强度和使用条件。',
-        lesson:['chemistry-9b',12,3,'有机合成材料'],
-      },
-      {
-        title:'菜地施肥和河里的藻有什么关系？',
-        figure:{id:'chemistry-fertilizer',caption:'氮、磷、钾有农业用途，也要关注养分的去向。'},
-        context:{title:'用上下游数据比较来源',explanation:'先记录降雨前上下游的氮、磷含量，再比较雨后的变化。若某支流在雨后变化明显，同时上游背景相近，应沿支流继续查用地和来水情况。得到关联之后，还应通过重复观测区分偶然变化。',figure:{id:'chemistry-nutrient-path',caption:'箭头表示两种常见方向：部分养分被作物吸收，也可能随径流进入水体。'}},
-        paragraphs:[
-          '作物只能吸收进入土壤的部分养分。降雨有时会携带多余氮、磷进入附近水体，过量营养可促进藻类大量繁殖，改变水体的光照和溶解氧条件。',
-          '比较两种施肥方案时，可以同时收集产量、施肥量、降雨和径流水质数据。只记录作物有没有长高，很难回答环境影响的问题。',
-        ],
-        question:'两块地用肥量相同，强降雨后一块地邻近沟渠的氮含量高，能只凭这一条断定原因吗？',
-        answer:'不能。还应核对地形、施肥时点、其他来水及前后背景值，进一步判断来源。',
-        lesson:['chemistry-9b',11,2,'化学肥料'],
-        source:{label:'美国环境保护署 · 养分污染',url:'https://www.epa.gov/nutrientpollution/basic-information-nutrient-pollution'},
-      },
-    ],
+    description: '从餐桌、家用品和环境的实拍照片里找线索，猜一猜，再用化学解释。',
+    articles: [],
   },
   fun: {
     title: '趣味化学',

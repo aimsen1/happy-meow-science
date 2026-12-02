@@ -13,6 +13,10 @@ import { reactions, reactionThemes, reactionTypes } from '../data/chemistry/reac
 import { chemistryLessonPath, chemistryResources } from '../data/chemistry/resourceLinks'
 import { substances, substanceTypes } from '../data/chemistry/substances'
 import { experimentVideos } from '../data/chemistry/videos'
+import { chemistryGallery } from '../data/chemistry/gallery'
+import { chemistryLifeCases } from '../data/chemistry/lifeCases'
+import { substancePhotos } from '../components/SubstanceImages'
+import { atomCounts } from '../lib/chemicalComposition'
 import { matchesChem } from '../pages/ChemistryResourceFrame'
 
 const lessonPaths = books.filter(book=>book.subject==='chemistry').flatMap(book=>
@@ -26,50 +30,69 @@ const renderChemical = (notation:string) => katex.renderToString('\\ce{'+notatio
 function countAtoms(side:string) {
   const totals:Record<string,number>={}
   for (const part of side.split(' + ')) {
-    const match=part.match(/^(?:(\d+)\s*)?([A-Z(][A-Za-z0-9()]*)(?: [^ ]+)?$/)
-    if (!match) throw Error('Unparsed term '+part)
-    const [,coefficient='1',formula]=match
-    const groups:Record<string,number>[]=[{}]
-    const tokens=Array.from(formula.matchAll(/([A-Z][a-z]?|\(|\))(\d*)/g))
-    if (tokens.map(token=>token[0]).join('')!==formula) throw Error('Unparsed formula '+formula)
-    for (const [,token,digits] of tokens) {
-      const amount=Number(digits||1)
-      if (token==='(') groups.push({})
-      else if (token===')') {
-        const atoms=groups.pop()!
-        const parent=groups.at(-1)!
-        for (const [element,n] of Object.entries(atoms)) parent[element]=(parent[element]??0)+n*amount
-      } else {
-        const group=groups.at(-1)!
-        group[token]=(group[token]??0)+amount
-      }
-    }
-    expect(groups,formula).toHaveLength(1)
-    for (const [element,n] of Object.entries(groups[0])) totals[element]=(totals[element]??0)+n*Number(coefficient)
+    const atoms=atomCounts(part.replace(/ [\^v]$/,''))
+    for (const [element,n] of Object.entries(atoms)) totals[element]=(totals[element]??0)+n
   }
   return totals
 }
 
 describe('化学实验与速查数据',()=>{
-  it('42 条反应逐元素配平，反应及物质化学式均可由 mhchem 渲染',()=>{
-    expect(reactions).toHaveLength(42)
+  it('78 条等号方程式均已配平并配有现象与用途，化学式可由 mhchem 渲染',()=>{
+    expect(reactions).toHaveLength(78)
     expect(new Set(reactions.map(row=>row[0])).size).toBe(reactions.length)
-    for (const [id,,type,theme,equation,conditions,observation,why,lesson] of reactions) {
-      const [left,right]=equation.split(' -> ')
+    for (const [id,,type,theme,equation,conditions,observation,why,lesson,application] of reactions) {
+      const sides=equation.split(' = ')
+      expect(sides,id).toHaveLength(2)
+      expect(equation,id).not.toContain('->')
+      const [left,right]=sides
       expect(countAtoms(left),id).toEqual(countAtoms(right))
-      expect(renderChemical(equation),id).toContain('class="katex"')
+      for (const side of sides) expect(renderChemical(side),id).toContain('class="katex"')
       for (const [,formula] of (why as string).matchAll(/\$\\ce\{([^}]+)\}\$/g)) renderChemical(formula)
-      expect(conditions&&observation&&why,id).toBeTruthy()
+      expect(conditions&&observation&&why&&application,id).toBeTruthy()
       expect(reactionTypes[type]&&reactionThemes[theme],id).toBeTruthy()
       expect(lessonExists(lesson),id).toBe(true)
     }
-    expect(substances).toHaveLength(44)
+    expect(substances).toHaveLength(87)
     expect(new Set(substances.map(row=>row[0])).size).toBe(substances.length)
     for (const [id,kind,formula,name,properties,use,distinction,lesson] of substances) {
       expect(renderChemical(formula),id).toContain('class="katex"')
+      expect(Object.keys(atomCounts(formula)).length,id).toBeGreaterThan(0)
       expect(name&&properties&&use&&distinction,id).toBeTruthy()
       expect(substanceTypes).toContain(kind)
       expect(lessonExists(lesson),id).toBe(true)
+    }
+  })
+
+  it('物质组成图能数清化学式中的括号、重复单元与结晶水',()=>{
+    expect(atomCounts('Al2(SO4)3')).toEqual({Al:2,S:3,O:12})
+    expect(atomCounts('CuSO4 * 5H2O')).toEqual({Cu:1,S:1,O:9,H:10})
+    expect(atomCounts('(C6H10O5)n')).toEqual({C:6,H:10,O:5})
+    expect(atomCounts('3Ca(HCO3)2')).toEqual({Ca:3,H:6,C:6,O:18})
+    expect(atomCounts('Zn')).toEqual({Zn:1})
+  })
+
+  it('物质图片和 10 张生活照片均有本地资源、署名及许可证',()=>{
+    expect(substances.filter(([id])=>substancePhotos(id).length>0).length).toBeGreaterThanOrEqual(60)
+    expect(substancePhotos('carbon')).toHaveLength(2)
+    expect(chemistryLifeCases).toHaveLength(10)
+    expect(new Set(chemistryLifeCases.map(story=>story.photo)).size).toBe(10)
+    for (const photo of Object.values(chemistryGallery)) {
+      expect(existsSync(join('public',photo.file)),photo.file).toBe(true)
+      expect(photo.width*photo.height).toBeGreaterThan(0)
+      expect(photo.alt&&photo.caption&&photo.author&&photo.license,photo.file).toBeTruthy()
+      expect(photo.source).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+      if (photo.license!=='公有领域') expect(photo.licenseUrl,photo.file).toMatch(/^https?:\/\//)
+    }
+    for (const {id,photo,lesson,options,correct,answer,resource} of chemistryLifeCases) {
+      expect(Object.hasOwn(chemistryGallery,photo),id).toBe(true)
+      expect(lessonExists(lesson),id).toBe(true)
+      expect(new Set(options).size,id).toBe(3)
+      expect(Boolean(options[correct]&&answer),id).toBe(true)
+      const [kind,query]=resource
+      const q=new URLSearchParams(query).get('q')??''
+      if (kind==='substances') expect(substances.some(row=>matchesChem(q,...row.slice(1,7).map(String))),id).toBe(true)
+      if (kind==='equations') expect(reactions.some(row=>matchesChem(q,row[1],row[4],row[9])),id).toBe(true)
+      if (kind==='periodic') expect(periodicElements[Number(new URLSearchParams(query).get('element'))-1],id).toBeTruthy()
     }
   })
 

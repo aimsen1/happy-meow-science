@@ -18,11 +18,36 @@ describe('化学资源交互',()=>{
   it('可按类型和关键词联合查找方程式，并回到对应课时',async()=>{
     open('/equations')
     fireEvent.change(screen.getByLabelText('基本反应类型'),{target:{value:'displacement'}})
-    expect(await screen.findByText('共 7 条')).toBeInTheDocument()
+    expect(await screen.findByText('共 15 条')).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox',{name:'关键词'}),{target:{value:'FeSO4'}})
-    expect(await screen.findByText('共 1 条')).toBeInTheDocument()
-    expect(screen.getByRole('heading',{name:'铁与硫酸铜'})).toBeInTheDocument()
-    expect(screen.getByRole('link',{name:'回到对应课时'})).toHaveAttribute('href','/subject/chemistry/book/chemistry-9b/chapter/ch-8?section=s-2')
+    const heading=await screen.findByRole('heading',{name:'铁与硫酸铜'})
+    const card=within(heading.closest('article')!)
+    expect(card.getByText('=',{exact:true})).toBeInTheDocument()
+    expect(card.getByText('实验现象')).toBeInTheDocument()
+    expect(card.getByText(/波尔多液配制/)).toBeInTheDocument()
+    expect(card.getByRole('link',{name:'回到对应课时'})).toHaveAttribute('href','/subject/chemistry/book/chemistry-9b/chapter/ch-8?section=s-2')
+  })
+
+  it('可点开物质实拍，图片详情关闭后保留筛选',async()=>{
+    open('/substances?q='+encodeURIComponent('聚乙烯'))
+    click('查看聚乙烯图片')
+    const dialog=await screen.findByRole('dialog',{name:'聚乙烯的图片'})
+    expect(within(dialog).getByRole('img',{name:/聚乙烯颗粒/})).toBeInTheDocument()
+    expect(within(dialog).getByRole('img',{name:'C 2 个，H 4 个'})).toBeInTheDocument()
+    click('关闭弹窗')
+    expect(screen.getByRole('searchbox',{name:'关键词'})).toHaveValue('聚乙烯')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('按生活场景筛选，放大实拍图，再做观察题',async()=>{
+    open('/explore/life')
+    click('居家')
+    expect(screen.queryByRole('heading',{name:/米饭/})).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:/放大照片：塑料瓶上的 PET/}))
+    expect(within(await screen.findByRole('dialog',{name:'实物照片'})).getByRole('img',{name:/PET 1/})).toBeInTheDocument()
+    click('关闭弹窗')
+    click('这处标记指明塑料的树脂类别')
+    expect(screen.getByRole('status')).toHaveTextContent(/答对了。PET 1 是材质标志/)
   })
 
   it('元素详情可按原子序数跳转，打开图片和相邻元素',async()=>{

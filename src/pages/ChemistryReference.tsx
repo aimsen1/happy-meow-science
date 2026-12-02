@@ -1,12 +1,12 @@
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { FormulaText } from '../components/FormulaText'
+import { ChemicalEquation, chemicalText } from '../components/ChemicalEquation'
+import { SubstanceImageButton, SubstanceImageDialog } from '../components/SubstanceImages'
 import { equipmentDrawings } from '../components/chemistryFigures/Equipment'
 import { equipment, equipmentGroups } from '../data/chemistry/equipment'
 import { reactions, reactionThemes, reactionTypes } from '../data/chemistry/reactionBook'
 import { substances, substanceTypes } from '../data/chemistry/substances'
 import { ChemLessonLink, ChemistryResourceFrame, matchesChem } from './ChemistryResourceFrame'
-
-const ce = (value:string) => '$\\ce{'+value+'}$'
 
 function useRefinements() {
   const [params,setParams]=useSearchParams()
@@ -37,27 +37,32 @@ function Empty({ clear }: {clear:()=>void}) {
 
 export function ChemistryEquations() {
   const {params,update,clear}=useRefinements()
-  const type=params.get('type')??'', theme=params.get('theme')??'', q=params.get('q')??''
-  const rows=reactions.filter(([,title,category,topic,formula,conditions,observation,why])=>
+  const type=params.get('type')??'', theme=params.get('theme')??'', q=params.get('q')??'', scope=params.get('scope')??''
+  const rows=reactions.filter(([,title,category,topic,formula,conditions,observation,why,,application,extension])=>
     (!type||type===category)&&(!theme||theme===topic)
-    &&matchesChem(q,title,formula,conditions,observation,why,reactionTypes[category],reactionThemes[topic]))
+    &&(!scope||(scope==='extension')===Boolean(extension))
+    &&matchesChem(q,title,formula,conditions,observation,why,application,reactionTypes[category],reactionThemes[topic]))
   return <ChemistryResourceFrame resource="equations">
     <div className="practice-filters">
       <Filter title="基本反应类型" value={type} change={value=>update('type',value)} options={Object.entries(reactionTypes)}/>
       <Filter title="课内主题" value={theme} change={value=>update('theme',value)} options={Object.entries(reactionThemes)}/>
+      <Filter title="学习范围" value={scope} change={value=>update('scope',value)} options={[[ 'core','课内复习'],['extension','同主题拓展']]}/>
       <Search value={q} change={value=>update('q',value)} hint="如 铜、CaCO3、中和"/>
       <small aria-live="polite">共 {rows.length} 条</small>
     </div>
     <details className="guided-example"><summary>怎样读方程式</summary>
-      <p>先读左右两侧的物质，再看箭头所需条件。配平只改化学式前的系数，保留式内下标。符合教材约定时用 ↑ 标气体、↓ 标沉淀。</p>
+      <p>等号左边写反应物，右边写生成物，两边各种原子的数目分别相等。等号上方可写点燃、加热、通电或催化剂。配平时改化学式前的系数。符合教材约定时用 ↑ 标生成的气体、↓ 标生成的沉淀。</p>
+      <p>按人教版单元顺序编排。标有「同主题拓展」的条目用于比较现象或联系实际。<a className="text-link" href="https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250692.shtml" target="_blank" rel="noreferrer">上册目录</a> · <a className="text-link" href="https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250711.shtml" target="_blank" rel="noreferrer">下册目录</a></p>
     </details>
-    <div className="chem-card-grid">{rows.map(([id,title,category,topic,equation,conditions,observation,why,lesson])=>
+    <div className="chem-card-grid">{rows.map(([id,title,category,topic,equation,conditions,observation,why,lesson,application,extension])=>
       <article key={id} className="book-volume chem-card">
         <h2>{title}</h2><small className="chem-badge">{reactionTypes[category]}</small><small>{reactionThemes[topic]}</small>
-        <p className="chem-equation"><FormulaText>{ce(equation)}</FormulaText></p>
+        {extension&&<small className="chem-scope"> · 同主题拓展</small>}
+        <ChemicalEquation id={id} equation={equation} conditions={conditions}/>
         <dl className="chem-props">
           <dt>反应条件</dt><dd>{conditions}</dd>
-          <dt>观察现象</dt><dd><FormulaText>{observation}</FormulaText></dd>
+          <dt>实验现象</dt><dd><FormulaText>{observation}</FormulaText></dd>
+          <dt>用途与联系</dt><dd>{application}</dd>
           <dt>理解要点</dt><dd><FormulaText>{why}</FormulaText></dd>
         </dl>
         <ChemLessonLink lesson={lesson}/>
@@ -69,6 +74,7 @@ export function ChemistryEquations() {
 export function ChemistrySubstances() {
   const {params,update,clear}=useRefinements()
   const q=params.get('q')??'', kind=params.get('type')??''
+  const selected=substances.find(([id])=>id===params.get('image'))
   const rows=substances.filter(([,category,formula,name,properties,use,distinction])=>
     (!kind||kind===category)&&matchesChem(q,category,formula,name,properties,use,distinction))
   return <ChemistryResourceFrame resource="substances">
@@ -77,15 +83,20 @@ export function ChemistrySubstances() {
       <Search value={q} change={value=>update('q',value)} hint="如 石灰水、NaCl、石墨"/>
       <small aria-live="polite">共 {rows.length} 种</small>
     </div>
-    <div className="chem-card-grid">{rows.map(([id,category,formula,name,properties,use,distinction,lesson])=>
-      <article key={id} className="book-volume chem-card">
+    <div className="chem-card-grid">{rows.map(substance=>{
+      const [id,category,formula,name,properties,use,distinction,lesson]=substance
+      return <article key={id} className="book-volume chem-card">
+        <SubstanceImageButton substance={substance} open={()=>update('image',id)}/>
         <h2>{name}</h2><small className="chem-badge">{category}</small>
-        <p className="chem-equation"><FormulaText>{ce(formula)}</FormulaText></p>
+        <p className="chem-equation">{category==='生活材料'&&<small>主要组成 </small>}<FormulaText>{chemicalText(formula)}</FormulaText></p>
         <dl className="chem-props"><dt>性质</dt><dd>{properties}</dd><dt>用途</dt><dd>{use}</dd>
           <dt>识别与辨析</dt><dd>{distinction}</dd></dl>
         <ChemLessonLink lesson={lesson}/>
-      </article>)}</div>
+      </article>
+    })}</div>
     {!rows.length&&<Empty clear={clear}/>}
+    <p className="chem-reference-note">按教材知识分类，含日常材料对照。<Link className="text-link" to="/subject/chemistry/explore/life">在生活照片里找这些物质</Link></p>
+    {selected&&<SubstanceImageDialog substance={selected} close={()=>update('image','')}/>}
   </ChemistryResourceFrame>
 }
 

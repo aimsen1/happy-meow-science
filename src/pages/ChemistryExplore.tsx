@@ -4,6 +4,7 @@ import { chemistryExploreIndex } from '../data/chemistry/explore'
 import { FormulaText } from '../components/FormulaText'
 import { MathFigure } from '../components/MathFigure'
 import { NotFound } from './NotFound'
+import { ChemistryLife } from './ChemistryLife'
 import './chemistryExplore.css'
 
 const root = '/subject/chemistry/explore/'
@@ -20,12 +21,12 @@ export function ChemistryExplorePage() {
   const { moduleId } = useParams()
   const module = chemistryExploreIndex.find(([id])=>id===moduleId)?.[1]
   if (!module) return <NotFound/>
-  return <section className="chemistry-explore">
+  return <section className={'chemistry-explore'+(moduleId==='life'?' chemistry-life':'')}>
     <Link className="text-link" to="/subject/chemistry">返回化学教材</Link><h1>{module.title}</h1><p>{module.description}</p>
     <nav className="chemistry-explore-nav volume-actions" aria-label="化学拓展模块">
       {chemistryExploreIndex.map(([id,item])=><NavLink className="btn-outline" key={id} to={root+id}>{item.title}</NavLink>)}
     </nav>
-    <div className="chemistry-articles">{module.articles.map(article=>{
+    {moduleId==='life'?<ChemistryLife/>:<div className="chemistry-articles">{module.articles.map(article=>{
       const [book,chapter,section,label] = article.lesson
       return <article className="book-volume chemistry-article" key={article.title}>
         {article.year && <p className="chemistry-year">{article.year}</p>}<h2>{article.title}</h2>
@@ -44,6 +45,6 @@ export function ChemistryExplorePage() {
         </div>
         {article.source && <p className="chemistry-source"><a className="text-link" href={article.source.url} target="_blank" rel="noreferrer">{article.source.label}</a></p>}
       </article>
-    })}</div>
+    })}</div>}
   </section>
 }

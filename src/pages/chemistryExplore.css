@@ -16,4 +16,30 @@
 .chemistry-article h2 { margin: 0 0 .5rem; }
 .chemistry-article p { margin: .6rem 0; line-height: 1.65; }
 .chemistry-year { color: var(--brand); font-weight: 650; }
+.chemistry-life > h1 { margin:.62rem 0 .24rem; font-size:clamp(1.7rem,4vw,2.55rem); font-weight:800; line-height:1.2; }
+.chem-life-filters { display:flex; flex-wrap:wrap; gap:.45rem; margin:0 0 1.1rem; }
+.chem-life-filters [aria-pressed="true"], .chem-life-options [aria-pressed="true"] { border-color:var(--brand); color:var(--brand); background:var(--bg); }
+.chem-life-stories { display:grid; gap:1.05rem; }
+.chem-life-card { min-width:0; margin:0; padding:clamp(.85rem,2.5vw,1.5rem); }
+.chem-life-card h2 { margin:0 0 .65rem; font-size:clamp(1.12rem,2.7vw,1.48rem); line-height:1.36; }
+.chem-life-story { display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.16fr); gap:clamp(.75rem,2.5vw,1.5rem); }
+.chem-life-photo .photo-figure { margin:0; }
+.chem-life-photo .photo-open img { width:100%; height:clamp(12rem,30vw,20rem); object-fit:contain; background:var(--bg); }
+.chem-life-scene { margin:0 0 .6rem; line-height:1.7; }
+.chem-life-clues { margin:.48rem 0; }
+.chem-life-clues > div { border-inline-start:3px solid var(--border); padding-left:.66rem; margin:.56rem 0; }
+.chem-life-clues dt { color:var(--brand); font-weight:730; }
+.chem-life-clues dd { margin:.14rem 0 0; line-height:1.64; }
+.chem-life-question { border-top:1px solid var(--border); margin:.62rem 0; padding:.7rem 0 .25rem; }
+.chem-life-options { display:flex; flex-wrap:wrap; gap:.45rem; margin:.55rem 0; }
+.chem-life-options button { min-width:0; text-align:left; }
+.chem-life-question [role="status"] { border:1px solid var(--border); border-radius:8px; padding:.55rem .65rem; margin:.48rem 0; }
+.chem-life-calculator { border:1px solid var(--border); padding:.55rem .7rem; margin:.68rem 0; border-radius:9px; }
+.chem-life-calculator label { display:grid; gap:.2rem; }
+.chem-life-calculator input { max-width:100%; }
+.chem-life-card .chemistry-source { margin:.55rem 0 0; }
 @media (max-width: 730px) { .chemistry-story-grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width: 730px) {
+  .chem-life-story { grid-template-columns:minmax(0,1fr); }
+  .chem-life-options { flex-direction:column; align-items:stretch; }
+}
