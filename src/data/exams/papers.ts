@@ -1,5 +1,6 @@
 import type { ExamPaper, ExamPdf, ExamYear } from '../../types/exams'
 import type { SubjectId } from '../../types/curriculum'
+import { regionalPapers } from './regionalPapers'
 
 const fuzhou = 'https://jyj.fuzhou.gov.cn/zwgk/cswz/fzygzz/tzgg/'
 const quanzhou = 'https://jyj.quanzhou.gov.cn/wsbs/bgxz/'
@@ -47,7 +48,7 @@ function hubei(year:ExamYear, subject:SubjectId, name:string, article:string, fi
   }
 }
 
-export const examPapers:readonly ExamPaper[] = [
+export const examPapers:readonly ExamPaper[] = ([
   fujian(2026,fuzhou+'202606/','t20260623_5337122.htm','P020260623455432491102.pdf',82,157318946,[11,16,38,47,51,58]),
   hubei(2026,'math','数学','2026-06-30/71241.html','2026-06-30/73d15b6e3e91975c88ee276e1cafd9ad.pdf',10,1580508,7),
   hubei(2026,'physics','物理','2026-06-26/71238.html','2026-06-26/6ef4842e37441bf26dae7fde94e3a097.pdf',8,1580246),
@@ -69,4 +70,5 @@ export const examPapers:readonly ExamPaper[] = [
     pdf:{remote:'https://cdn.zgkao.com/17192767260352024%E5%8C%97%E4%BA%AC%E4%B8%AD%E8%80%83%E7%9C%9F%E9%A2%98%E6%95%B0%E5%AD%A6%281%29.pdf',pages:6,bytes:2872609,embed:true,cors:true},
     source:{label:'北京中考在线',url:'https://www.zgkao.com/',official:false},
   },
-]
+  ...regionalPapers,
+] satisfies ExamPaper[]).sort((a,b)=>b.year-a.year)

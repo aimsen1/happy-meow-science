@@ -23,16 +23,24 @@ export type ExamPdf = {
   downloadOnly?: boolean
 }
 
-export interface ExamPaper {
+export interface ExamRecord {
   id: string
   title: string
   year: ExamYear
   province: ExamProvince
   scope: string
+  source: { label:string; url:string; official:boolean }
+}
+
+export interface ExamPaper extends ExamRecord {
   edition: '单科卷' | '多科合订' | '理科综合'
   parts: readonly { subject: SubjectId; page: number; answerPage?: number }[]
   pdf: ExamPdf
   answers?: ExamPdf
-  source: { label:string; url:string; official:boolean }
   note?: string
+}
+
+export interface ExamSourcePaper extends ExamRecord {
+  subject: SubjectId
+  format: '网页与 Word 原卷' | '原站图文试题'
 }

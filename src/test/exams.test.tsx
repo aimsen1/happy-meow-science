@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { App } from '../App'
 import { examPapers } from '../data/exams/papers'
+import { examSourcePapers } from '../data/exams/sourcePapers'
 import { examProvinces, examYears } from '../types/exams'
 
 function open(path:string) {
@@ -59,6 +60,34 @@ describe('中考真题与界面回归',()=>{
     expect(within(dialog).getByRole('button',{name:'下载 PDF'})).toBeInTheDocument()
     fireEvent.click(within(dialog).getByRole('button',{name:'参考答案'}))
     expect(within(dialog).getByTitle(/参考答案 PDF 预览/)).toHaveAttribute('src',expect.stringContaining('341233765859.pdf'))
+  })
+
+  it.each([
+    ['henan','physics','2025','河南中考物理','2025%E5%B9%B4'],
+    ['guangdong','math','2025','广东中考数学','20250703020601_y0gvw6.pdf'],
+  ])('在站内打开新增的 %s PDF',async(province,subject,year,title,filename)=>{
+    open('/exams?province='+province+'&year='+year+'&subject='+subject)
+    fireEvent.click(screen.getByRole('button',{name:new RegExp('在线查看.*'+title)}))
+    const dialog=await screen.findByRole('dialog')
+    expect(within(dialog).getByTitle(new RegExp(title+'.*PDF 预览'))).toHaveAttribute('src',expect.stringContaining(filename))
+  })
+
+  it('黑龙江地市卷按年份、科目和名称筛选，并显示原站格式',()=>{
+    open('/exams?province=heilongjiang&year=2024&subject=physics&q='+encodeURIComponent('齐齐哈尔'))
+    expect(screen.getByText('物理 · 网页与 Word 原卷')).toBeInTheDocument()
+    expect(screen.getByRole('link',{name:'在原站查看试卷'})).toHaveAttribute('href',expect.stringContaining('78953c2577'))
+    expect(screen.queryByRole('heading',{name:/数学试卷/})).not.toBeInTheDocument()
+  })
+
+  it('原站试卷使用独立 ID，并保留可核对的年份、科目和来源',()=>{
+    const allIds=[...examPapers,...examSourcePapers].map(paper=>paper.id)
+    expect(new Set(allIds).size).toBe(allIds.length)
+    for (const paper of examSourcePapers) {
+      expect(examYears).toContain(paper.year)
+      expect(paper.province in examProvinces).toBe(true)
+      expect(['math','physics','chemistry']).toContain(paper.subject)
+      expect(paper.source.url).toMatch(/^https:\/\//)
+    }
   })
 
   it('无收录地区显示实际空状态，仍能回到完整目录',async()=>{

@@ -16,6 +16,7 @@
 .exam-results-title { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.6rem; margin-bottom:.65rem; }
 .exam-results-title span { color:var(--muted); font-size:.9rem; }
 .exam-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(19.5rem,100%),1fr)); gap:.82rem; }
+.exam-source-papers { margin-top:1.35rem; }
 .exam-paper,.exam-empty,.exam-index { min-width:0; border:1px solid var(--border); border-radius:13px; background:var(--surface); padding:clamp(.85rem,2.2vw,1.22rem); }
 .exam-paper { display:flex; flex-direction:column; gap:.42rem; overflow-wrap:anywhere; }
 .exam-paper:hover { box-shadow:var(--elevation); }

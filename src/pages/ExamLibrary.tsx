@@ -3,8 +3,10 @@ import { BookOpen, Download, FileText, Search } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Dialog } from '../components/Dialog'
 import { examPapers } from '../data/exams/papers'
+import { examSourcePapers } from '../data/exams/sourcePapers'
 import { subjects } from '../data/subjects'
-import { examProvinces, examYears, type ExamPaper, type ExamPdf } from '../types/exams'
+import { examProvinces, examYears, type ExamPaper, type ExamPdf, type ExamRecord } from '../types/exams'
+import type { SubjectId } from '../types/curriculum'
 import './exams.css'
 
 const names=Object.fromEntries(subjects.map(({id,name})=>[id,name]))
@@ -15,11 +17,13 @@ const publisherRegionNames:Record<string,string> = {
 }
 const sizeOf=(bytes:number)=>bytes>=1024*1024?(bytes/1024/1024).toFixed(1)+' MB':Math.ceil(bytes/1024)+' KB'
 const pdfUrl=(pdf:ExamPdf)=>pdf.local?import.meta.env.BASE_URL+pdf.local:pdf.remote
+const embedsPdf=(pdf:ExamPdf)=>Boolean(pdf.local)||pdf.embed
+const downloadOnly=(pdf:ExamPdf)=>!pdf.local&&Boolean(pdf.downloadOnly)
 const startAt=(pdf:ExamPdf,page:number)=>pdfUrl(pdf)+(page>1?'#page='+page:'')
 const normalize=(value:string)=>value.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
 
 async function savePdf(pdf:ExamPdf,suggestedName:string) {
-  const response=await fetch(pdfUrl(pdf))
+  const response=await fetch(pdfUrl(pdf),{referrerPolicy:'no-referrer'})
   if (!response.ok||!response.headers.get('content-type')?.includes('application/pdf')) throw new Error('PDF download failed')
   const objectUrl=URL.createObjectURL(await response.blob())
   const a=document.createElement('a')
@@ -35,7 +39,7 @@ function PdfDownload({pdf,name}:{pdf:ExamPdf;name:string}) {
   const [busy,setBusy]=useState(false)
   const [failed,setFailed]=useState(false)
   if (pdf.local) return <a className="btn-outline" href={pdfUrl(pdf)} download={name+'.pdf'}><Download size={16} aria-hidden="true"/>下载 PDF</a>
-  if (pdf.downloadOnly) return <a className="btn-outline" href={pdfUrl(pdf)} target="_blank" rel="noreferrer"><Download size={16} aria-hidden="true"/>下载 PDF</a>
+  if (downloadOnly(pdf)) return <a className="btn-outline" href={pdfUrl(pdf)} target="_blank" rel="noreferrer"><Download size={16} aria-hidden="true"/>下载 PDF</a>
   if (!pdf.cors||failed) return <a className="btn-outline" href={pdfUrl(pdf)} target="_blank" rel="noreferrer">
     <Download size={16} aria-hidden="true"/>打开 PDF 后保存
   </a>
@@ -54,22 +58,22 @@ function PaperReader({paper,initialPage,close}:{paper:ExamPaper;initialPage:numb
   const fileName=paper.title+(answers?'参考答案':'')
   return <Dialog title={paper.title} close={close} wide>
     <p className="exam-reader-source">{paper.scope} · {pdf.pages} 页 · {sizeOf(pdf.bytes)} · {paper.source.label}</p>
-    {(!paper.pdf.downloadOnly||paper.answers)&&(paper.parts.length>1||paper.answers||paper.parts.some(part=>part.answerPage))&&
+    {(!downloadOnly(paper.pdf)||paper.answers)&&(paper.parts.length>1||paper.answers||paper.parts.some(part=>part.answerPage))&&
       <div className="volume-actions exam-paper-parts" aria-label="跳转到试题或答案">
         {paper.parts.map(part=><button key={part.subject} className="btn-outline" type="button" aria-pressed={!answers&&part.page===page} onClick={()=>{setAnswers(false);setPage(part.page)}}>{names[part.subject]}试题</button>)}
         {paper.parts.map(part=>part.answerPage?<button key={part.subject+'-answer'} className="btn-outline" type="button" aria-pressed={!answers&&part.answerPage===page} onClick={()=>{setAnswers(false);setPage(part.answerPage!)}}>{names[part.subject]}答案</button>:null)}
         {paper.answers&&<button className="btn-outline" type="button" aria-pressed={answers} onClick={()=>{setAnswers(true);setPage(1)}}>参考答案</button>}
       </div>}
-    {paper.pdf.downloadOnly&&paper.parts.some(part=>part.answerPage)&&<p className="exam-reader-source">
+    {downloadOnly(paper.pdf)&&paper.parts.some(part=>part.answerPage)&&<p className="exam-reader-source">
       {paper.parts.filter(part=>part.answerPage).map(part=>names[part.subject]+'参考答案从 PDF 第 '+part.answerPage+' 页起').join(' · ')}
     </p>}
     <div className="volume-actions exam-reader-actions">
-      {!pdf.downloadOnly&&<a className="btn-fill" href={startAt(pdf,page)} target="_blank" rel="noreferrer"><BookOpen size={16} aria-hidden="true"/>在新标签页打开 PDF</a>}
+      {!downloadOnly(pdf)&&<a className="btn-fill" href={startAt(pdf,page)} target="_blank" rel="noreferrer"><BookOpen size={16} aria-hidden="true"/>在新标签页打开 PDF</a>}
       <PdfDownload key={pdfUrl(pdf)} pdf={pdf} name={fileName}/>
       <a className="text-link" href={paper.source.url} target="_blank" rel="noreferrer">原始发布页</a>
     </div>
-    {pdf.embed?<iframe className="exam-pdf-frame" title={fileName+' PDF 预览'} src={startAt(pdf,page)} referrerPolicy="no-referrer"/>
-      :<p className="pdf-note">{pdf.downloadOnly?'原站提供 PDF 下载。保存文件后，可用设备上的 PDF 阅读器打开。':'这份文件可在新标签页查看或通过浏览器的 PDF 工具栏保存。'}</p>}
+    {embedsPdf(pdf)?<iframe className="exam-pdf-frame" title={fileName+' PDF 预览'} src={startAt(pdf,page)} referrerPolicy="no-referrer"/>
+      :<p className="pdf-note">{downloadOnly(pdf)?'原站提供 PDF 下载。保存文件后，可用设备上的 PDF 阅读器打开。':'这份文件可在新标签页查看或通过浏览器的 PDF 工具栏保存。'}</p>}
   </Dialog>
 }
 
@@ -97,10 +101,12 @@ export function ExamLibrary() {
   const [params,setParams]=useSearchParams()
   const subject=params.get('subject')??'', year=params.get('year')??'', province=params.get('province')??'', q=params.get('q')??''
   const term=normalize(q)
-  const rows=examPapers.filter(paper=>
+  const matches=(paper:ExamRecord, paperSubjects:readonly SubjectId[])=>
     (!province||paper.province===province)&&(!year||String(paper.year)===year)&&
-    (!subject||paper.parts.some(part=>part.subject===subject))&&
-    (!term||normalize([paper.title,examProvinces[paper.province],paper.scope,...paper.parts.map(part=>names[part.subject])].join(' ')).includes(term)))
+    (!subject||paperSubjects.some(value=>value===subject))&&
+    (!term||normalize([paper.title,examProvinces[paper.province],paper.scope,...paperSubjects.map(value=>names[value])].join(' ')).includes(term))
+  const rows=examPapers.filter(paper=>matches(paper,paper.parts.map(part=>part.subject)))
+  const sourceRows=examSourcePapers.filter(paper=>matches(paper,[paper.subject]))
   const selected=examPapers.find(paper=>paper.id===params.get('paper'))
   const regionCount=new Set(examPapers.map(paper=>paper.province)).size
   function update(key:string,value:string,replace=true) {
@@ -128,13 +134,15 @@ export function ExamLibrary() {
       </select></label>
       <label>关键词<span className="exam-find"><Search size={17} aria-hidden="true"/><input type="search" value={q} placeholder="例如 福建、数学、市统考" onChange={e=>update('q',e.target.value)}/></span></label>
     </div>
-    <div className="exam-results-title"><h2>试卷列表</h2><span aria-live="polite">{rows.length} 份符合条件</span></div>
-    {rows.length===0&&<div className="exam-empty">
+    <div className="exam-results-title"><h2>试卷 PDF</h2><span aria-live="polite">{rows.length} 份符合条件</span></div>
+    {rows.length===0&&sourceRows.length===0&&<div className="exam-empty">
       <h3>当前筛选暂无已核验的 PDF</h3><p>可换个年份或科目，也可以查看下面的原站目录。</p>
       <button className="btn-outline" type="button" onClick={()=>setParams({},{replace:true})}>清除筛选</button>
     </div>}
+    {rows.length===0&&sourceRows.length>0&&<p className="exam-paper-source">当前筛选可查看下方的原站试卷。</p>}
     <div className="exam-grid">{rows.map(paper=>{
       const start=paper.parts.find(part=>part.subject===subject)?.page??paper.parts[0].page
+      const fileOnly=downloadOnly(paper.pdf)
       return <article className="exam-paper" key={paper.id}>
         <div className="exam-paper-heading"><span className="exam-paper-icon"><FileText size={23} aria-hidden="true"/></span>
           <div><p className="exam-paper-kicker">{paper.year} 年 · {examProvinces[paper.province]} · {paper.scope}</p><h3>{paper.title}</h3></div></div>
@@ -142,11 +150,21 @@ export function ExamLibrary() {
         {paper.note&&<p className="exam-paper-note">{paper.note}</p>}
         <p className="exam-paper-source">{paper.pdf.pages} 页 · {sizeOf(paper.pdf.bytes)} · {paper.source.label}</p>
         <div className="volume-actions">
-          <button className="btn-fill" type="button" aria-label={(paper.pdf.downloadOnly?'查看卷册 ':'在线查看 ')+paper.title} onClick={()=>update('paper',paper.id,false)}><BookOpen size={16} aria-hidden="true"/>{paper.pdf.downloadOnly?'查看卷册':'在线查看'}</button>
-          <a className="text-link" href={startAt(paper.pdf,start)} target="_blank" rel="noreferrer">{paper.pdf.downloadOnly?'下载 PDF':'打开 PDF'}</a>
+          <button className="btn-fill" type="button" aria-label={(fileOnly?'查看卷册 ':'在线查看 ')+paper.title} onClick={()=>update('paper',paper.id,false)}><BookOpen size={16} aria-hidden="true"/>{fileOnly?'查看卷册':embedsPdf(paper.pdf)?'站内预览':'在线查看'}</button>
+          <a className="text-link" href={startAt(paper.pdf,start)} target="_blank" rel="noreferrer">{fileOnly?'下载 PDF':'打开 PDF'}</a>
         </div>
       </article>
     })}</div>
+    {sourceRows.length>0&&<section className="exam-source-papers" aria-labelledby="source-exams-heading">
+      <div className="exam-results-title"><h2 id="source-exams-heading">原站试卷</h2><span>{sourceRows.length} 份符合条件</span></div>
+      <div className="exam-grid">{sourceRows.map(paper=><article className="exam-paper" key={paper.id}>
+        <div className="exam-paper-heading"><span className="exam-paper-icon"><BookOpen size={23} aria-hidden="true"/></span>
+          <div><p className="exam-paper-kicker">{paper.year} 年 · {examProvinces[paper.province]} · {paper.scope}</p><h3>{paper.title}</h3></div></div>
+        <p className="exam-paper-subjects">{names[paper.subject]} · {paper.format}</p>
+        <p className="exam-paper-source">{paper.source.label}</p>
+        <div className="volume-actions"><a className="btn-outline" href={paper.source.url} target="_blank" rel="noreferrer">在原站查看试卷</a></div>
+      </article>)}</div>
+    </section>}
     <SourceIndex year={year} province={province} subject={subject}/>
     {selected&&<PaperReader key={selected.id} paper={selected}
       initialPage={selected.parts.find(part=>part.subject===subject)?.page??selected.parts[0].page}
