@@ -26,7 +26,7 @@ describe('应用基础', () => {
   it('支持导航开合及 Escape 返回菜单键', () => {
     mount()
     fireEvent.click(screen.getByRole('button', { name: '打开导航' }))
-    expect(screen.getByRole('navigation')).toHaveClass('open')
+    expect(screen.getByRole('navigation',{name:'主导航'})).toHaveClass('open')
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(screen.getByRole('button', { name: '打开导航' })).toHaveFocus()
   })

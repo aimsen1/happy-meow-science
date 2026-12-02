@@ -12,24 +12,33 @@ import { NotFound } from './NotFound'
 
 export function ChapterPage() {
   const { subjectId, bookId, chapterId } = useParams()
-  const [params] = useSearchParams()
+  const [params,setParams] = useSearchParams()
   const book = books.find(b => b.subject === subjectId && b.id === bookId)
   const chapter = book?.chapters.find(ch => ch.id === chapterId)
   const selected = params.get('section')
-  const section = selected ? chapter?.sections.find(s => s.id === selected) : chapter?.sections[0]
+  const requested = chapter?.sections.find(s => s.id === selected)
+  const section = requested ?? chapter?.sections[0]
   const path = book && chapter && section ? sectionPath(book, chapter, section) : ''
   const study = useStudy()
   const [drawer, setDrawer] = useState(false)
   useEffect(() => { if (path) updateStudy({ recent: path }) }, [path])
+  useEffect(() => {
+    if (!chapter||!selected||requested) return
+    const next=new URLSearchParams(params)
+    next.delete('section')
+    setParams(next,{replace:true})
+  }, [chapter,selected,requested,params,setParams])
   if (!book || !chapter || !section) return <NotFound/>
   const done = study.completed.includes(path)
-  const chapterDone = chapter.sections.every(s => study.completed.includes(sectionPath(book,chapter,s)))
+  const finished = chapter.sections.filter(s => study.completed.includes(sectionPath(book,chapter,s))).length
+  const chapterDone = finished===chapter.sections.length
   const subject = subjects.find(s => s.id === book.subject)!
   const directory = <BookTree book={book} completed={study.completed} current={path} onFollow={() => setDrawer(false)}/>
-  return <><div className="breadcrumbs"><Link to={'/subject/'+subject.id}>{subject.name}</Link> / <Link to={bookPath(book)}>{book.title}</Link> / {chapter.title}</div>
+  return <><nav className="breadcrumbs" aria-label="所在位置"><Link to={'/subject/'+subject.id}>{subject.name}</Link><span aria-hidden="true">/</span><Link to={bookPath(book)}>{book.title}</Link><span aria-hidden="true">/</span><span aria-current="page">{chapter.title}</span></nav>
     <div className={'chapter-grid'+(book.subject==='math'?' math-chapter':'')}><aside className="chapter-sidebar"><h2>分册目录</h2>{directory}</aside>
       <article className="chapter-main"><button className="btn-outline drawer-button" onClick={() => setDrawer(true)}>打开分册目录</button>
-        <small className="muted">{book.edition} · 第 {chapter.number} {book.subject === 'chemistry' ? '单元' : '章'}</small><h1>{chapter.title}</h1>
+        <div className="chapter-meta"><small>{book.edition} · 第 {chapter.number} {book.subject === 'chemistry' ? '单元' : '章'}</small>
+          <span>本章已学 {finished} / {chapter.sections.length} 节</span></div><h1>{chapter.title}</h1>
         <div className="section-tabs" aria-label="本章小节">{chapter.sections.map(s => <Link key={s.id} to={sectionPath(book,chapter,s)} aria-current={s === section ? 'page' : undefined}>{s.title}</Link>)}</div>
         <h2>{section.title}</h2>
         <ChapterModules key={path} section={section} chapter={chapter} study={study} bookUrl={bookPath(book)}/>

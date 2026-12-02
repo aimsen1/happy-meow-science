@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, BarChart3, BookOpen, Box, LineChart, ListTree, MoveHorizontal } from 'lucide-react'
+import { BarChart3, BookOpen, Box, FileText, LineChart, ListTree, MoveHorizontal } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { books } from '../data/books'
 import { subjects, subjectExamples } from '../data/subjects'
@@ -29,7 +29,6 @@ function MathVisualLinks() {
       const row=catalog.find(item=>item.book.subject==='math'&&item.number===number)!
       return <Link key={number} className="book-volume" to={row.path}>
         <Icon size={20} aria-hidden="true"/><span><strong>{title}</strong><small>{description}</small></span>
-        <ArrowRight size={16} aria-hidden="true"/>
       </Link>
     })}</div>
   </section>
@@ -46,10 +45,15 @@ export function Subject() {
   const { completed } = useStudy()
   if (!subject || (bookId && !volumes.some(b => b.id === bookId))) return <NotFound/>
   return <><section className={'destination subject-card ' + subject.id}>
-    <div className="card-top"><span className="english">{subject.english}</span><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/></div>
+    <div className="card-top"><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/>
+      {!bookId&&<div className="volume-actions subject-actions">
+        <button className="btn-fill" onClick={()=>document.getElementById('subject-books')?.focus()}><BookOpen size={16}/>翻教材目录</button>
+        <Link className="btn-outline" to={'/exams?subject='+subject.id}><FileText size={16}/>查{subject.name}真题</Link>
+      </div>}
+    </div>
   </section>{subject.id==='physics'&&!bookId&&<PhysicsResourceLinks/>}
     {subject.id==='chemistry'&&!bookId&&<ChemistryResourceLinks/>}
-    {subject.id==='math'&&!bookId&&<MathVisualLinks/>}<section className="library"><h2>教材与章节</h2>
+    {subject.id==='math'&&!bookId&&<MathVisualLinks/>}<section className="library" aria-labelledby="subject-books"><h2 id="subject-books" tabIndex={-1}>教材与章节</h2>
     {volumes.map(book => {
       const rows = catalog.filter(row => row.book === book)
       const expanded = bookId === book.id

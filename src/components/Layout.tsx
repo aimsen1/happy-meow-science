@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { BookMarked, FlaskConical, Home, Menu, Moon, Sun, X } from 'lucide-react'
+import { BookMarked, FileText, FlaskConical, Home, Menu, Moon, Sun, X } from 'lucide-react'
 import { subjects } from '../data/subjects'
 import { useTheme } from '../hooks/useTheme'
 import { CatalogSearch } from './CatalogSearch'
@@ -8,9 +8,13 @@ import { CatalogSearch } from './CatalogSearch'
 export function Layout() {
   const [open, setOpen] = useState(false)
   const { theme, toggle } = useTheme()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const section = new URLSearchParams(search).get('section')
   const menuButton = useRef<HTMLButtonElement>(null)
   useEffect(() => { setOpen(false) }, [pathname])
+  useLayoutEffect(() => {
+    if (document.scrollingElement) document.scrollingElement.scrollTop=0
+  }, [pathname, section])
   useEffect(() => {
     if (!open) return
     function onKey(event: KeyboardEvent) {
@@ -26,12 +30,15 @@ export function Layout() {
         <NavLink end to="/"><Home/>学习首页</NavLink>
         {subjects.map(subject => <NavLink key={subject.id} to={'/subject/' + subject.id}>{subject.name}</NavLink>)}
         <NavLink to="/animations"><FlaskConical/>动画实验室</NavLink>
+        <NavLink to="/exams"><FileText/>中考真题</NavLink>
         <NavLink to="/mistakes"><BookMarked/>错题本</NavLink>
       </nav>
       <div className="header-tools"><CatalogSearch/><button className="icon-button" onClick={toggle} aria-label={theme === 'dark' ? '切换浅色模式' : '切换深色模式'}>{theme === 'dark' ? <Sun/> : <Moon/>}</button>
       <button ref={menuButton} aria-controls="main-nav" aria-expanded={open} aria-label={open ? '关闭导航' : '打开导航'} className="icon-button menu-button" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button></div>
     </div></header>
     <main id="content" tabIndex={-1}><Outlet/></main>
-    <footer><span>快乐喵 · 初中数理化学习</span><span>七至九年级</span></footer>
+    <footer><Link className="footer-brand" to="/">快乐喵 · 初中数理化学习</Link>
+      <nav aria-label="页脚导航"><Link to="/animations">动画实验室</Link><Link to="/exams">中考真题</Link><Link to="/mistakes">错题本</Link></nav>
+    </footer>
   </div>
 }

@@ -76,7 +76,7 @@ describe('分册、章节与搜索', () => {
     fireEvent.click(screen.getByRole('button', { name:'已学完 · 撤销' }))
     expect(readStudy().completed).toEqual([])
   })
-  it.each(['/subject/physics/book/math-7a', '/subject/math/book/math-7a/chapter/ch-99', '/subject/math/book/math-7a/chapter/ch-1?section=missing'])('拒绝错误目录路径 %s', path => {
+  it.each(['/subject/physics/book/math-7a', '/subject/math/book/math-7a/chapter/ch-99'])('拒绝错误目录路径 %s', path => {
     open(path)
     expect(screen.getByRole('heading', { name:'没有找到这个页面' })).toBeVisible()
   })

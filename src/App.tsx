@@ -12,6 +12,7 @@ import { ChemistryEquipment, ChemistryEquations, ChemistrySubstances } from './p
 import { ChemistryLab } from './pages/ChemistryLab'
 import { ChemistryVideos } from './pages/ChemistryVideos'
 import { PeriodicTable } from './pages/PeriodicTable'
+import { ExamLibrary } from './pages/ExamLibrary'
 
 export function App() {
   return <Routes><Route element={<Layout/>}>
@@ -27,6 +28,7 @@ export function App() {
     <Route path="subject/chemistry/equipment" element={<ChemistryEquipment/>}/>
     <Route path="subject/physics/life" element={<PhysicsLife/>}/>
     <Route path="subject/physics/reference" element={<PhysicsReference/>}/>
+    <Route path="exams" element={<ExamLibrary/>}/>
     <Route path="animations" element={<AnimationLab/>}/><Route path="mistakes" element={<Notebook/>}/>
     <Route path="animations/:animationId" element={<AnimationLab/>}/>
     <Route path="*" element={<NotFound/>}/>

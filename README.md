@@ -126,3 +126,11 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 - 常见物质卡片可打开实物照片与组成示意。「化学与生活」的 10 个案例由 `lifeCases.ts` 维护，每个案例连到一节课和一项速查资源。两处共用 `gallery.ts` 中的照片署名和许可证，新增照片放入 `public/chemistry/gallery/`。
 - 元素名称、性质、用途、位置与电子分层在 `periodic.ts`。元素分类、原子量参考 PubChem 周期表，周期表位置和电子分层数据参考 CC BY-SA 3.0 许可的 Periodic-Table-JSON。64 种元素的样品照片保存在 `public/chemistry/elements/`，逐图署名及许可证见 `elementPhotos.ts`。每个元素均可查看电子分层示意图。[PubChem 周期表](https://pubchem.ncbi.nlm.nih.gov/periodic-table/) · [Periodic-Table-JSON](https://github.com/Bowserinator/Periodic-Table-JSON)
 - `npm run validate:data` 会核对方程式两侧的元素计数、公式渲染、电子总数、资源素材与课时链接。
+
+### 中考真题
+
+[中考真题库](https://aimsen1.github.io/happy-meow-science/#/exams)按 2024–2026 年、省级地区和数理化科目筛选。省级地区选择器列出中国大陆 31 个省级行政区。试卷卡片显示实际收录数量，并标注省统考、单科卷或多科合订等信息。合订本可以从科目或答案按钮跳到 PDF 内对应页码。
+
+- `src/data/exams/papers.ts` 存放已核验的试卷直链和原始发布页。添加条目时，下载文件核对 PDF 文件头、页数、试卷年份和标题。可在 `parts` 中记录各科和答案的实际 PDF 页码。
+- 文件通常由原站提供。允许跨站嵌入的 PDF 可在站内预览，禁止嵌入的 PDF 从新标签页阅读，并可用浏览器的 PDF 下载按钮保存。支持跨域下载的来源可直接保存。已有可公开发布的本地原件也可放入 `public/exams/`，再填入 `pdf.local`。
+- 资源少的地区可以通过真题页的原站目录继续查询。目录链接不计入已核验的 PDF 数量。

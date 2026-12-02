@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, Compass, FlaskConical, Layers3, PawPrint } from 'lucide-react'
+import { BookMarked, BookOpen, Compass, FileText, FlaskConical, Layers3 } from 'lucide-react'
 import { subjects } from '../data/subjects'
 import { StudyIllustration } from '../components/StudyIllustration'
 import { SubjectSketch } from '../components/SubjectSketch'
@@ -15,12 +15,17 @@ export function Home() {
   const recent = catalog.find(row => row.path === study.recent)
   return <>
     <section className="hero">
-      <div className="hero-copy"><div className="hero-kicker"><PawPrint size={16}/> 快乐喵学习空间</div>
-        <h1>带着好奇心，<br/><em>探索数理化。</em></h1>
-        <p>和喵博士一起，从一个问题开始，发现知识的乐趣。</p>
-        <button className="primary" onClick={() => document.getElementById('subjects')?.focus()}><Compass size={17}/>选择学科</button>
+      <div className="hero-copy">
+        <p className="hero-kicker">七至九年级</p>
+        <h1>初中数理化，<br/><em>从看懂到会做</em></h1>
+        <p>按课时学知识，动手做实验，再用中考真题检验掌握情况。</p>
+        <div className="hero-actions">
+          <button className="primary" onClick={() => document.getElementById('subjects')?.focus()}><Compass size={17}/>开始学习</button>
+          <Link className="btn-outline" to="/exams"><FileText size={17}/>查中考真题</Link>
+        </div>
       </div><StudyIllustration/>
     </section>
+    {recent && <div className="recent"><BookOpen size={19}/><div><small>最近学习 · {recent.label}</small><Link to={recent.path}>继续学习《{recent.section.title}》</Link></div></div>}
     <section className="subjects" aria-labelledby="subjects">
       <div className="section-heading"><div className="section-title"><Layers3/><h2 id="subjects" tabIndex={-1}>学科学习</h2></div><span>{subjects.length} 门学科 · {books.length} 册教材</span></div>
       <div className="subject-grid">{subjects.map(s => {
@@ -28,14 +33,19 @@ export function Home() {
         const rows = catalog.filter(row => row.book.subject === s.id)
         const percent = Math.round(100 * rows.filter(row => study.completed.includes(row.path)).length / rows.length)
         return <Link className={'subject-card ' + s.id} key={s.id} to={'/subject/'+s.id}>
-        <div className="card-top"><span className="english">{s.english}</span><h3>{s.name}</h3><p>{s.description}</p><SubjectSketch subject={s.id}/></div>
+        <div className="card-top"><h3>{s.name}</h3><p>{s.description}</p><SubjectSketch subject={s.id}/></div>
         <div className="card-bottom"><span><BookOpen size={15}/>{s.grades}</span><span>{volumes.length} 册 · {volumes.reduce((n, b) => n+b.chapters.length, 0)} 章</span></div>
         <div className="progress-line"><progress max={100} value={percent} aria-label={s.name+'学习进度'}/><span>{percent}%</span></div>
       </Link>})}</div>
     </section>
-    {recent && <div className="recent"><BookOpen size={19}/><div><small>最近学习 · {recent.label}</small><Link to={recent.path}>继续学习《{recent.section.title}》</Link></div></div>}
-    <div className="quick-grid"><Link to="/animations"><span className="quick-icon"><FlaskConical/></span><div><h3>动画实验室</h3><p>用图像与实验理解抽象概念</p></div></Link>
-    <Link to="/mistakes"><span className="quick-icon amber"><BookOpen/></span><div><h3>我的错题本</h3><p>{pending} 道待复习错题</p></div></Link></div>
+    <section className="home-tools" aria-labelledby="tool-heading">
+      <h2 id="tool-heading">实验与练习</h2>
+      <div className="quick-grid">
+        <Link to="/animations"><span className="quick-icon"><FlaskConical/></span><div><h3>动画实验室</h3><p>调整参数，观察图像和实验变化</p></div></Link>
+        <Link to="/exams"><span className="quick-icon blue"><FileText/></span><div><h3>中考真题</h3><p>按年份、地区和学科查找试卷</p></div></Link>
+        <Link to="/mistakes"><span className="quick-icon amber"><BookMarked/></span><div><h3>我的错题本</h3><p>{pending} 道待复习错题</p></div></Link>
+      </div>
+    </section>
     <ExperimentPreviews/>
     <section className="featured-chapters"><h2>精选章节</h2><div className="subject-grid">{featuredChapters.map(ref=>{
       const book=books.find(b=>b.id===ref.bookId)!
