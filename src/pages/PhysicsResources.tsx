@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Calculator, Camera, Ruler } from 'lucide-react'
+import { ArrowRight, BookOpen, Calculator, Camera, Ruler, Zap, Focus } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { books } from '../data/books'
 import { units, formulas, referenceGroups, type ReferenceGroup } from '../data/physics/reference'
@@ -11,6 +11,8 @@ import './physicsResources.css'
 
 const root = '/subject/physics'
 const resources = [
+  { label:'电路仿真实验台', description:'自由接线，测电压和电流，验证串联、并联与混联', to:'/animations/circuit-workbench', Icon:Zap },
+  { label:'光路实验台', description:'移动光学元件，观察透镜成像、反射与折射', to:'/animations/optics-workbench', Icon:Focus },
   { label:'生活中的物理', description:'从真实照片读懂实验、现象和日常设备', to:root+'/life', Icon:Camera },
   { label:'物理公式合集', description:'查符号、使用条件与代入实例', to:root+'/reference', Icon:Calculator },
   { label:'物理单位速查', description:'查常用单位和换算关系', to:root+'/reference?mode=units', Icon:Ruler },

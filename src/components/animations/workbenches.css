@@ -1,0 +1,56 @@
+.workbench { min-width:0; }
+.bench-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-bottom:.7rem; }
+.bench-toolbar .lab-switch { margin:0; }
+.bench-instructions { color:var(--muted); line-height:1.6; margin:.55rem 0 .7rem; font-size:.91rem; }
+.bench-instructions.bench-alert { color:var(--orange); font-weight:750; }
+.circuit-bench,.optics-bench { max-height:none; }
+.optics-bench { width:min(100%, 860px); margin-inline:auto; }
+.circuit-bench .bench-part-card { fill:var(--surface); stroke:var(--border); }
+.circuit-bench .bench-symbol { fill:var(--surface); stroke:var(--ink); stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+.circuit-bench .bench-symbol text { stroke:none; text-anchor:middle; font-weight:800; }
+.circuit-bench .bench-caption { text-anchor:middle; font-weight:700; }
+.circuit-bench .bench-lead { fill:none; stroke-width:3; stroke-linecap:round; }
+.circuit-bench .bench-probe { stroke:var(--muted); stroke-width:2; stroke-dasharray:4 5; }
+.circuit-bench .bench-lamp-glow { fill:#ffc74d; stroke:none; }
+.circuit-bench .bench-lamp-lit { fill:#ffdd82; }
+.circuit-bench .bench-direction { fill:var(--green); text-anchor:middle; font-size:19px; font-weight:800; }
+.bench-terminal { cursor:pointer; touch-action:manipulation; }
+.bench-terminal-ring { fill:var(--surface); stroke:var(--ink); stroke-width:2.5; }
+.bench-terminal[aria-pressed="true"] .bench-terminal-ring,
+.bench-terminal:hover .bench-terminal-ring,
+.bench-terminal:focus-visible .bench-terminal-ring { fill:var(--brand); stroke:var(--surface); outline:none; }
+.bench-terminal[aria-pressed="true"] .bench-terminal-hit,
+.bench-terminal:focus-visible .bench-terminal-hit { fill:var(--tint); stroke:var(--brand); stroke-width:2; }
+.bench-terminal:focus-visible { outline:none; }
+.bench-terminal text.probe-0 { fill:var(--orange); }
+.bench-wires { margin-top:.8rem; border:1px solid var(--border); border-radius:9px; padding:.55rem .75rem; }
+.bench-wires summary { cursor:pointer; }
+.bench-wires .bench-toolbar { margin:.65rem 0 .1rem; }
+.bench-wires .btn-outline { font-size:.84rem; }
+.bench-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(9rem, 13rem); align-items:start; gap:1rem; max-width:1020px; }
+.bench-measurements { display:grid; grid-template-columns:1fr; gap:.7rem; margin-top:0; }
+.bench-selectors { margin:.85rem 0 0; }
+.bench-selectors label { display:flex; align-items:center; gap:.5rem; font-size:.93rem; }
+.bench-selectors select { border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:.4rem .55rem; color:var(--ink); }
+.bench-lens { fill:var(--wash); stroke:var(--blue); stroke-width:2; }
+.bench-ray { fill:none; stroke-width:2.3; stroke-linecap:round; }
+.bench-ray.incoming { stroke:var(--orange); }
+.bench-ray.reflected { stroke:var(--blue); }
+.bench-ray.refracted { stroke:var(--green); }
+.bench-screen { stroke:var(--muted); stroke-width:3; }
+.bench-image,.bench-object { fill:none; stroke:var(--brand); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.bench-object { stroke:var(--ink); }
+.bench-light { fill:var(--orange); stroke:var(--surface); stroke-width:2; }
+.bench-boundary { stroke-width:2.5 !important; }
+.bench-medium,.bench-mirror-plane { fill:var(--tint); }
+.bench-mirror-plane { opacity:.65; }
+.bench-drag { cursor:grab; touch-action:none; }
+.bench-drag:active { cursor:grabbing; }
+.bench-drag text { pointer-events:none; }
+@media(max-width:620px) {
+  .bench-stage { display:block; }
+  .bench-measurements { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:.65rem; }
+  .circuit-bench .bench-caption { font-size:19px; }
+  .optics-bench text { font-size:20px; }
+  .workbench .lab-switch button,.bench-toolbar button { min-height:2.5rem; }
+}

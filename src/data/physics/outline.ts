@@ -90,3 +90,9 @@ physics8b[5].sections[0].animationIds.push('lever-lab')
 for (const [chapterIndex, sectionIndex] of [[2,2],[2,4],[3,1],[3,3],[4,3]]) {
   physics9[chapterIndex].sections[sectionIndex].animationIds.push('circuit')
 }
+for (const [chapterIndex, sectionIndex] of [[3,1],[3,3],[4,0],[4,2]]) {
+  physics8a[chapterIndex].sections[sectionIndex].animationIds.push('optics-workbench')
+}
+for (const [chapterIndex, sectionIndex] of [[2,1],[2,2],[2,3],[2,4],[3,0],[3,3],[4,1],[4,3]]) {
+  physics9[chapterIndex].sections[sectionIndex].animationIds.push('circuit-workbench')
+}

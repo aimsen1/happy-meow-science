@@ -7,6 +7,8 @@ export const animationTopics = {
   'frequency-lab': '掷骰与频率波动',
   parabola: '二次函数图像动态变换',
   pythagoras: '勾股定理动态割补证明',
+  'circuit-workbench': '电路仿真实验台',
+  'optics-workbench': '光路实验台',
   lens: '凸透镜成像动态光路模拟',
   circuit: '串并联电路与欧姆定律',
   'motion-lab': '小车运动与路程—时间图',

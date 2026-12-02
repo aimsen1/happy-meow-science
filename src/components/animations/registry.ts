@@ -13,6 +13,8 @@ export const registry = {
   'frequency-lab': {subject:'math', Component:lazy(()=>import('./FrequencyLab').then(m=>({default:m.FrequencyLab})))},
   parabola: {subject:'math', Component:lazy(()=>import('./Parabola').then(m=>({default:m.Parabola})))},
   pythagoras: {subject:'math', Component:lazy(()=>import('./Pythagoras').then(m=>({default:m.Pythagoras})))},
+  'circuit-workbench': {subject:'physics', Component:lazy(()=>import('./CircuitWorkbench').then(m=>({default:m.CircuitWorkbench})))},
+  'optics-workbench': {subject:'physics', Component:lazy(()=>import('./OpticsWorkbench').then(m=>({default:m.OpticsWorkbench})))},
   lens: {subject:'physics', Component:lazy(()=>import('./Lens').then(m=>({default:m.Lens})))},
   circuit: {subject:'physics', Component:lazy(()=>import('./Circuit').then(m=>({default:m.Circuit})))},
   'motion-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.MotionLab})))},
