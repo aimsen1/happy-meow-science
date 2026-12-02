@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { lensResult } from '../components/animations/Lens'
 import { circuitResult } from '../components/animations/Circuit'
 import { Parabola } from '../components/animations/Parabola'
@@ -14,6 +14,8 @@ import { type Lead, presets, shortPath, solveCircuit } from '../components/anima
 import { initialLayout, movePart, routeLeads } from '../components/animations/circuitBoard'
 import { OpticsWorkbench } from '../components/animations/OpticsWorkbench'
 import { interfaceAngles, traceBench } from '../components/animations/opticsWorkbenchModel'
+import { FrequencyLab } from '../components/animations/FrequencyLab'
+import { dieFrame, type DieFace } from '../components/animations/diceMotion'
 
 describe('实验模型',()=>{
   it('每个注册实验均有章节入口',()=>{
@@ -152,6 +154,38 @@ describe('实验模型',()=>{
     fireEvent.change(screen.getByLabelText('系数 a'),{target:{value:'0'}})
     expect(screen.getByText(/水平直线，此时为常函数/)).toBeVisible()
   })
+  it('骰子落定时六种结果各自显示对应的朝上点数',()=>{
+    for (const face of [1,2,3,4,5,6] as DieFace[]) {
+      const toss={face,yaw:.37,drift:3,turns:2.8}
+      expect(dieFrame(toss,1).sides.filter(side=>side.top).map(side=>side.face)).toEqual([face])
+      expect(dieFrame(toss,1).lift).toBe(0)
+      expect(dieFrame(toss,.6).lift).toBeGreaterThan(0)
+    }
+  })
+  it('掷骰子落定后才记账，批量和清空后的统计独立',()=>{
+    const frames:FrameRequestCallback[]=[]
+    const request=vi.spyOn(window,'requestAnimationFrame').mockImplementation(callback=>frames.push(callback))
+    const cancel=vi.spyOn(window,'cancelAnimationFrame').mockImplementation(()=>{})
+    const random=vi.spyOn(Math,'random').mockReturnValue(.94)
+    try {
+      const view=render(<FrequencyLab/>)
+      fireEvent.click(screen.getByRole('button',{name:'掷 1 次'}))
+      expect(screen.getByText(/骰子滚动中/)).toBeVisible()
+      expect(screen.getByText('0 / 0 次')).toBeVisible()
+      act(()=>frames.shift()!(performance.now()+1500))
+      expect(screen.getByText('0 / 1 次')).toBeVisible()
+      expect(view.container.querySelector('[data-top="6"]')).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button',{name:'掷 20 次'}))
+      act(()=>frames.shift()!(performance.now()+1500))
+      expect(screen.getByText('0 / 21 次')).toBeVisible()
+      fireEvent.click(screen.getByRole('button',{name:'掷 100 次'}))
+      fireEvent.click(screen.getByRole('button',{name:'清空记录'}))
+      act(()=>frames.shift()!(performance.now()+1500))
+      expect(screen.getByText('0 / 0 次')).toBeVisible()
+    } finally {
+      request.mockRestore();cancel.mockRestore();random.mockRestore()
+    }
+  })
   it('三组水分子扫过整段动画仍有全部18个原子',()=>{
     const view=render(<Conservation/>)
     fireEvent.change(screen.getByLabelText('水分子组数'),{target:{value:'3'}})
@@ -176,6 +210,20 @@ describe('实验模型',()=>{
       expect(screen.getByText('10 N / 6 N')).toBeVisible()
     }
     expect(leverTorques(4,2,3)).toEqual({load:12,effort:12})
+  })
+  it('松手后轻块漂浮，重块沉底并显示支持力',()=>{
+    vi.stubGlobal('matchMedia',()=>({matches:true}))
+    try {
+      render(<BuoyancyLab/>)
+      fireEvent.click(screen.getByRole('button',{name:'松手观察'}))
+      expect(screen.getByText('在液面漂浮')).toBeVisible()
+      expect(screen.getByText('6 N / 6 N')).toBeVisible()
+      fireEvent.change(screen.getByLabelText('物体密度'),{target:{value:'1200'}})
+      fireEvent.click(screen.getByRole('button',{name:'松手观察'}))
+      expect(screen.getByText(/沉到容器底/)).toBeVisible()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
   it('稀释保留溶质质量，紫甘蓝随样品酸碱改变颜色',()=>{
     render(<><DilutionLab/><IndicatorLab/></>)

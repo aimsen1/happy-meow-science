@@ -18,7 +18,7 @@ export const registry = {
   lens: {subject:'physics', Component:lazy(()=>import('./Lens').then(m=>({default:m.Lens})))},
   circuit: {subject:'physics', Component:lazy(()=>import('./Circuit').then(m=>({default:m.Circuit})))},
   'motion-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.MotionLab})))},
-  'sound-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.SoundLab})))},
+  'sound-lab': {subject:'physics', Component:lazy(()=>import('./SoundLab').then(m=>({default:m.SoundLab})))},
   'buoyancy-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.BuoyancyLab})))},
   'lever-lab': {subject:'physics', Component:lazy(()=>import('./PhysicsExperiments').then(m=>({default:m.LeverLab})))},
   atom: {subject:'chemistry', Component:lazy(()=>import('./Atom').then(m=>({default:m.Atom})))},

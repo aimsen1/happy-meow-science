@@ -1,0 +1,32 @@
+.dice-lab { container-type:inline-size; }
+.dice-main,.dice-observations { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(14rem,1fr); gap:clamp(.7rem,2vw,1.1rem); align-items:start; }
+.dice-observations { margin-top:1rem; }
+.dice-stage-card,.dice-controls,.dice-chart-card { min-width:0; border:1px solid var(--border); border-radius:13px; background:var(--surface); padding:clamp(.65rem,2vw,1rem); }
+.dice-tray { width:100%; display:block; height:auto; }
+.dice-actions { margin-top:.7rem; }
+.dice-actions button { min-height:2.55rem; }
+.dice-actions button:disabled { cursor:default; opacity:.52; }
+.dice-status,.dice-rule { font-size:.89rem; color:var(--muted); margin:.7rem 0 0; min-height:1.4em; }
+.dice-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin-top:.9rem; }
+.dice-metrics > div { border-radius:8px; padding:.55rem; background:var(--tint); }
+.dice-metrics dt { font-size:.78rem; color:var(--muted); }
+.dice-metrics dd { color:var(--brand); font-weight:800; font-size:clamp(1rem,3vw,1.42rem); font-variant-numeric:tabular-nums; }
+.dice-metrics small { display:block; font-size:.77rem; font-weight:550; }
+.dice-chart-card h3 { margin:0 0 .35rem; font-size:1rem; font-weight:750; }
+.dice-plot { width:100%; display:block; height:auto; }
+.dice-plot text { fill:var(--muted); font-size:13px; }
+.dice-plot .gridline,.dice-plot .axis { fill:none; stroke:var(--border); stroke-width:1; }
+.dice-probability-line { stroke:var(--orange); stroke-width:1.7; stroke-dasharray:5 4; }
+.dice-frequency-line { fill:none; stroke:var(--blue); stroke-width:2.2; stroke-linejoin:round; }
+.dice-frequency-dot { fill:var(--blue); }
+.dice-key { display:flex; flex-wrap:wrap; gap:.8rem; color:var(--muted); font-size:.8rem; }
+.dice-key i { display:inline-block; width:1.1rem; margin-right:.27rem; border-bottom:2px solid var(--blue); vertical-align:middle; }
+.dice-key span:last-child i { border-bottom-color:var(--orange); border-bottom-style:dashed; }
+.dice-counts { display:grid; gap:.38rem; font-size:.85rem; }
+.dice-counts > div { display:grid; grid-template-columns:2.45rem minmax(0,1fr) 2.4rem; gap:.42rem; align-items:center; }
+.dice-counts b { text-align:right; font-variant-numeric:tabular-nums; }
+.dice-bar { display:block; height:.5rem; background:var(--bg); border-radius:20px; overflow:hidden; }
+.dice-bar i { display:block; height:100%; background:var(--muted); border-radius:20px; }
+.dice-counts .favorable .dice-bar i { background:var(--brand); }
+.dice-recent { color:var(--muted); font-size:.83rem; margin:.65rem 0 0; }
+@container (max-width:620px) { .dice-main,.dice-observations { grid-template-columns:1fr; } }
