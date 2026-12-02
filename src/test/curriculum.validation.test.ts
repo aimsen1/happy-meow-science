@@ -242,6 +242,7 @@ describe('教材数据校验', () => {
         ...(example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
         section.figure?.caption ?? '',
         section.knowledgeCheck?.question ?? '', section.knowledgeCheck?.answer ?? '',
+        section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',
         section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []), section.lessonMap?.figure?.caption ?? '',
         ...section.knowledge.flatMap(k=>[k.title,k.explanation,k.tip ?? '',...(k.details ?? []),k.figure?.caption ?? '']),
         ...section.examPoints.flatMap(p=>[p.title,p.method]), ...section.pitfalls.flatMap(p=>[p.cause,p.guide,p.example]),

@@ -8,6 +8,10 @@ import { Home } from './pages/Home'
 import { Notebook } from './pages/Notebook'
 import { ChemistryExplorePage } from './pages/ChemistryExplore'
 import { PhysicsLife, PhysicsReference } from './pages/PhysicsResources'
+import { ChemistryEquipment, ChemistryEquations, ChemistrySubstances } from './pages/ChemistryReference'
+import { ChemistryLab } from './pages/ChemistryLab'
+import { ChemistryVideos } from './pages/ChemistryVideos'
+import { PeriodicTable } from './pages/PeriodicTable'
 
 export function App() {
   return <Routes><Route element={<Layout/>}>
@@ -15,6 +19,12 @@ export function App() {
     <Route path="subject/:subjectId/book/:bookId" element={<Subject/>}/>
     <Route path="subject/:subjectId/book/:bookId/chapter/:chapterId" element={<ChapterPage/>}/>
     <Route path="subject/chemistry/explore/:moduleId" element={<ChemistryExplorePage/>}/>
+    <Route path="subject/chemistry/videos" element={<ChemistryVideos/>}/>
+    <Route path="subject/chemistry/lab" element={<ChemistryLab/>}/>
+    <Route path="subject/chemistry/equations" element={<ChemistryEquations/>}/>
+    <Route path="subject/chemistry/substances" element={<ChemistrySubstances/>}/>
+    <Route path="subject/chemistry/periodic" element={<PeriodicTable/>}/>
+    <Route path="subject/chemistry/equipment" element={<ChemistryEquipment/>}/>
     <Route path="subject/physics/life" element={<PhysicsLife/>}/>
     <Route path="subject/physics/reference" element={<PhysicsReference/>}/>
     <Route path="animations" element={<AnimationLab/>}/><Route path="mistakes" element={<Notebook/>}/>

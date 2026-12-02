@@ -10,6 +10,7 @@ export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => ch
   const subjectName = subjects.find(subject => subject.id === book.subject)!.name
   const label = subjectName + ' · ' + book.title + ' · ' + chapter.title
   const content = [section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
+    section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',
     ...section.knowledge.flatMap(k => [k.title, k.explanation, k.tip ?? '', ...(k.details ?? []), k.figure?.caption ?? '']),
     ...section.pitfalls.flatMap(p => [p.cause, p.guide, p.example]), ...section.examPoints.map(p => p.title), ...section.exercises.flatMap(q => q.tags)].join(' ')
   return { book, chapter, section, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }

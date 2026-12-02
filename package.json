@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "validate:data": "vitest run src/test/curriculum.validation.test.ts"
+    "validate:data": "vitest run src/test/curriculum.validation.test.ts src/test/chemistry.validation.test.ts"
   },
   "dependencies": {
     "katex": "^0.16.22",

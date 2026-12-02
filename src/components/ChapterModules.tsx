@@ -114,6 +114,12 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
         </div>}
         {section.reference&&<p className="lesson-reference"><Link className="text-link" to={section.reference}>查本节的公式与单位</Link></p>}
+        {section.conceptNote&&<aside className="chem-study-aid">
+          <h3>概念辨析</h3>
+          <p><strong><FormulaText>{section.conceptNote.question}</FormulaText></strong></p>
+          <p><FormulaText>{section.conceptNote.answer}</FormulaText></p>
+          <div className="volume-actions">{section.conceptNote.links.map(({path,label})=><Link key={path} className="btn-outline" to={path}>{label}</Link>)}</div>
+        </aside>}
         {section.knowledge.map((k,index) => <div className={'reading'+(k.details?' concept-card':'')} key={k.title}><h3>{k.title}</h3>
           <p className={k.details?'concept-definition':undefined}><FormulaText>{k.explanation}</FormulaText></p>
           {k.figure && k.figure.id!==section.lessonMap?.figure?.id && <MathFigure figure={k.figure} zoomTitle={k.title}/>}

@@ -116,3 +116,12 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 物理、化学的 `map*.ts` 按章号和节 ID 定义本节重点、两到三项对照或步骤，以及可选的专用图解。编写时先确定学生容易卡住的判断，再用简短的条件和例子说明。专用图解位于 `src/components/PhysicsLessonFigures.tsx` 和 `src/components/chemistryFigures/LessonMaps.tsx`。
 
 化学课题及实验活动顺序参照人民教育出版社目录，溶解与粒子图参考美国化学会的中学化学教学资源。[九年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250692.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250711.shtml) · [美国化学会中学化学资源](https://www.acs.org/middleschoolchemistry/downloads.html)
+
+### 化学实验与速查
+
+化学主页提供 5 段有中文导看的实拍、4 项可变更条件的虚拟实验、42 条分类方程式、44 种常见物质、118 个元素详情和 22 件实验仪器图解。42 节课程的概念辨析可直达相关资源。虚拟实验台保存当次页面内最近 12 组观察，方便比较对照结果。溶解量、显色和置换粒子数是教学模型。
+
+- 实拍条目维护在 `src/data/chemistry/videos.ts`，可播放的 MP4 与预览图放在 `public/chemistry/videos/`。新增条目需保留原作者、原文件链接、许可证、转码说明，并核对视频跳转时间。
+- 方程式、常见物质和仪器分别由 `reactionBook.ts`、`substances.ts` 和 `equipment.ts` 维护。每条资源关联一个课时。仪器图在 `src/components/chemistryFigures/Equipment.tsx`，新增的仪器 ID 与图解 ID 应一致。课程辨析挂载自 `conceptNotes.ts`。
+- 元素名称、性质、用途、位置与电子分层在 `periodic.ts`。元素分类、原子量参考 PubChem 周期表，周期表位置和电子分层数据参考 CC BY-SA 3.0 许可的 Periodic-Table-JSON。64 种元素的样品照片保存在 `public/chemistry/elements/`，逐图署名及许可证见 `elementPhotos.ts`。每个元素均可查看电子分层示意图。[PubChem 周期表](https://pubchem.ncbi.nlm.nih.gov/periodic-table/) · [Periodic-Table-JSON](https://github.com/Bowserinator/Periodic-Table-JSON)
+- `npm run validate:data` 会核对方程式两侧的元素计数、公式渲染、电子总数、资源素材与课时链接。

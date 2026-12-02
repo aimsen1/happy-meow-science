@@ -12,6 +12,7 @@ import { TextbookReader } from '../components/TextbookReader'
 import type { Book } from '../types/curriculum'
 import { NotFound } from './NotFound'
 import { ChemistryExploreLinks } from './ChemistryExplore'
+import { ChemistryResourceLinks } from './ChemistryResourceFrame'
 import { PhysicsResourceLinks } from './PhysicsResources'
 
 const mathHighlights = [
@@ -47,6 +48,7 @@ export function Subject() {
   return <><section className={'destination subject-card ' + subject.id}>
     <div className="card-top"><span className="english">{subject.english}</span><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/></div>
   </section>{subject.id==='physics'&&!bookId&&<PhysicsResourceLinks/>}
+    {subject.id==='chemistry'&&!bookId&&<ChemistryResourceLinks/>}
     {subject.id==='math'&&!bookId&&<MathVisualLinks/>}<section className="library"><h2>教材与章节</h2>
     {volumes.map(book => {
       const rows = catalog.filter(row => row.book === book)

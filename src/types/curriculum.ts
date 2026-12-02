@@ -92,6 +92,7 @@ export interface Section {
   photo?: LessonPhoto
   reference?: string
   lessonMap?: LessonMap
+  conceptNote?: KnowledgeCheck & { links: { label:string; path:string }[] }
 }
 
 export interface Chapter {

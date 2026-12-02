@@ -1,0 +1,105 @@
+.chem-resource { --chem-accent:#167366; --chem-tint:#eaf4ee; margin:1.25rem 0 2rem; }
+.dark .chem-resource { --chem-accent:#9cdfc9; --chem-tint:#2b433a; }
+.chem-resource h1 { margin:.6rem 0 .3rem; font-size:clamp(1.7rem,4vw,2.55rem); font-weight:800; }
+.chem-resource h2 { font-size:1.15rem; font-weight:750; }
+.chem-intro { color:var(--muted); }
+.chem-tools h2 { margin-bottom:.62rem; }
+.chem-tool-grid,.chem-card-grid { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr)); }
+.chem-tool-grid a { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.68rem; align-items:center; margin:0; padding:.85rem; }
+.chem-tool-grid svg { color:var(--chem-accent); }
+.chem-tool-grid a:hover { border-color:var(--chem-accent); background:var(--chem-tint); }
+.chem-tool-grid strong,.chem-tool-grid small { display:block; }
+.chem-tool-grid small { margin-top:.16rem; }
+.chem-resource-nav { display:flex; gap:.45rem; flex-wrap:wrap; margin:.85rem 0 1.25rem; }
+.chem-resource-nav .active,.chem-resource button[aria-pressed="true"] { color:var(--chem-accent); border-color:var(--chem-accent); background:var(--chem-tint); }
+.chem-resource-nav a { font-size:.88rem; }
+.chem-card { min-width:0; margin:0; padding:clamp(.84rem,2.4vw,1.24rem); overflow-wrap:anywhere; }
+.chem-card h2 { margin:0 0 .42rem; }
+.chem-card small { color:var(--muted); }
+.chem-badge { display:inline-block; padding:.18rem .43rem; margin-right:.35rem; border-radius:5px; background:var(--chem-tint); color:var(--chem-accent); }
+.chem-equation { background:var(--chem-tint); border-radius:8px; padding:.55rem .7rem; margin:.65rem 0; overflow:auto; }
+.chem-props dt { font-weight:720; color:var(--chem-accent); margin-top:.6rem; }
+.chem-props dd { margin:.14rem 0 .4rem; line-height:1.65; }
+.chem-lesson-link { display:inline-flex; align-items:center; gap:.34rem; margin-top:.55rem; }
+.chem-resource label { min-width:0; }
+.chem-resource input[type="search"],.chem-resource select { max-width:100%; }
+.chem-figure { margin:.65rem 0; }
+.chem-figure figcaption { text-align:center; }
+.chem-element-scroll { overflow:auto; padding:.7rem; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.chem-periodic { min-width:810px; display:grid; grid-template-columns:1.8rem repeat(18,minmax(38px,1fr)); gap:3px; align-items:stretch; }
+.chem-cell { border:1px solid var(--border); border-radius:6px; min-width:0; padding:.24rem .12rem; min-height:3.55rem; line-height:1.14; background:var(--chem-tint); }
+.chem-cell b,.chem-cell small,.chem-cell span { display:block; }
+.chem-cell b { margin:.12rem 0; font-size:1.05rem; }
+.chem-cell small { font-size:.67rem; color:var(--muted); }
+.chem-cell[aria-hidden="true"] { visibility:hidden; }
+.chem-cell:hover { border-color:var(--chem-accent); }
+.chem-family { border-inline-start:3px solid var(--family-color); }
+.chem-family-0{--family-color:#4f987a}.chem-family-1{--family-color:#7998bf}.chem-family-2{--family-color:#c57660}
+.chem-family-3{--family-color:#b39258}.chem-family-4{--family-color:#4ea4a3}.chem-family-5{--family-color:#8a67b0}
+.chem-family-6{--family-color:#5e8caa}.chem-family-7{--family-color:#a17ba9}.chem-family-8{--family-color:#ca8756}.chem-family-9{--family-color:#a78352}
+.chem-period-label { display:grid; place-items:center; font-size:.73rem; color:var(--muted); text-align:center; }
+.chem-periodic-gap { border:1px dashed var(--border); border-radius:7px; padding:.36rem .12rem; }
+.chem-element-list { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(7.8rem,100%),1fr)); }
+.chem-element-list .chem-cell { min-height:4.1rem; }
+.chem-legend { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.7rem; }
+.chem-legend span { padding:.18rem .4rem; font-size:.8rem; }
+.chem-element-detail { display:grid; gap:.9rem; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+.chem-element-detail figure { margin:0; }
+.chem-element-detail img { width:100%; height:clamp(10rem,32vw,15rem); object-fit:contain; border:1px solid var(--border); border-radius:9px; background:var(--bg); }
+.chem-element-detail figcaption { color:var(--muted); font-size:.85rem; margin-top:.35rem; line-height:1.65; overflow-wrap:anywhere; }
+.chem-element-detail a { overflow-wrap:anywhere; }
+.chem-atom { width:100%; max-height:15rem; background:var(--bg); border:1px solid var(--border); border-radius:9px; }
+.chem-atom text { fill:var(--ink); font:14px system-ui,sans-serif; text-anchor:middle; }
+.chem-element-nav { display:flex; gap:.55rem; flex-wrap:wrap; margin:.7rem 0; }
+.chem-reference-note { color:var(--muted); font-size:.87rem; margin:.8rem 0; line-height:1.55; }
+.chem-video-layout { display:grid; grid-template-columns:minmax(12.5rem,.65fr) minmax(0,1.7fr); gap:.85rem; align-items:start; }
+.chem-video-list { display:grid; gap:.45rem; }
+.chem-video-list button { text-align:left; display:grid; gap:.2rem; }
+.chem-video-list small { color:var(--muted); }
+.chem-video-card video { display:block; width:100%; max-height:34rem; min-height:9rem; border-radius:9px; background:#15201e; }
+.chem-video-card h3 { margin-top:.7rem; font-weight:700; }
+.chem-cue-note { background:var(--chem-tint); border-radius:8px; padding:.55rem .68rem; }
+.chem-video-cues { display:flex; flex-wrap:wrap; gap:.45rem; margin:.75rem 0; }
+.chem-video-cues button { font-size:.88rem; }
+.chem-video-cues span { font-variant-numeric:tabular-nums; color:var(--chem-accent); margin-right:.35rem; }
+.chem-video-questions { list-style:disc; padding-inline-start:1.35rem; margin:.55rem 0; }
+.chem-video-questions li { margin:.25rem 0; }
+.chem-lab-tabs { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.75rem; }
+.chem-lab-heading { display:flex; justify-content:space-between; align-items:start; gap:.65rem; flex-wrap:wrap; margin:.65rem 0; }
+.chem-lab-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.17fr); gap:.8rem; align-items:start; }
+.chem-lab-controls { display:grid; gap:.65rem; margin:.7rem 0; }
+.chem-lab-controls label { display:grid; gap:.2rem; }
+.chem-lab-controls select,.chem-lab-controls input[type="range"] { width:100%; }
+.chem-lab-controls select { padding:.45rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
+.chem-lab-buttons { display:flex; flex-wrap:wrap; gap:.44rem; margin:.55rem 0; }
+.chem-lab-buttons button:disabled { opacity:.55; }
+.chem-lab-scene { display:block; width:100%; min-height:9rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); }
+.chem-lab-scene text { text-anchor:middle; fill:var(--ink); font:17px system-ui,sans-serif; }
+.chem-lab-scene .bench-liquid { transition:fill .35s, d .35s; }
+.chem-lab-scene .bench-particle { transition:opacity .35s; }
+.chem-lab-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr)); gap:.5rem; margin:.65rem 0; }
+.chem-lab-metrics div { border-radius:8px; background:var(--chem-tint); padding:.46rem .6rem; }
+.chem-lab-metrics dt { color:var(--chem-accent); font-weight:720; }
+.chem-lab-metrics dd { margin:0; }
+.chem-lab-observation { margin:.55rem 0; min-height:1.4rem; }
+.chem-lab-journal { margin-top:.85rem; }
+.chem-lab-journal td { text-align:left; }
+.chem-lab-journal button { margin-top:.5rem; }
+.chem-journal-scroll { overflow:auto; }
+.chem-journal-scroll table { width:100%; min-width:30rem; border-collapse:collapse; }
+.chem-journal-scroll :is(th,td) { padding:.58rem; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+.bench-drop { animation:chem-drip 1.3s 4 ease-in both; }
+@keyframes chem-drip { from { transform:translateY(-8px); opacity:.75; } to { transform:translateY(25px); opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .bench-drop { animation:none; } }
+.chem-study-aid { padding:.9rem; margin:1rem 0; border:1px solid var(--border); border-inline-start:4px solid #4b927c; border-radius:9px; background:var(--surface); }
+.chem-study-aid h3 { font-weight:750; margin-bottom:.35rem; }
+.chem-study-aid p { margin:.32rem 0; }
+.chem-study-aid .volume-actions { margin-top:.45rem; }
+@media(max-width:720px) {
+  .chem-video-layout,.chem-lab-layout { grid-template-columns:minmax(0,1fr); }
+  .chem-video-list { grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr)); }
+}
+@media(max-width:530px) {
+  .chem-element-detail { grid-template-columns:minmax(0,1fr); }
+  .chem-resource-nav .btn-outline { padding:.35rem .51rem; }
+}
