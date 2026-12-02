@@ -28,9 +28,9 @@ export function LessonMap({ map, onPractice }: { map: LessonMapData; onPractice?
   </section>
 }
 
-export function ConceptDetails({ details }: { details: NonNullable<KnowledgePoint['details']> }) {
+export function ConceptDetails({ details, expanded }: { details: NonNullable<KnowledgePoint['details']>; expanded?: boolean }) {
   const [reason,example,...more] = details
-  return <details className="concept-more">
+  return <details className="concept-more" open={expanded}>
     <summary>看解释与例子</summary>
     <dl>
       <dt>怎么理解</dt><dd><FormulaText>{reason}</FormulaText></dd>

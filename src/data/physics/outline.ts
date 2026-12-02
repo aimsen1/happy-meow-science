@@ -27,6 +27,7 @@ import { visual as visual8a } from './visual8a'
 import { visual as visual8b } from './visual8b'
 import { visual as visual9Foundations } from './visual9Foundations'
 import { visual as visual9Applications } from './visual9Applications'
+import { addPhysicsInquiry } from './inquiry'
 
 export const physics8a = [
   chapter(1, '机械运动', ['长度和时间的测量', '运动的描述', '运动的快慢', '测量平均速度']),
@@ -79,6 +80,7 @@ addLessonMaps('physics', [...physics8a,...physics8b,...physics9], {...motionMaps
 addVisualPractice([...physics8a,...physics8b,...physics9], {
   ...visual8a,...visual8b,...visual9Foundations,...visual9Applications,
 })
+addPhysicsInquiry([...physics8a,...physics8b,...physics9])
 
 for (const section of physics8a[0].sections.slice(1)) section.animationIds.push('motion-lab')
 physics8a[1].sections[1].animationIds.push('sound-lab')

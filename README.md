@@ -102,16 +102,16 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 | 学科 | 教材 | 已收录课时 | 互动实验 | 题库 |
 | --- | --- | --- | --- | --- |
 | 数学 | 6 册，29 章 | 89 节 | 8 个 | 574 题 |
-| 物理 | 3 册，22 章 | 85 节 | 6 个 | 529 题 |
+| 物理 | 3 册，22 章 | 85 节 | 6 个 | 614 题 |
 | 化学 | 2 册，12 单元 | 34 个课题及 8 个实验活动 | 5 个 | 273 题 |
 
-题库共 1376 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。考点星级是本站编写者的复习参考。
+题库共 1461 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。考点星级是本站编写者的复习参考。
 
 数学六册 29 章、89 节按本站现用的人教版 2011 课标体系组织。每节有重点图解、教材知识精讲和两道跟做例题。核心概念和首道例题按章号、小节 ID 维护在 `src/data/math/textbook*.ts`，第二道例题在 `extend*.ts`，补充讲解见 `guide*.ts`，第四章折叠专题见 `geometryBasics.ts`。读图题按分册维护在 `visual*.ts`。课时链接加上 `&tab=practice&view=visual` 可直接打开图表题筛选。
 
 人民教育出版社教材目录：[七年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258405.shtml) · [七年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250721.shtml) · [八年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258417.shtml) · [八年级下册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258443.shtml) · [九年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258416.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258442.shtml)
 
-物理 85 节均含概念精讲、自检及原创图表题。章、节顺序参照现有的人教版 2011 课标体系。新增习题参考教材的生活应用与科学探究设问，使用独立情境、示意图和教学数据。[八年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250823.shtml) · [八年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250712.shtml) · [九年级全一册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250822.shtml) · [人教社教材编写说明](https://www.pep.com.cn/xw/zt/hd/12/xjcjs/cz/202409/t20240925_1995627.html)
+物理 85 节均含概念精讲、自检及原创图表题。章、节顺序参照现有的人教版 2011 课标体系。每节新增“理解与应用”讲解和配套原创题，共 85 题，其中 34 题带数据表、示意图或曲线图。题目按章号、小节 ID 收录在 `src/data/physics/inquiry*.ts`，图表数据为教学示例。分层习题可组合筛选探究与应用题、图表题、题型与难度。[八年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250823.shtml) · [八年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250712.shtml) · [九年级全一册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250822.shtml) · [人教社教材编写说明](https://www.pep.com.cn/xw/zt/hd/12/xjcjs/cz/202409/t20240925_1995627.html)
 
 物理精讲和自检位于 `src/data/physics/guide*.ts`。图表题位于同目录的 `visual*.ts`，使用 `figure` 引用图解，或在 `evidence` 中保存表格、坐标图或刻度尺数据。原生 SVG 图解登记在 `src/components/PhysicsExerciseFigures.tsx`。生活案例、照片署名和许可保存在 `life.ts`，本地照片放在 `public/physics/photos/`。公式与单位条目在 `reference.ts`。[生活中的物理](https://aimsen1.github.io/happy-meow-science/#/subject/physics/life) · [公式与单位](https://aimsen1.github.io/happy-meow-science/#/subject/physics/reference)
 

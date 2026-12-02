@@ -48,6 +48,9 @@
 .concept-card .math-figure { margin:.9rem 0; }
 .concept-card .reading.tip { margin:.85rem 0 0; }
 .concept-card .reading.tip p { margin:0; }
+.inquiry-card { border-inline-start:4px solid var(--brand); }
+.inquiry-label { display:block; font-size:.84rem; color:var(--muted); margin-bottom:.25rem; }
+.inquiry-card > button { margin-top:.85rem; }
 .figure-zoom { display:flex; align-items:center; justify-content:center; gap:.35rem; margin:.6rem auto 0; font-size:.86rem; }
 .figure-zoom-view { overflow:auto; }
 .figure-zoom-view svg[role="img"] { width:100%; min-width:32rem; }

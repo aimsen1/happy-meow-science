@@ -140,7 +140,7 @@ describe('分册、章节与搜索', () => {
     fireEvent.click(screen.getByRole('button',{name:'放大图解：本节重点'}))
     expect(screen.getByRole('dialog',{name:'本节重点 · 图解'}).querySelector('svg[role=img]')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button',{name:'关闭弹窗'}))
-    const [first,second] = screen.getAllByText('看解释与例子')
+    const [first,second] = screen.getAllByText('看解释与例子').filter(item=>!item.closest('.inquiry-card'))
     expect(first.closest('details')).not.toHaveAttribute('open')
     fireEvent.click(first)
     expect(first.closest('details')).toHaveTextContent('怎么理解')

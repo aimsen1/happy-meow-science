@@ -9,6 +9,7 @@ export interface KnowledgePoint {
   figure?: SectionFigure
   tip?: string
   core?: true
+  inquiry?: true
 }
 
 export interface KnowledgeCheck {
@@ -35,6 +36,7 @@ export interface Exercise {
   tags: string[]
   figure?: SectionFigure
   evidence?: ExerciseEvidence
+  inquiry?: true
 }
 
 export interface SectionFigure { id: string; caption: string }

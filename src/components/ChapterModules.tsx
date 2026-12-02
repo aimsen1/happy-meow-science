@@ -31,13 +31,15 @@ function GuidedExample({example, onPractice, showSteps, title = '跟做例题'}:
   </section>
 }
 
-function KnowledgeCards({points,section}:{points:KnowledgePoint[];section:Section}) {
-  return points.map((point,index) => <div className={'reading'+(point.details?' concept-card':'')} key={point.title+'-'+index}>
+function KnowledgeCards({points,section,onInquiry}:{points:KnowledgePoint[];section:Section;onInquiry?:()=>void}) {
+  return points.map((point,index) => <div className={'reading'+(point.details?' concept-card':'')+(point.inquiry?' inquiry-card':'')} key={point.title+'-'+index}>
+    {point.inquiry&&<span className="inquiry-label">理解与应用</span>}
     <h3>{point.title}</h3>
     <p className={point.details?'concept-definition':undefined}><FormulaText>{point.explanation}</FormulaText></p>
     {point.figure && point.figure.id!==section.lessonMap?.figure?.id && <MathFigure figure={point.figure} zoomTitle={point.title}/>}
     {index===0&&section.photo&&<PhotoFigure photo={section.photo}/>}
-    {point.details&&(section.lessonMap?<ConceptDetails details={point.details}/>:point.details.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>))}
+    {point.details&&(section.lessonMap?<ConceptDetails details={point.details} expanded={point.inquiry}/>:point.details.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>))}
+    {point.inquiry&&onInquiry&&<button className="btn-outline" onClick={onInquiry}>做本节探究与应用题</button>}
     {point.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{point.tip}</FormulaText></p></aside>}
   </div>)
 }
@@ -51,6 +53,7 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
   const [keyword, setKeyword] = useState('')
   const [unfinished, setUnfinished] = useState(false)
   const visual = params.get('view')==='visual'
+  const inquiry = params.get('focus')==='inquiry'
   const pageSize = 12
   const [limit, setLimit] = useState(pageSize)
   const chapterQuestions = chapter.sections.flatMap(s=>s.exercises)
@@ -58,12 +61,12 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
   const query = keyword.normalize('NFKC').toLowerCase().trim()
   const mastered = new Set(study.masteredIds)
   const questions = source.filter(q => (!difficulty || q.difficulty === difficulty) && (!featured || q.featured)
-    && (!type || q.type === type) && (!unfinished || !mastered.has(q.id)) && (!visual || q.evidence || q.figure)
+    && (!type || q.type === type) && (!unfinished || !mastered.has(q.id)) && (!visual || q.evidence || q.figure) && (!inquiry || q.inquiry)
     && (!query || [q.prompt, ...q.tags].some(text => text.normalize('NFKC').toLowerCase().includes(query))))
-  function setVisual(enabled: boolean) {
+  function setFilter(key: 'view' | 'focus', value?: 'visual' | 'inquiry') {
     const next = new URLSearchParams(params)
-    if (enabled) next.set('view','visual')
-    else next.delete('view')
+    if (value) next.set(key,value)
+    else next.delete(key)
     setParams(next,{replace:true})
   }
   function clearFilters() {
@@ -72,7 +75,10 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
     setType('')
     setKeyword('')
     setUnfinished(false)
-    setVisual(false)
+    const next = new URLSearchParams(params)
+    next.delete('view')
+    next.delete('focus')
+    setParams(next,{replace:true})
     setLimit(pageSize)
   }
   if (!chapterQuestions.length) return <p className="module-empty">本章暂未收录习题。</p>
@@ -85,7 +91,8 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
     <label>搜本组题目<input type="search" placeholder="题干或知识点" value={keyword} onChange={e=>setKeyword(e.target.value)}/></label>
     <label className="check-filter"><input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)}/>只看重点习题</label>
     <label className="check-filter"><input type="checkbox" checked={unfinished} onChange={e => setUnfinished(e.target.checked)}/>只看未掌握</label>
-    {chapterQuestions.some(q=>q.evidence||q.figure)&&<label className="check-filter"><input type="checkbox" checked={visual} onChange={e=>setVisual(e.target.checked)}/>只看图表题</label>}
+    {chapterQuestions.some(q=>q.evidence||q.figure)&&<label className="check-filter"><input type="checkbox" checked={visual} onChange={e=>setFilter('view',e.target.checked?'visual':undefined)}/>只看图表题</label>}
+    {chapterQuestions.some(q=>q.inquiry)&&<label className="check-filter"><input type="checkbox" checked={inquiry} onChange={e=>setFilter('focus',e.target.checked?'inquiry':undefined)}/>只看探究与应用题</label>}
     <small aria-live="polite">共 {questions.length} 道</small></div>
     {questions.slice(0,limit).map(q => <ExerciseCard key={q.id} question={q} study={study}/>)}
     {questions.length > limit && <button className="btn-outline" onClick={() => setLimit(value=>value+pageSize)}>再显示 {Math.min(pageSize,questions.length-limit)} 道</button>}
@@ -98,15 +105,19 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
   const tab = tabs.find(tab => tab.id === params.get('tab')) ?? tabs[0]
   const corePoints = section.knowledge.filter(point => point.core)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
-  function select(id: string, visual = false) {
+  function select(id: string, filter?: 'visual' | 'inquiry') {
     const next = new URLSearchParams(params)
     next.set('tab', id)
-    if (visual) next.set('view','visual')
-    else if (id!=='practice') next.delete('view')
+    if (filter || id!=='practice') {
+      next.delete('view')
+      next.delete('focus')
+    }
+    if (filter==='visual') next.set('view','visual')
+    if (filter==='inquiry') next.set('focus','inquiry')
     setParams(next)
   }
-  function goTo(id: string, visual = false) {
-    select(id,visual)
+  function goTo(id: string, filter?: 'visual' | 'inquiry') {
+    select(id,filter)
     buttons.current[tabs.findIndex(item=>item.id===id)]?.focus()
   }
   return <><div className="module-tabs" role="tablist" aria-label="章节学习模块">{tabs.map((item, index) =>
@@ -122,7 +133,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
         {section.lessonMap&&<LessonMap map={section.lessonMap}
-          onPractice={section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice',true):undefined}/>}
+          onPractice={section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice','visual'):undefined}/>}
         {section.figure && section.figure.id!==section.lessonMap?.figure?.id && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}
         {section.animationIds.some(isAnimation) && <div className="chapter-animation-link">
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
@@ -150,7 +161,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
             <summary>更多讲解、联想与例子</summary>
             <KnowledgeCards points={section.knowledge.filter(point=>!point.core)} section={section}/>
           </details>
-        </> : <KnowledgeCards points={section.knowledge} section={section}/>}
+        </> : <KnowledgeCards points={section.knowledge} section={section} onInquiry={()=>goTo('practice','inquiry')}/>}
         {section.knowledgeCheck && <section className="guided-example concept-check">
           <h3>用自己的话解释</h3>
           <p><FormulaText>{section.knowledgeCheck.question}</FormulaText></p>

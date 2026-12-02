@@ -40,7 +40,7 @@ describe('教材数据校验', () => {
     }
   })
   it.each([
-    ['physics',3,22,85,529],
+    ['physics',3,22,85,614],
     ['chemistry',2,12,42,273],
   ] as const)('%s 全册均有讲解、示意图、跟做例题及分层题', (subject, bookCount, chapterCount, sectionCount, exerciseCount) => {
     const volumes = books.filter(book=>book.subject===subject)
@@ -70,7 +70,7 @@ describe('教材数据校验', () => {
     const evidence = new Set<string>()
     for (const section of sections) {
       expect(section.knowledge.length,section.title).toBeGreaterThanOrEqual(5)
-      expect(section.knowledge.filter(point=>(point.details?.length??0)>=2),section.title).toHaveLength(3)
+      expect(section.knowledge.filter(point=>!point.inquiry&&(point.details?.length??0)>=2),section.title).toHaveLength(3)
       expect(section.knowledgeCheck?.question,section.title).toBeTruthy()
       expect(section.knowledgeCheck?.answer,section.title).toBeTruthy()
       expect(section.reference,section.title).toMatch(/^\/subject\/physics\/reference\?group=/)
@@ -86,6 +86,43 @@ describe('教材数据校验', () => {
       evidence.add(question.evidence?.kind??'figure')
     }
     expect(evidence).toEqual(new Set(['ruler','plot','table','figure']))
+  })
+  it('物理每节的应用讲解都有独立习题，覆盖三档难度、三种题型及三种图表证据', () => {
+    const sections = books.filter(book=>book.subject==='physics').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))
+    const prompts = new Set<string>()
+    const evidence = new Set<string>()
+    const types = new Set<string>()
+    const levels = new Set<string>()
+    let visualCount = 0
+    for (const section of sections) {
+      const concepts = section.knowledge.filter(point=>point.inquiry)
+      const questions = section.exercises.filter(question=>question.inquiry)
+      expect(concepts,section.title).toHaveLength(1)
+      expect(concepts[0].details,section.title).toHaveLength(2)
+      expect(questions,section.title).toHaveLength(1)
+      const [question] = questions
+      expect(question.tags,question.id).toContain(concepts[0].title)
+      expect(question.steps.length,question.id).toBeGreaterThanOrEqual(2)
+      expect(prompts.has(question.prompt),question.id).toBe(false)
+      expect(section.exercises.some(q=>q!==question&&q.prompt===question.prompt),question.id).toBe(false)
+      if (question.type==='choice') {
+        expect(question.options,question.id).toHaveLength(4)
+        expect(new Set(question.options).size,question.id).toBe(4)
+        expect(question.options?.[question.correctOption!],question.id).toBe(question.answer)
+      }
+      if (question.evidence) {
+        evidence.add(question.evidence.kind)
+        visualCount++
+      }
+      prompts.add(question.prompt)
+      types.add(question.type)
+      levels.add(question.difficulty)
+    }
+    expect(prompts.size).toBe(85)
+    expect(visualCount).toBe(34)
+    expect(evidence).toEqual(new Set(['table','diagram','plot']))
+    expect(types).toEqual(new Set(['choice','fill','solution']))
+    expect(levels).toEqual(new Set(['easy','medium','hard']))
   })
   it('物理生活照片保存在静态目录，案例和速查项关联有效课时', () => {
     const chapters = books.filter(book=>book.subject==='physics').flatMap(book=>book.chapters)
