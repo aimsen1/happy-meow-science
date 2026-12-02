@@ -66,6 +66,10 @@ export function validateCurriculum(books: Book[]): string[] {
         if (s.knowledgeCheck && ![s.knowledgeCheck.question,s.knowledgeCheck.answer].every(nonempty)) {
           errors.push(sp + ' 知识自检不完整')
         }
+        for (const example of [s.workedExample,s.followUpExample]) {
+          if (example && (![example.prompt,example.strategy,example.answer].every(nonempty)
+            || !textList(example.steps) || example.steps.length < 2)) errors.push(sp + ' 跟做例题不完整')
+        }
         if (s.lessonMap) {
           const { kind,takeaway,nodes,figure } = s.lessonMap
           if (!['compare','process','model'].includes(kind) || !nonempty(takeaway)

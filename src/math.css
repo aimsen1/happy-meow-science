@@ -34,6 +34,13 @@
 .guided-example details p,.guided-example ol { margin:.5rem 0; }
 .guided-example ol { list-style:decimal; padding-inline-start:1.6rem; }
 .guided-example button { margin-top:.75rem; }
+.textbook-knowledge { margin-top:1.45rem; overflow-wrap:anywhere; }
+.textbook-knowledge > h3 { font-size:1.15rem; font-weight:750; }
+.textbook-knowledge ol { display:grid; gap:.65rem; margin-top:.7rem; padding:0; list-style:none; }
+.textbook-knowledge li { border:1px solid var(--border); border-radius:12px; padding:clamp(.8rem,2.4vw,1.2rem); line-height:1.8; }
+.textbook-knowledge h4 { font-weight:750; color:var(--brand); margin-bottom:.2rem; }
+.supplemental-knowledge { margin-top:1.35rem; border:1px solid var(--border); border-radius:12px; padding:.85rem 1rem; }
+.supplemental-knowledge > summary { cursor:pointer; font-weight:700; }
 .concept-card { padding:clamp(.8rem,2.4vw,1.35rem); border:1px solid var(--border); border-radius:12px; margin:1rem 0; }
 .concept-card h3 { font-size:1.11rem; margin:0 0 .45rem; }
 .concept-card > p { margin:.55rem 0; overflow-wrap:anywhere; }

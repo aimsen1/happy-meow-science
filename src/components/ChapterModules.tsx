@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import type { Chapter, Section, WorkedExample } from '../types/curriculum'
+import type { Chapter, KnowledgePoint, Section, WorkedExample } from '../types/curriculum'
 import type { Study } from '../lib/study'
 import { Experiment } from './animations/Experiment'
 import { isAnimation } from './animations/registry'
@@ -16,17 +16,30 @@ const tabs = [
   { id: 'practice', name: '分层习题' }, { id: 'animations', name: '本节动画' },
 ]
 
-function GuidedExample({example, onPractice}: {example: WorkedExample; onPractice: () => void}) {
+function GuidedExample({example, onPractice, showSteps, title = '跟做例题'}: {
+  example: WorkedExample; onPractice?: () => void; showSteps?: boolean; title?: string
+}) {
   return <section className="guided-example">
-    <h3>跟做例题</h3>
+    <h3>{title}</h3>
     <p><FormulaText>{example.prompt}</FormulaText></p>
     <details><summary>给我一个思路</summary><p><FormulaText>{example.strategy}</FormulaText></p></details>
-    <details><summary>看分步推理</summary>
+    <details open={showSteps}><summary>看分步推理</summary>
       <ol>{example.steps.map((step,index)=><li key={index}><FormulaText>{step}</FormulaText></li>)}</ol>
       <p><strong>结论</strong>　<FormulaText>{example.answer}</FormulaText></p>
     </details>
-    <button className="btn-outline" onClick={onPractice}>去做本节练习</button>
+    {onPractice&&<button className="btn-outline" onClick={onPractice}>去做本节练习</button>}
   </section>
+}
+
+function KnowledgeCards({points,section}:{points:KnowledgePoint[];section:Section}) {
+  return points.map((point,index) => <div className={'reading'+(point.details?' concept-card':'')} key={point.title+'-'+index}>
+    <h3>{point.title}</h3>
+    <p className={point.details?'concept-definition':undefined}><FormulaText>{point.explanation}</FormulaText></p>
+    {point.figure && point.figure.id!==section.lessonMap?.figure?.id && <MathFigure figure={point.figure} zoomTitle={point.title}/>}
+    {index===0&&section.photo&&<PhotoFigure photo={section.photo}/>}
+    {point.details&&(section.lessonMap?<ConceptDetails details={point.details}/>:point.details.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>))}
+    {point.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{point.tip}</FormulaText></p></aside>}
+  </div>)
 }
 
 function Practice({ section, chapter, study }: { section: Section; chapter: Chapter; study: Study }) {
@@ -83,6 +96,7 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
 export function ChapterModules({ section, chapter, study, bookUrl }: { section: Section; chapter: Chapter; study: Study; bookUrl: string }) {
   const [params, setParams] = useSearchParams()
   const tab = tabs.find(tab => tab.id === params.get('tab')) ?? tabs[0]
+  const corePoints = section.knowledge.filter(point => point.core)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   function select(id: string, visual = false) {
     const next = new URLSearchParams(params)
@@ -120,18 +134,29 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
           <p><FormulaText>{section.conceptNote.answer}</FormulaText></p>
           <div className="volume-actions">{section.conceptNote.links.map(({path,label})=><Link key={path} className="btn-outline" to={path}>{label}</Link>)}</div>
         </aside>}
-        {section.knowledge.map((k,index) => <div className={'reading'+(k.details?' concept-card':'')} key={k.title}><h3>{k.title}</h3>
-          <p className={k.details?'concept-definition':undefined}><FormulaText>{k.explanation}</FormulaText></p>
-          {k.figure && k.figure.id!==section.lessonMap?.figure?.id && <MathFigure figure={k.figure} zoomTitle={k.title}/>}
-          {index===0&&section.photo&&<PhotoFigure photo={section.photo}/>}
-          {k.details&&(section.lessonMap?<ConceptDetails details={k.details}/>:k.details.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>))}
-          {k.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{k.tip}</FormulaText></p></aside>}</div>)}
+        {corePoints.length > 0 ? <>
+          <section className="textbook-knowledge" aria-labelledby="textbook-knowledge-heading">
+            <h3 id="textbook-knowledge-heading">教材知识精讲</h3>
+            <ol>{corePoints.map(point=><li key={point.title}>
+              <h4><FormulaText>{point.title}</FormulaText></h4>
+              <p><FormulaText>{point.explanation}</FormulaText></p>
+            </li>)}</ol>
+          </section>
+          {section.workedExample && <GuidedExample example={section.workedExample} showSteps
+            onPractice={section.followUpExample?undefined:()=>goTo('practice')}/>}
+          {section.followUpExample && <GuidedExample title="再看一例" example={section.followUpExample}
+            onPractice={()=>goTo('practice')}/>}
+          <details className="supplemental-knowledge">
+            <summary>更多讲解、联想与例子</summary>
+            <KnowledgeCards points={section.knowledge.filter(point=>!point.core)} section={section}/>
+          </details>
+        </> : <KnowledgeCards points={section.knowledge} section={section}/>}
         {section.knowledgeCheck && <section className="guided-example concept-check">
           <h3>用自己的话解释</h3>
           <p><FormulaText>{section.knowledgeCheck.question}</FormulaText></p>
           <details><summary>核对你的解释</summary><p><FormulaText>{section.knowledgeCheck.answer}</FormulaText></p></details>
         </section>}
-        {section.workedExample && <GuidedExample example={section.workedExample} onPractice={()=>goTo('practice')}/>}
+        {corePoints.length===0 && section.workedExample && <GuidedExample example={section.workedExample} onPractice={()=>goTo('practice')}/>}
       </>
         : <p className="module-empty">本节已收录目录。<Link className="text-link" to={bookUrl}>查看本册电子教材</Link></p>)}
       {tab.id === 'exams' && (section.examPoints.length ? section.examPoints.map(point => <div className="reading tip" key={point.title}>

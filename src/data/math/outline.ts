@@ -30,6 +30,7 @@ import { questions as visual8a } from './visual8a'
 import { questions as visual8b } from './visual8b'
 import { questions as visual9a } from './visual9a'
 import { questions as visual9b } from './visual9b'
+import { addTextbookLessons } from './textbookLessons'
 
 export const math7a = [
   chapter(1, '有理数', ['正数和负数', '有理数', '有理数的加减法', '有理数的乘除法', '有理数的乘方']),
@@ -120,6 +121,7 @@ addMathVisualLessons(
   {...guide7a,...guide7b,...guide8a,...guide8b,...guide9a,...guide9b},
   {...visual7a,...visual7b,...visual8a,...visual8b,...visual9a,...visual9b},
 )
+addTextbookLessons([...math7a,...math7b,...math8a,...math8b,...math9a,...math9b])
 
 for (const section of math7a[0].sections.slice(0,3)) section.animationIds.push('number-line')
 for (const section of math8a[3].sections) section.animationIds.push('area-product')

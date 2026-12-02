@@ -8,6 +8,7 @@ export interface KnowledgePoint {
   details?: string[]
   figure?: SectionFigure
   tip?: string
+  core?: true
 }
 
 export interface KnowledgeCheck {
@@ -89,6 +90,7 @@ export interface Section {
   figure?: SectionFigure
   knowledgeCheck?: KnowledgeCheck
   workedExample?: WorkedExample
+  followUpExample?: WorkedExample
   photo?: LessonPhoto
   reference?: string
   lessonMap?: LessonMap

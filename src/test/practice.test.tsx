@@ -23,7 +23,12 @@ describe('章节学习与分层习题', () => {
   it('由数学重点图转到展开图题，支持放大、核对选项和展开解析', () => {
     mount('/subject/math/book/math-7a/chapter/ch-4?section=s-1')
     expect(screen.getByRole('heading',{name:'本节重点'})).toBeVisible()
-    expect(screen.getByRole('heading',{name:'折叠前后怎样对应'})).toBeVisible()
+    expect(screen.getByRole('heading',{name:'正方体的相邻面与相对面'})).toBeVisible()
+    const example = screen.getByRole('heading',{name:'跟做例题'}).closest('section')!
+    expect(within(example).getByText(/D 封住盒口/)).toBeVisible()
+    const followUp = screen.getByRole('heading',{name:'再看一例'}).closest('section')!
+    expect(within(followUp).getByText('看分步推理').closest('details')).not.toHaveAttribute('open')
+    expect(screen.getByText('更多讲解、联想与例子').closest('details')).toContainElement(screen.getByText('折叠前后怎样对应'))
     click('做本节图表题')
     expect(screen.getByLabelText('只看图表题')).toBeChecked()
     const question=within(cards().find(card=>card.textContent?.includes('以 B 作底折成立方体'))!)
@@ -71,6 +76,7 @@ describe('章节学习与分层习题', () => {
   it('切换五个模块，展示对应知识、考点和错因', async () => {
     mount(row.path)
     expect(screen.getAllByRole('tab')).toHaveLength(5)
+    screen.getByText('更多讲解、联想与例子').closest('details')!.open = true
     expect(screen.getAllByText('喵博士小贴士')[0]).toBeVisible()
     tab('高频考点')
     expect(screen.getByText('由绝对值求原数')).toBeVisible()

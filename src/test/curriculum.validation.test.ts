@@ -172,9 +172,10 @@ describe('教材数据校验', () => {
     const evidenceTypes = new Set<string>()
     const questionTypes = new Set<string>()
     for (const section of sections) {
-      expect(section.knowledge.length, section.title).toBeGreaterThanOrEqual(2)
-      expect(section.knowledge[0].details,section.title).toHaveLength(2)
-      expect(section.knowledge[0].title,section.title).toBeTruthy()
+      const concepts = section.knowledge.filter(point=>point.core)
+      expect(concepts.length,section.title).toBeGreaterThanOrEqual(3)
+      expect(new Set(concepts.map(point=>point.title)).size,section.title).toBe(concepts.length)
+      expect(section.knowledge.find(point=>!point.core)?.details,section.title).toHaveLength(2)
       expect(section.lessonMap?.takeaway,section.title).toBeTruthy()
       const mapFigure = section.lessonMap!.figure!
       expect(mathFigures[mapFigure.id],section.title).toBeTruthy()
@@ -189,6 +190,8 @@ describe('教材数据校验', () => {
       expect(example.strategy.trim(),section.title).toBeTruthy()
       expect(example.steps.length,section.title).toBeGreaterThanOrEqual(2)
       expect(section.exercises.some(q=>q.prompt===example.prompt),section.title).toBe(false)
+      expect(section.followUpExample?.prompt,section.title).toBeTruthy()
+      expect(section.followUpExample?.prompt,section.title).not.toBe(example.prompt)
       expect(section.figure, section.title).toBeDefined()
       expect(Object.hasOwn(mathFigures, section.figure!.id), section.title).toBe(true)
       expect(section.figure!.caption.trim()).toBeTruthy()
@@ -237,9 +240,9 @@ describe('教材数据校验', () => {
   it('实际题干、知识点、答案和解析中的公式均可由 KaTeX 与 mhchem 渲染', () => {
     const errors: string[] = []
     const lessons = books.flatMap(b=>b.chapters.flatMap(c=>c.sections)).map(section => {
-      const example=section.workedExample
+      const examples=[section.workedExample,section.followUpExample]
       const texts = [
-        ...(example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
+        ...examples.flatMap(example=>example ? [example.prompt,example.strategy,example.answer,...example.steps] : []),
         section.figure?.caption ?? '',
         section.knowledgeCheck?.question ?? '', section.knowledgeCheck?.answer ?? '',
         section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',
