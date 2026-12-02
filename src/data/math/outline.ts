@@ -17,6 +17,19 @@ import { lessons as grade8a } from './grade8a'
 import { lessons as grade8b } from './grade8b'
 import { lessons as grade9a } from './grade9a'
 import { lessons as grade9b } from './grade9b'
+import { addMathVisualLessons } from './visualLessons'
+import { guides as guide7a } from './guide7a'
+import { guides as guide7b } from './guide7b'
+import { guides as guide8a } from './guide8a'
+import { guides as guide8b } from './guide8b'
+import { guides as guide9a } from './guide9a'
+import { guides as guide9b } from './guide9b'
+import { questions as visual7a } from './visual7a'
+import { questions as visual7b } from './visual7b'
+import { questions as visual8a } from './visual8a'
+import { questions as visual8b } from './visual8b'
+import { questions as visual9a } from './visual9a'
+import { questions as visual9b } from './visual9b'
 
 export const math7a = [
   chapter(1, '有理数', ['正数和负数', '有理数', '有理数的加减法', '有理数的乘除法', '有理数的乘方']),
@@ -101,6 +114,12 @@ addVolumeExtensions(math8a, extend8a)
 addVolumeExtensions(math8b, extend8b)
 addVolumeExtensions(math9a, extend9a)
 addVolumeExtensions(math9b, extend9b)
+
+addMathVisualLessons(
+  [...math7a,...math7b,...math8a,...math8b,...math9a,...math9b],
+  {...guide7a,...guide7b,...guide8a,...guide8b,...guide9a,...guide9b},
+  {...visual7a,...visual7b,...visual8a,...visual8b,...visual9a,...visual9b},
+)
 
 for (const section of math7a[0].sections.slice(0,3)) section.animationIds.push('number-line')
 for (const section of math8a[3].sections) section.animationIds.push('area-product')

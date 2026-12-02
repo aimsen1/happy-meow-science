@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { App } from '../App'
 import { catalog } from '../lib/catalog'
 import { exportStudy, importStudy, readStudy, updateStudy } from '../lib/study'
@@ -14,7 +14,42 @@ const cards = () => Array.from(document.querySelectorAll<HTMLElement>('.exercise
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
 const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }))
 
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal ??= function () { this.setAttribute('open','') }
+  HTMLDialogElement.prototype.close ??= function () { this.removeAttribute('open') }
+})
+
 describe('章节学习与分层习题', () => {
+  it('由数学重点图转到展开图题，支持放大、核对选项和展开解析', () => {
+    mount('/subject/math/book/math-7a/chapter/ch-4?section=s-1')
+    expect(screen.getByRole('heading',{name:'本节重点'})).toBeVisible()
+    expect(screen.getByRole('heading',{name:'折叠前后怎样对应'})).toBeVisible()
+    click('做本节图表题')
+    expect(screen.getByLabelText('只看图表题')).toBeChecked()
+    const question=within(cards().find(card=>card.textContent?.includes('以 B 作底折成立方体'))!)
+    expect(question.getByRole('img',{name:/公共边折叠/})).toBeVisible()
+    fireEvent.click(question.getByRole('button',{name:'放大题图'}))
+    expect(screen.getByRole('dialog',{name:'读图题'})).toBeVisible()
+    click('关闭弹窗')
+    expect(question.queryByText('参考答案')).toBeNull()
+    fireEvent.click(question.getByRole('radio',{name:/C 与 F/}))
+    fireEvent.click(question.getByRole('button',{name:'核对选择'}))
+    expect(question.getByRole('status')).toHaveTextContent('答对了')
+    fireEvent.click(question.getByRole('button',{name:'查看答案与解析'}))
+    expect(question.getByText(/形成相对侧面/)).toBeVisible()
+  })
+  it('数学直方图按组界相接绘制，数据可展开，深链打开图表筛选', () => {
+    mount('/subject/math/book/math-7b/chapter/ch-10?section=s-2&tab=practice&view=visual')
+    expect(screen.getByLabelText('只看图表题')).toBeChecked()
+    expect(cards()).toHaveLength(1)
+    const chart = within(cards()[0])
+    const bars = chart.getByRole('img',{name:/跳绳测试/}).querySelectorAll('rect')
+    expect(bars).toHaveLength(4)
+    expect(Number(bars[0].getAttribute('x'))+Number(bars[0].getAttribute('width'))).toBe(Number(bars[1].getAttribute('x')))
+    fireEvent.click(chart.getByText('展开图中数据'))
+    expect(chart.getByText(/100–110：12/)).toBeVisible()
+    expect(chart.queryByText('参考答案')).toBeNull()
+  })
   it('物理图表题和难度可组合筛选，折线数据与解析独立展开', () => {
     mount('/subject/physics/book/physics-8a/chapter/ch-1?section=s-1&tab=practice')
     fireEvent.click(screen.getByLabelText('只看图表题'))
@@ -48,7 +83,7 @@ describe('章节学习与分层习题', () => {
   })
   it('难度与重点取交集，清除空筛选可恢复', () => {
     mount(practice)
-    expect(cards()).toHaveLength(7)
+    expect(cards()).toHaveLength(8)
     fireEvent.change(screen.getByLabelText('难度'), {target:{value:'easy'}})
     expect(cards()).toHaveLength(2)
     fireEvent.click(screen.getByLabelText('只看重点习题'))

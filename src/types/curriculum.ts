@@ -48,8 +48,16 @@ export interface LessonMap {
 export type ExerciseEvidence =
   | { kind: 'table'; caption: string; headers: string[]; rows: string[][] }
   | { kind: 'plot'; caption: string; x: string; y: string; xTicks: number[]; yTicks: number[];
-      series: { label: string; points: [number, number][] }[] }
+      axes?: 'cartesian'; series: { label: string; points: [number, number][] }[] }
+  | { kind: 'bars'; caption: string; unit: string; ticks: number[];
+      bars: [label: string, value: number][]; touching?: boolean }
+  | { kind: 'diagram'; caption: string; marks: DiagramMark[] }
   | { kind: 'ruler'; caption: string; start: number; end: number; majorFrom: number; majorTo: number }
+
+export type DiagramMark =
+  | { type: 'path'; d: string; tone?: 'accent' | 'second' | 'dash' | 'fill' | 'shade' }
+  | { type: 'circle'; x: number; y: number; r: number; tone?: 'accent' | 'second' | 'dash' | 'fill' | 'shade' | 'open' | 'dot' }
+  | { type: 'text'; x: number; y: number; label: string }
 
 export interface LessonPhoto {
   file: string

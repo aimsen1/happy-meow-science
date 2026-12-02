@@ -27,7 +27,7 @@ export function ChapterPage() {
   const subject = subjects.find(s => s.id === book.subject)!
   const directory = <BookTree book={book} completed={study.completed} current={path} onFollow={() => setDrawer(false)}/>
   return <><div className="breadcrumbs"><Link to={'/subject/'+subject.id}>{subject.name}</Link> / <Link to={bookPath(book)}>{book.title}</Link> / {chapter.title}</div>
-    <div className="chapter-grid"><aside className="chapter-sidebar"><h2>分册目录</h2>{directory}</aside>
+    <div className={'chapter-grid'+(book.subject==='math'?' math-chapter':'')}><aside className="chapter-sidebar"><h2>分册目录</h2>{directory}</aside>
       <article className="chapter-main"><button className="btn-outline drawer-button" onClick={() => setDrawer(true)}>打开分册目录</button>
         <small className="muted">{book.edition} · 第 {chapter.number} {book.subject === 'chemistry' ? '单元' : '章'}</small><h1>{chapter.title}</h1>
         <div className="section-tabs" aria-label="本章小节">{chapter.sections.map(s => <Link key={s.id} to={sectionPath(book,chapter,s)} aria-current={s === section ? 'page' : undefined}>{s.title}</Link>)}</div>

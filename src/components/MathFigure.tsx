@@ -4,6 +4,7 @@ import { FormulaText } from './FormulaText'
 import { Dialog } from './Dialog'
 import type { SectionFigure } from '../types/curriculum'
 import { cubeNets, faceLabels } from '../data/math/cubeNets'
+import { mathLessonFigures } from './MathLessonFigures'
 import { physicsFigures } from './PhysicsFigures'
 import { physicsExerciseFigures } from './PhysicsExerciseFigures'
 import { physicsLessonFigures } from './PhysicsLessonFigures'
@@ -28,6 +29,7 @@ function curve(start:number,end:number,calculate:(x:number)=>number) {
 }
 
 export const mathFigures: Record<string, ReactNode> = {
+  ...Object.fromEntries(Object.entries(mathLessonFigures).map(([id,drawing])=>['math-'+id,drawing])),
   line: <><path d="M27 83H357m-8-5 8 5-8 5M192 48H99m7-4-7 4 7 4m86-4h93m-7-4 7 4-7 4" className="fig-accent"/>
     {[-4,-3,-2,-1,0,1,2,3,4].map(n=><g key={n}><path d={'M'+(192+n*31)+' 78v10'}/>{label(192+n*31,111,String(n))}</g>)}
     {dot(99,83)}{dot(285,83)}{label(146,37,'3 个单位')}{label(239,37,'3 个单位')}{label(192,137,'原点')}</>,
@@ -105,8 +107,8 @@ export const mathFigures: Record<string, ReactNode> = {
     {label(55,152,'A')}{label(110,34,'B')}{label(335,34,'C')}{label(272,151,'D')}</>,
   linear: <>{axis}<path className="fig-accent" d="M193 137L335 28"/><path className="fig-second" d="M193 111L335 54"/>
     {dot(264,82)}{label(271,61,'费用相等')}{label(207,26,'费用')}{label(335,109,'用量')}</>,
-  systems: <>{axis}<path className="fig-accent" d="M108 141L360 65"/><path className="fig-second" d="M129 27l231 119"/>
-    {dot(269,92)}{label(282,73,'公共点')}{label(346,57,'直线①')}{label(345,160,'直线②')}</>,
+  systems: <>{axis}<path className="fig-accent" d="M108 142L360 58"/><path className="fig-second" d="M130 30L358 144"/>
+    {dot(255.6,92.8)}{label(260,71,'公共点')}{label(346,51,'直线①')}{label(345,162,'直线②')}</>,
   parabola: <>{axis}<polyline points={curve(-4.8,4.8,x=>.25*x*x-2)} className="fig-accent"/>
     {dot(192,124)}{label(227,145,'顶点')}{label(342,109,'x')}{label(207,27,'y')}</>,
   reciprocal: <>{axis}<polyline points={curve(.7,5.5,x=>2.5/x)} className="fig-accent"/>

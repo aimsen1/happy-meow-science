@@ -13,11 +13,24 @@ function validEvidence(evidence: ExerciseEvidence): boolean {
     return Number.isInteger(majorFrom) && Number.isInteger(majorTo)
       && majorFrom >= 0 && majorTo-majorFrom <= 20 && majorFrom <= start && start < end && end <= majorTo
   }
+  if (evidence.kind === 'diagram') {
+    return evidence.marks.length > 1 && evidence.marks.every(mark=>mark.type==='path'
+      ? /^M[\d\s.,+\-A-Za-z]+$/.test(mark.d)
+      : Number.isFinite(mark.x) && Number.isFinite(mark.y) && (mark.type==='text' ? !!mark.label.trim() : mark.r>0))
+  }
+  if (evidence.kind === 'bars') {
+    const { bars,ticks,unit }=evidence
+    return !!unit.trim() && ticks[0]===0 && ticks.length>=2
+      && ticks.every((tick,i)=>Number.isFinite(tick)&&(i===0||tick>ticks[i-1]))
+      && bars.length>=2 && new Set(bars.map(([label])=>label)).size===bars.length
+      && bars.every(([label,value])=>label.trim()&&value>=0&&value<=ticks.at(-1)!)
+  }
   const { x, y, xTicks, yTicks, series } = evidence
   const validTicks = (ticks: number[]) => ticks.length >= 2
     && ticks.every((value,i) => Number.isFinite(value) && (i === 0 || value > ticks[i-1]))
   const inRange = (value: number, ticks: number[]) => value >= ticks[0] && value <= ticks.at(-1)!
   return !!x.trim() && !!y.trim() && validTicks(xTicks) && validTicks(yTicks)
+    && (evidence.axes!=='cartesian'||(inRange(0,xTicks)&&inRange(0,yTicks)))
     && series.length >= 1 && series.length <= 2 && new Set(series.map(s => s.label)).size === series.length
     && series.every(s => s.label.trim() && s.points.length >= 2
       && s.points.every(([px,py],i) => inRange(px,xTicks) && inRange(py,yTicks) && (i === 0 || px >= s.points[i-1][0])))

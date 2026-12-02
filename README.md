@@ -101,11 +101,13 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 | 学科 | 教材 | 已收录课时 | 互动实验 | 题库 |
 | --- | --- | --- | --- | --- |
-| 数学 | 6 册，29 章 | 89 节 | 8 个 | 485 题 |
+| 数学 | 6 册，29 章 | 89 节 | 8 个 | 574 题 |
 | 物理 | 3 册，22 章 | 85 节 | 6 个 | 529 题 |
 | 化学 | 2 册，12 单元 | 34 个课题及 8 个实验活动 | 5 个 | 273 题 |
 
-题库共 1287 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。数学基础讲解见 `src/data/math/grade*.ts`，跟做例题见同目录的 `extend*.ts`，第四章折叠专题见 `geometryBasics.ts`。考点星级是本站编写者的复习参考。
+题库共 1376 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。数学基础讲解见 `src/data/math/grade*.ts`，跟做例题见同目录的 `extend*.ts`，第四章折叠专题见 `geometryBasics.ts`。考点星级是本站编写者的复习参考。
+
+数学六册每节均有重点导读、可展开的概念精讲，以及一道原创图表题。重点和精讲按分册维护在 `src/data/math/guide*.ts`，新专题图解在 `src/components/MathLessonFigures.tsx`。读图题按分册维护在 `src/data/math/visual*.ts`，可用 `visualLessons.ts` 中的几何示意图、坐标图、柱状图和表格构造函数。课时链接加上 `&tab=practice&view=visual` 可直接打开图表题筛选。
 
 物理 85 节均含概念精讲、自检及原创图表题。章、节顺序参照现有的人教版 2011 课标体系。新增习题参考教材的生活应用与科学探究设问，使用独立情境、示意图和教学数据。[八年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250823.shtml) · [八年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250712.shtml) · [九年级全一册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250822.shtml) · [人教社教材编写说明](https://www.pep.com.cn/xw/zt/hd/12/xjcjs/cz/202409/t20240925_1995627.html)
 

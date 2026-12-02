@@ -10,7 +10,7 @@ const kinds = {
   model: { name:'看清关系', Icon:Workflow },
 }
 
-export function LessonMap({ map }: { map: LessonMapData }) {
+export function LessonMap({ map, onPractice }: { map: LessonMapData; onPractice?: () => void }) {
   const { name,Icon } = kinds[map.kind]
   return <section className="lesson-map" aria-labelledby="lesson-map-heading">
     <h3 id="lesson-map-heading"><Lightbulb aria-hidden="true" size={19}/>本节重点</h3>
@@ -24,6 +24,7 @@ export function LessonMap({ map }: { map: LessonMapData }) {
         {map.kind==='process'&&index<map.nodes.length-1&&<ArrowRight className="lesson-map-arrow" aria-hidden="true" size={15}/>}
       </li>)}
     </ol>
+    {onPractice&&<button className="btn-outline lesson-map-practice" onClick={onPractice}>做本节图表题 <ArrowRight size={15} aria-hidden="true"/></button>}
   </section>
 }
 

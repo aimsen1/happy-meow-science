@@ -30,13 +30,14 @@ function GuidedExample({example, onPractice}: {example: WorkedExample; onPractic
 }
 
 function Practice({ section, chapter, study }: { section: Section; chapter: Chapter; study: Study }) {
+  const [params,setParams] = useSearchParams()
   const [difficulty, setDifficulty] = useState('')
   const [featured, setFeatured] = useState(false)
   const [whole, setWhole] = useState(false)
   const [type, setType] = useState('')
   const [keyword, setKeyword] = useState('')
   const [unfinished, setUnfinished] = useState(false)
-  const [visual, setVisual] = useState(false)
+  const visual = params.get('view')==='visual'
   const pageSize = 12
   const [limit, setLimit] = useState(pageSize)
   const chapterQuestions = chapter.sections.flatMap(s=>s.exercises)
@@ -46,6 +47,12 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
   const questions = source.filter(q => (!difficulty || q.difficulty === difficulty) && (!featured || q.featured)
     && (!type || q.type === type) && (!unfinished || !mastered.has(q.id)) && (!visual || q.evidence || q.figure)
     && (!query || [q.prompt, ...q.tags].some(text => text.normalize('NFKC').toLowerCase().includes(query))))
+  function setVisual(enabled: boolean) {
+    const next = new URLSearchParams(params)
+    if (enabled) next.set('view','visual')
+    else next.delete('view')
+    setParams(next,{replace:true})
+  }
   function clearFilters() {
     setDifficulty('')
     setFeatured(false)
@@ -77,13 +84,15 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
   const [params, setParams] = useSearchParams()
   const tab = tabs.find(tab => tab.id === params.get('tab')) ?? tabs[0]
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
-  function select(id: string) {
+  function select(id: string, visual = false) {
     const next = new URLSearchParams(params)
     next.set('tab', id)
+    if (visual) next.set('view','visual')
+    else if (id!=='practice') next.delete('view')
     setParams(next)
   }
-  function goTo(id: string) {
-    select(id)
+  function goTo(id: string, visual = false) {
+    select(id,visual)
     buttons.current[tabs.findIndex(item=>item.id===id)]?.focus()
   }
   return <><div className="module-tabs" role="tablist" aria-label="章节学习模块">{tabs.map((item, index) =>
@@ -96,9 +105,10 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
         e.preventDefault(); select(tabs[target].id); buttons.current[target]?.focus()
       }}>{item.name}</button>)}</div>
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
-      className={tab.id==='knowledge'&&section.lessonMap?'science-knowledge':undefined}>
+      className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
-        {section.lessonMap&&<LessonMap map={section.lessonMap}/>}
+        {section.lessonMap&&<LessonMap map={section.lessonMap}
+          onPractice={section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice',true):undefined}/>}
         {section.figure && section.figure.id!==section.lessonMap?.figure?.id && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}
         {section.animationIds.some(isAnimation) && <div className="chapter-animation-link">
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>

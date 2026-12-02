@@ -5,15 +5,16 @@ import { Dialog } from './Dialog'
 import { FormulaText } from './FormulaText'
 
 function Plot({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'plot'}> }) {
-  const { x, y, xTicks, yTicks, series } = evidence
+  const { x, y, xTicks, yTicks, series, axes } = evidence
   const px = (value: number) => 59 + (value-xTicks[0])/(xTicks.at(-1)!-xTicks[0])*311
   const py = (value: number) => 187 - (value-yTicks[0])/(yTicks.at(-1)!-yTicks[0])*136
   return <>
     <svg viewBox="0 0 430 243" role="img" aria-label={evidence.caption}>
-      <path d="M59 42v145h320" />
+      <path d="M59 42v145h320" className={axes==='cartesian'?'fig-dash':undefined}/>
       <text x="71" y="24">{y}</text><text x="345" y="232">{x}</text>
       {yTicks.map(n=><g key={n}><path className="fig-dash" d={'M59 '+py(n)+'H370'}/><text x="35" y={py(n)+5}>{n}</text></g>)}
       {xTicks.map(n=><g key={n}><path d={'M'+px(n)+' 187v5'}/><text x={px(n)} y="210">{n}</text></g>)}
+      {axes==='cartesian'&&<path d={'M'+px(0)+' 42v145M59 '+py(0)+'H379'} strokeWidth="2.3"/>}
       {series.map(({label,points},i)=><g key={label} className={i===0?'fig-accent':'fig-second'}>
         <polyline strokeWidth="3" strokeDasharray={i===0?undefined:'7 4'} points={points.map(([a,b])=>px(a)+','+py(b)).join(' ')}/>
         {points.map(([a,b],j)=><circle key={j} cx={px(a)} cy={py(b)} r="3.5" className="fig-open"/>)}
@@ -25,6 +26,43 @@ function Plot({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'plot'}> 
       {series.map(s=><p key={s.label}>{s.label}（{x}，{y}） {s.points.map(([x,y])=>'('+x+'，'+y+')').join('、')}</p>)}
     </details>
   </>
+}
+
+function Bars({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'bars'}> }) {
+  const { ticks,bars,unit,touching } = evidence
+  const column = 320/bars.length
+  const gap = touching ? 0 : column*.2
+  const y = (value: number) => 154-value/ticks.at(-1)!*112
+  return <>
+    <svg viewBox="0 0 420 196" role="img" aria-label={evidence.caption}>
+      <path d="M58 32v122h332"/>
+      <text x="58" y="20">{unit}</text>
+      {ticks.map(tick=><g key={tick}>
+        <path d={'M58 '+y(tick)+'H379'} className="fig-dash"/>
+        <text x="36" y={y(tick)+4}>{tick}</text>
+      </g>)}
+      {bars.map(([name,value],i)=><g key={name}>
+        <rect x={59+i*column+gap/2} y={y(value)} width={column-gap} height={154-y(value)}
+          className={i%2?'fig-shade':'fig-fill'}/>
+        <text x={59+(i+.5)*column} y="179">{name}</text>
+      </g>)}
+    </svg>
+    <details className="evidence-series"><summary>展开图中数据</summary>
+      <p>{bars.map(([name,value])=>name+'：'+value).join('；')}</p>
+    </details>
+  </>
+}
+
+function Diagram({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'diagram'}> }) {
+  return <svg viewBox="0 0 384 184" role="img" aria-label={evidence.caption}>
+    {evidence.marks.map((mark,i)=>{
+      if(mark.type==='text') return <text key={i} x={mark.x} y={mark.y}>{mark.label}</text>
+      const className = mark.tone && 'fig-'+mark.tone
+      return mark.type==='circle'
+        ? <circle key={i} cx={mark.x} cy={mark.y} r={mark.r} className={className}/>
+        : <path key={i} d={mark.d} className={className}/>
+    })}
+  </svg>
 }
 
 function Ruler({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'ruler'}> }) {
@@ -51,7 +89,10 @@ export function ExerciseEvidenceView({ evidence }: { evidence: ExerciseEvidence 
       <tbody>{evidence.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=><td key={j}><FormulaText>{cell}</FormulaText></td>)}</tr>)}</tbody>
     </table>
   </div>
-  const drawing = evidence.kind==='plot'?<Plot evidence={evidence}/>:<Ruler evidence={evidence}/>
+  const drawing = evidence.kind==='plot'?<Plot evidence={evidence}/>
+    : evidence.kind==='bars'?<Bars evidence={evidence}/>
+    : evidence.kind==='diagram'?<Diagram evidence={evidence}/>
+    : <Ruler evidence={evidence}/>
   const caption = <figcaption><FormulaText>{evidence.caption}</FormulaText></figcaption>
   return <>
     <figure className="math-figure practice-diagram">

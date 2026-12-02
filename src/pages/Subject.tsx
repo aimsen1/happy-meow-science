@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, ListTree } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpen, Box, LineChart, ListTree, MoveHorizontal } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { books } from '../data/books'
 import { subjects, subjectExamples } from '../data/subjects'
@@ -14,6 +14,26 @@ import { NotFound } from './NotFound'
 import { ChemistryExploreLinks } from './ChemistryExplore'
 import { PhysicsResourceLinks } from './PhysicsResources'
 
+const mathHighlights = [
+  { number:'1.2', title:'数轴和绝对值', description:'从左右位置读距离', Icon:MoveHorizontal },
+  { number:'4.1', title:'正方体展开图', description:'沿公共边追踪相对面', Icon:Box },
+  { number:'22.1', title:'二次函数图像', description:'由顶点和格点读出解析式', Icon:LineChart },
+  { number:'10.2', title:'频数直方图', description:'从组界和柱高读出人数', Icon:BarChart3 },
+]
+
+function MathVisualLinks() {
+  return <section className="math-visual-links">
+    <h2>看图学数学</h2>
+    <div className="math-visual-list">{mathHighlights.map(({number,title,description,Icon})=>{
+      const row=catalog.find(item=>item.book.subject==='math'&&item.number===number)!
+      return <Link key={number} className="book-volume" to={row.path}>
+        <Icon size={20} aria-hidden="true"/><span><strong>{title}</strong><small>{description}</small></span>
+        <ArrowRight size={16} aria-hidden="true"/>
+      </Link>
+    })}</div>
+  </section>
+}
+
 export function Subject() {
   const { subjectId, bookId } = useParams()
   const subject = subjects.find(item => item.id === subjectId)
@@ -26,7 +46,8 @@ export function Subject() {
   if (!subject || (bookId && !volumes.some(b => b.id === bookId))) return <NotFound/>
   return <><section className={'destination subject-card ' + subject.id}>
     <div className="card-top"><span className="english">{subject.english}</span><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/></div>
-  </section>{subject.id==='physics'&&!bookId&&<PhysicsResourceLinks/>}<section className="library"><h2>教材与章节</h2>
+  </section>{subject.id==='physics'&&!bookId&&<PhysicsResourceLinks/>}
+    {subject.id==='math'&&!bookId&&<MathVisualLinks/>}<section className="library"><h2>教材与章节</h2>
     {volumes.map(book => {
       const rows = catalog.filter(row => row.book === book)
       const expanded = bookId === book.id

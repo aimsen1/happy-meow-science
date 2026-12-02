@@ -10,6 +10,7 @@ import 'katex/contrib/mhchem'
 import { lessonFigures, mathFigures } from '../components/MathFigure'
 import { chemistryExploreIndex } from '../data/chemistry/explore'
 import { animationTopics } from '../data/animationTopics'
+import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
 import { chemistryLessonFigures } from '../components/chemistryFigures/LessonMaps'
 import { lifePhysics } from '../data/physics/life'
@@ -166,8 +167,18 @@ describe('教材数据校验', () => {
     const sections = chapters.flatMap(chapter => chapter.sections)
     expect(chapters).toHaveLength(29)
     expect(sections).toHaveLength(89)
+    expect(sections.flatMap(section=>section.exercises)).toHaveLength(574)
+    const usedNewFigures = new Set<string>()
+    const evidenceTypes = new Set<string>()
+    const questionTypes = new Set<string>()
     for (const section of sections) {
       expect(section.knowledge.length, section.title).toBeGreaterThanOrEqual(2)
+      expect(section.knowledge[0].details,section.title).toHaveLength(2)
+      expect(section.knowledge[0].title,section.title).toBeTruthy()
+      expect(section.lessonMap?.takeaway,section.title).toBeTruthy()
+      const mapFigure = section.lessonMap!.figure!
+      expect(mathFigures[mapFigure.id],section.title).toBeTruthy()
+      if (mapFigure.id.startsWith('math-')) usedNewFigures.add(mapFigure.id.slice(5))
       expect(section.knowledge.some(point => point.tip?.trim()), section.title).toBe(true)
       expect(section.examPoints.length, section.title).toBeGreaterThan(0)
       expect(section.pitfalls.length, section.title).toBeGreaterThan(0)
@@ -181,6 +192,18 @@ describe('教材数据校验', () => {
       expect(section.figure, section.title).toBeDefined()
       expect(Object.hasOwn(mathFigures, section.figure!.id), section.title).toBe(true)
       expect(section.figure!.caption.trim()).toBeTruthy()
+      const visual = section.exercises.filter(q=>/-visual-1$/.test(q.id))
+      expect(visual,section.title).toHaveLength(1)
+      const question = visual[0]
+      expect(question.evidence?.caption.trim(),section.title).toBeTruthy()
+      expect(question.steps.length,section.title).toBeGreaterThanOrEqual(2)
+      if(question.type==='choice') {
+        expect(question.options,section.title).toHaveLength(4)
+        expect(new Set(question.options).size,section.title).toBe(4)
+        expect(question.options?.[question.correctOption!],section.title).toBe(question.answer)
+      }
+      evidenceTypes.add(question.evidence!.kind)
+      questionTypes.add(question.type)
       for (const question of section.exercises) {
         if (question.figure) {
           expect(Object.hasOwn(mathFigures, question.figure.id), question.id).toBe(true)
@@ -188,6 +211,9 @@ describe('教材数据校验', () => {
         }
       }
     }
+    expect(usedNewFigures).toEqual(new Set(Object.keys(mathLessonFigures)))
+    expect(evidenceTypes).toEqual(new Set(['diagram','table','plot','bars']))
+    expect(questionTypes).toEqual(new Set(['choice','fill','solution']))
   })
   it('三科各有至少两章完整样板，逐章检查三档习题与教学内容', () => {
     const totals = { math:0, physics:0, chemistry:0 }
