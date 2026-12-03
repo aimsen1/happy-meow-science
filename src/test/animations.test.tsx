@@ -16,11 +16,60 @@ import { OpticsWorkbench } from '../components/animations/OpticsWorkbench'
 import { interfaceAngles, traceBench } from '../components/animations/opticsWorkbenchModel'
 import { FrequencyLab } from '../components/animations/FrequencyLab'
 import { dieFrame, type DieFace } from '../components/animations/diceMotion'
+import { DensityLab } from '../components/animations/DensityLab'
+import { hydrostaticReading, PressureLab } from '../components/animations/PressureLab'
+import { MeltingLab, thermalReading } from '../components/animations/MeltingLab'
 
 describe('实验模型',()=>{
   it('每个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(21)
+    expect(Object.keys(registry)).toHaveLength(24)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
+  })
+  it('密度台以排水差和液体质量差计算密度，改样品后重置步骤', () => {
+    render(<DensityLab/>)
+    expect(screen.getByRole('button',{name:/浸没后读数/})).toBeDisabled()
+    fireEvent.click(screen.getByRole('button',{name:/读量筒初值/}))
+    fireEvent.click(screen.getByRole('button',{name:/浸没后读数/}))
+    expect(screen.getByText('60 mL')).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'核对计算'}))
+    expect(screen.getByText(/2.7 g\/cm³/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'测液体'}))
+    fireEvent.change(screen.getByRole('combobox',{name:'选择样品'}),{target:{value:'2'}})
+    fireEvent.click(screen.getByRole('button',{name:/倒入并读量筒/}))
+    fireEvent.click(screen.getByRole('button',{name:/称杯和余液/}))
+    expect(screen.queryByText(/2.7 g\/cm³/)).toBeNull()
+    fireEvent.click(screen.getByRole('button',{name:'核对计算'}))
+    expect(screen.getByText(/1.2 g\/cm³/)).toBeVisible()
+  })
+  it('液体压强随深度、密度改变，探头转向时不变，记录保留各次条件', () => {
+    expect(hydrostaticReading(1200,24)).toEqual({pressure:2880,difference:28.8})
+    expect(hydrostaticReading(1000,0)).toEqual({pressure:0,difference:0})
+    render(<PressureLab/>)
+    const select = screen.getByRole('combobox',{name:'薄膜朝向'})
+    expect(screen.getByText('800 Pa')).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'记录一组读数'}))
+    fireEvent.change(select,{target:{value:'0'}})
+    fireEvent.click(screen.getByRole('button',{name:'记录一组读数'}))
+    const table = screen.getByRole('table',{name:'最近 8 组对照读数'})
+    expect(within(table).getAllByText('800 Pa')).toHaveLength(2)
+    fireEvent.change(screen.getByRole('slider',{name:'探头深度'}),{target:{value:'12'}})
+    expect(screen.getByText('1200 Pa')).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'清空记录'}))
+    expect(screen.queryByRole('table')).toBeNull()
+  })
+  it('晶体熔化有温度平台，高功率缩短平台用时，非晶体对照可记录', () => {
+    expect(thermalReading('ice',6,80)).toEqual({temperature:0,phase:'固液共存',fraction:.5})
+    expect(thermalReading('ice',6,120).temperature).toBe(2)
+    expect(thermalReading('model',6,80).temperature).toBe(2)
+    render(<MeltingLab/>)
+    fireEvent.change(screen.getByRole('slider',{name:'加热进度'}),{target:{value:'33'}})
+    expect(screen.getByText('固液共存')).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'保存虚线对照'}))
+    fireEvent.click(screen.getByRole('button',{name:'非晶体模型'}))
+    expect(screen.getByText('虚线对照：冰（晶体） · 80 W')).toBeVisible()
+    fireEvent.change(screen.getByRole('slider',{name:'加热进度'}),{target:{value:'33'}})
+    fireEvent.click(screen.getByRole('button',{name:'记录当前温度'}))
+    expect(within(screen.getByRole('table',{name:'最近 8 次温度记录'})).getByText('逐渐软化')).toBeVisible()
   })
   it.each([[30,15],[20,20],[15,30],[10,null],[5,-10]])('物距 %s 的像距为 %s', (u,v)=>{
     expect(lensResult(u!,10).v).toBe(v)

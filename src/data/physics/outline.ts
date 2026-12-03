@@ -28,6 +28,7 @@ import { visual as visual8b } from './visual8b'
 import { visual as visual9Foundations } from './visual9Foundations'
 import { visual as visual9Applications } from './visual9Applications'
 import { addPhysicsInquiry } from './inquiry'
+import { addPhysicsReview } from './reviewLessons'
 
 export const physics8a = [
   chapter(1, '机械运动', ['长度和时间的测量', '运动的描述', '运动的快慢', '测量平均速度']),
@@ -81,12 +82,16 @@ addVisualPractice([...physics8a,...physics8b,...physics9], {
   ...visual8a,...visual8b,...visual9Foundations,...visual9Applications,
 })
 addPhysicsInquiry([...physics8a,...physics8b,...physics9])
+addPhysicsReview([...physics8a,...physics8b,...physics9])
 
 for (const section of physics8a[0].sections.slice(1)) section.animationIds.push('motion-lab')
 physics8a[1].sections[1].animationIds.push('sound-lab')
 for (const i of [0,1,3]) physics8a[4].sections[i].animationIds.push('lens')
 for (const section of physics8b[3].sections) section.animationIds.push('buoyancy-lab')
 physics8b[5].sections[0].animationIds.push('lever-lab')
+physics8a[2].sections[1].animationIds.push('melting-lab')
+physics8a[5].sections[2].animationIds.push('density-lab')
+physics8b[2].sections[1].animationIds.push('pressure-lab')
 for (const [chapterIndex, sectionIndex] of [[2,2],[2,4],[3,1],[3,3],[4,3]]) {
   physics9[chapterIndex].sections[sectionIndex].animationIds.push('circuit')
 }

@@ -1,8 +1,9 @@
-import { ArrowRight, BookOpen, Calculator, Camera, Ruler, Zap, Focus } from 'lucide-react'
+import { ArrowRight, BookOpen, Calculator, Camera, Droplets, Ruler, Scale, Thermometer, Zap, Focus } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { books } from '../data/books'
 import { units, formulas, referenceGroups, type ReferenceGroup } from '../data/physics/reference'
 import { lifePhysics } from '../data/physics/life'
+import { animationTopics } from '../data/animationTopics'
 import { chapterPath, sectionPath } from '../lib/catalog'
 import { FormulaText } from '../components/FormulaText'
 import { MathFigure } from '../components/MathFigure'
@@ -13,6 +14,9 @@ const root = '/subject/physics'
 const resources = [
   { label:'电路仿真实验台', description:'自由接线，测电压和电流，验证串联、并联与混联', to:'/animations/circuit-workbench', Icon:Zap },
   { label:'光路实验台', description:'移动光学元件，观察透镜成像、反射与折射', to:'/animations/optics-workbench', Icon:Focus },
+  { label:animationTopics['density-lab'], description:'用天平称量，读量筒，核对密度', to:'/animations/density-lab', Icon:Scale },
+  { label:animationTopics['pressure-lab'], description:'移动探头，比较不同深度和液体的压强', to:'/animations/pressure-lab', Icon:Droplets },
+  { label:animationTopics['melting-lab'], description:'调加热功率，记录温度曲线，比较熔化过程', to:'/animations/melting-lab', Icon:Thermometer },
   { label:'生活中的物理', description:'从真实照片读懂实验、现象和日常设备', to:root+'/life', Icon:Camera },
   { label:'物理公式合集', description:'查符号、使用条件与代入实例', to:root+'/reference', Icon:Calculator },
   { label:'物理单位速查', description:'查常用单位和换算关系', to:root+'/reference?mode=units', Icon:Ruler },
