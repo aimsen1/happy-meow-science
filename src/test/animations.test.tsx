@@ -19,7 +19,7 @@ import { dieFrame, type DieFace } from '../components/animations/diceMotion'
 import { DensityLab } from '../components/animations/DensityLab'
 import { hydrostaticReading, PressureLab } from '../components/animations/PressureLab'
 import { MeltingLab, thermalReading } from '../components/animations/MeltingLab'
-import { ssaSolutions, TriangleCongruenceLab } from '../components/animations/TriangleCongruenceLab'
+import { buildCongruenceScene, ssaSolutions, TriangleCongruenceLab } from '../components/animations/TriangleCongruenceLab'
 import { circleAngles, CircleAngleLab } from '../components/animations/CircleAngleLab'
 import { hyperbolaMetrics, InverseProportionLab } from '../components/animations/InverseProportionLab'
 
@@ -28,12 +28,30 @@ describe('实验模型',()=>{
     expect(Object.keys(registry)).toHaveLength(27)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
   })
-  it('三角形全等判定实验在 SSA 模式下展示双解反例，在 SAS 下唯一确定并可记录', () => {
+  it('三角形全等判定实验在 SSA 模式下展示双解反例、支持切换对比，且极限参数下不越界', () => {
     expect(ssaSolutions(6, 4, 30).count).toBe(2)
     expect(ssaSolutions(6, 3, 30).count).toBe(1)
     expect(ssaSolutions(6, 2, 30).count).toBe(0)
+    for (const scene of [
+      buildCongruenceScene('ASA', 8, 4, 7, 80, 85),
+      buildCongruenceScene('SSA', 8, 8, 7, 15, 55),
+      buildCongruenceScene('SSA', 8, 8, 7, 80, 55),
+      buildCongruenceScene('SSS', 8, 8, 3, 32, 55),
+    ]) {
+      expect(scene.count).toBeGreaterThanOrEqual(1)
+      for (const t of scene.triangles) {
+        for (const p of [t.a, t.b, t.c]) {
+          expect(p.x).toBeGreaterThanOrEqual(30)
+          expect(p.x).toBeLessThanOrEqual(400)
+          expect(p.y).toBeGreaterThanOrEqual(30)
+          expect(p.y).toBeLessThanOrEqual(220)
+        }
+      }
+    }
     render(<TriangleCongruenceLab />)
     expect(screen.getByText('2 个')).toBeVisible()
+    expect(screen.getByRole('button', { name: '只看 △ABC₁' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '只看 △ABC₂' }))
     fireEvent.click(screen.getByRole('button', { name: '记录当前组合' }))
     const table = screen.getByRole('table', { name: '最近 8 组全等条件对照' })
     expect(within(table).getByText('SSA')).toBeVisible()
