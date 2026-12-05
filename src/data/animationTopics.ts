@@ -26,4 +26,7 @@ export const animationTopics = {
   'indicator-lab': '紫甘蓝指示剂比色台',
   'chromatography-lab': '纸层析 · 神秘墨水',
   'dilution-lab': '盐水稀释与质量分数',
+  'gas-prep-lab': '气体制取与收集装置台',
+  'solubility-lab': '溶解度曲线与析晶实验台',
+  'neutralization-lab': '酸碱中和与 pH 曲线实验台',
 } as const

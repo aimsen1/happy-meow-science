@@ -22,11 +22,49 @@ import { MeltingLab, thermalReading } from '../components/animations/MeltingLab'
 import { buildCongruenceScene, ssaSolutions, TriangleCongruenceLab } from '../components/animations/TriangleCongruenceLab'
 import { circleAngles, CircleAngleLab } from '../components/animations/CircleAngleLab'
 import { hyperbolaMetrics, InverseProportionLab } from '../components/animations/InverseProportionLab'
+import { evaluateGasPrep, GasPrepLab } from '../components/animations/GasPrepLab'
+import { solubilityAt, solutionState, SolubilityLab } from '../components/animations/SolubilityLab'
+import { neutralizationState, NeutralizationLab } from '../components/animations/NeutralizationLab'
 
 describe('实验模型',()=>{
   it('每个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(27)
+    expect(Object.keys(registry)).toHaveLength(30)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
+  })
+  it('气体制取实验能识别发生装置与收集方法正误并记录方案', () => {
+    expect(evaluateGasPrep('co2-caco3', 'solid-liquid', 'upward-air').valid).toBe(true)
+    expect(evaluateGasPrep('co2-caco3', 'solid-liquid', 'water').valid).toBe(false)
+    expect(evaluateGasPrep('o2-kmno4', 'solid-heat', 'water').valid).toBe(true)
+    expect(evaluateGasPrep('h2-zn', 'solid-liquid', 'downward-air').valid).toBe(true)
+    render(<GasPrepLab />)
+    expect(screen.getAllByText(/装置匹配正确/)[0]).toBeVisible()
+    fireEvent.change(screen.getByRole('combobox', { name: '收集方法' }), { target: { value: 'water' } })
+    expect(screen.getAllByText(/不能用排水法收集/)[0]).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '记录装置方案' }))
+    expect(within(screen.getByRole('table', { name: '最近 8 组制气装置对照记录' })).getByText('需调整')).toBeVisible()
+  })
+  it('溶解度实验计算各温度溶解度、析晶量与质量分数，支持降温对照', () => {
+    expect(solubilityAt('kno3', 60)).toBe(110)
+    expect(solubilityAt('kno3', 20)).toBe(31.6)
+    expect(solutionState('kno3', 60, 80).status).toBe('不饱和溶液')
+    expect(solutionState('kno3', 20, 80)).toMatchObject({ undissolved: 48.4, status: '饱和溶液（有未溶晶体）' })
+    render(<SolubilityLab />)
+    expect(screen.getByText('不饱和溶液')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '降温至 20 ℃' }))
+    expect(screen.getByText('饱和溶液（有未溶晶体）')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '记录一组读数' }))
+    expect(within(screen.getByRole('table', { name: '最近 8 组溶解度与析晶对照' })).getByText('20 ℃')).toBeVisible()
+  })
+  it('酸碱中和实验在 10 mL 处恰好中和 pH=7，过量呈酸性并可记录', () => {
+    expect(neutralizationState(0).ph).toBeGreaterThan(12)
+    expect(neutralizationState(10)).toMatchObject({ ph: 7.0, soluteText: '仅含 NaCl' })
+    expect(neutralizationState(16)).toMatchObject({ soluteText: 'HCl 与 NaCl' })
+    expect(neutralizationState(16).ph).toBeLessThan(3)
+    render(<NeutralizationLab />)
+    fireEvent.click(screen.getByRole('button', { name: '跳到恰好中和（10 mL）' }))
+    expect(screen.getByText('仅含 NaCl')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '记录当前滴加点' }))
+    expect(within(screen.getByRole('table', { name: '最近 8 组酸碱中和 pH 记录' })).getByText('10 mL')).toBeVisible()
   })
   it('三角形全等判定实验在 SSA 模式下展示双解反例、支持切换对比，且极限参数下不越界', () => {
     expect(ssaSolutions(6, 4, 30).count).toBe(2)
