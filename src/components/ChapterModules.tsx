@@ -34,17 +34,38 @@ function GuidedExample({example, onPractice, showSteps, practiceLabel = '去做�
   </section>
 }
 
-function KnowledgeCards({points,section,onInquiry}:{points:KnowledgePoint[];section:Section;onInquiry?:()=>void}) {
-  return points.map((point,index) => <div className={'reading'+(point.details?' concept-card':'')+(point.inquiry?' inquiry-card':'')} key={point.title+'-'+index}>
-    {point.inquiry&&<span className="inquiry-label">理解与应用</span>}
-    <h3>{point.title}</h3>
-    <p className={point.details?'concept-definition':undefined}><FormulaText>{point.explanation}</FormulaText></p>
-    {point.figure && point.figure.id!==section.lessonMap?.figure?.id && <MathFigure figure={point.figure} zoomTitle={point.title}/>}
-    {index===0&&section.photo&&<PhotoFigure photo={section.photo}/>}
-    {point.details&&(section.lessonMap?<ConceptDetails details={point.details} expanded={point.inquiry}/>:point.details.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>))}
-    {point.inquiry&&onInquiry&&<button className="btn-outline" onClick={onInquiry}>做本节探究与应用题</button>}
-    {point.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{point.tip}</FormulaText></p></aside>}
-  </div>)
+function KnowledgeCards({points,section,onInquiry,showOutline=false}:{points:KnowledgePoint[];section:Section;onInquiry?:()=>void;showOutline?:boolean}) {
+  const [allExpanded, setAllExpanded] = useState<boolean | null>(null)
+  const hasDetailCards = showOutline && points.length >= 3 && section.lessonMap && points.some(point => point.details && !point.inquiry)
+  return <>
+    {hasDetailCards && <nav className="concept-outline" aria-label="本节核心概念速览">
+      <div className="concept-outline-head">
+        <strong>本节核心概念（{points.length} 项）</strong>
+        <button type="button" className="btn-outline concept-toggle-all" onClick={() => setAllExpanded(prev => prev === true ? false : true)}>
+          {allExpanded === true ? '收起全部详解' : '展开全部详解'}
+        </button>
+      </div>
+      <div className="concept-pills">
+        {points.map((point, index) => <button type="button" key={point.title + '-' + index} className="concept-pill"
+          onClick={() => document.getElementById('concept-card-' + index)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+          <span>{String(index + 1).padStart(2, '0')}</span>{point.title}
+        </button>)}
+      </div>
+    </nav>}
+    {points.map((point,index) => <div id={'concept-card-' + index} className={'reading'+(point.details?' concept-card':'')+(point.inquiry?' inquiry-card':'')} key={point.title+'-'+index}>
+      {point.inquiry&&<span className="inquiry-label">理解与应用</span>}
+      <h3 className={point.details&&!point.inquiry?'concept-heading':undefined}>
+        {point.details&&!point.inquiry&&<span className="concept-index" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>}
+        {point.title}
+      </h3>
+      <p className={point.details?'concept-definition':undefined}><FormulaText>{point.explanation}</FormulaText></p>
+      {point.figure && point.figure.id!==section.lessonMap?.figure?.id && <MathFigure figure={point.figure} zoomTitle={point.title}/>}
+      {index===0&&section.photo&&<PhotoFigure photo={section.photo}/>}
+      {point.details&&(section.lessonMap?<ConceptDetails details={point.details} expanded={point.inquiry} openState={point.inquiry ? undefined : allExpanded}/>:point.details.map(detail=><p key={detail}><FormulaText>{detail}</FormulaText></p>))}
+      {point.inquiry&&onInquiry&&<button className="btn-outline" onClick={onInquiry}>做本节探究与应用题</button>}
+      {point.tip && <aside className="reading tip"><strong>喵博士小贴士</strong><p><FormulaText>{point.tip}</FormulaText></p></aside>}
+    </div>)}
+  </>
 }
 
 function Practice({ section, chapter, study }: { section: Section; chapter: Chapter; study: Study }) {
@@ -167,7 +188,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
             <summary>更多讲解、联想与例子</summary>
             <KnowledgeCards points={section.knowledge.filter(point=>!point.core)} section={section}/>
           </details>
-        </> : <KnowledgeCards points={section.knowledge} section={section} onInquiry={()=>goTo('practice','inquiry')}/>}
+        </> : <KnowledgeCards points={section.knowledge} section={section} showOutline onInquiry={()=>goTo('practice','inquiry')}/>}
         {section.knowledgeCheck && <section className="guided-example concept-check">
           <h3>用自己的话解释</h3>
           <p><FormulaText>{section.knowledgeCheck.question}</FormulaText></p>

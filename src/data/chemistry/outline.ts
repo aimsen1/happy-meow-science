@@ -19,6 +19,7 @@ import { guides as lifeGuides } from './guideLife'
 import { addChemistryConceptNotes } from './conceptNotes'
 import { addChemistryConceptComparisons } from './conceptComparisons'
 import { addChemistryEvidenceReview } from './evidenceReview'
+import { addChemistryLessonPhotos } from './lessonPhotos'
 
 export const chemistry9a = [
   chapter(1, '走进化学世界', ['物质的变化和性质', '化学是一门以实验为基础的科学', '走进化学实验室']),
@@ -62,6 +63,7 @@ addLessonMaps('chemistry', [...chemistry9a,...chemistry9b], {...foundationsMaps,
 addChemistryConceptNotes([...chemistry9a,...chemistry9b])
 addChemistryConceptComparisons([...chemistry9a,...chemistry9b])
 addChemistryEvidenceReview([...chemistry9a,...chemistry9b])
+addChemistryLessonPhotos([...chemistry9a,...chemistry9b])
 chemistry9a[2].sections[0].animationIds.push('atom')
 chemistry9a[3].sections[2].animationIds.push('conservation')
 chemistry9a[4].sections[1].animationIds.push('conservation')

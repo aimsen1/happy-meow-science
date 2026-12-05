@@ -28,13 +28,13 @@ export function LessonMap({ map, onPractice }: { map: LessonMapData; onPractice?
   </section>
 }
 
-export function ConceptDetails({ details, expanded }: { details: NonNullable<KnowledgePoint['details']>; expanded?: boolean }) {
+export function ConceptDetails({ details, expanded, openState }: { details: NonNullable<KnowledgePoint['details']>; expanded?: boolean; openState?: boolean | null }) {
   const [reason,example,...more] = details
-  return <details className="concept-more" open={expanded}>
+  return <details className="concept-more" open={openState === undefined || openState === null ? expanded : openState}>
     <summary>看解释与例子</summary>
     <dl>
-      <dt>怎么理解</dt><dd><FormulaText>{reason}</FormulaText></dd>
-      {example&&<><dt>举个例子</dt><dd><FormulaText>{example}</FormulaText></dd></>}
+      <div className="concept-detail-block"><dt>怎么理解</dt><dd><FormulaText>{reason}</FormulaText></dd></div>
+      {example&&<div className="concept-detail-block concept-example-block"><dt>举个例子</dt><dd><FormulaText>{example}</FormulaText></dd></div>}
       {more.map(detail=><dd key={detail}><FormulaText>{detail}</FormulaText></dd>)}
     </dl>
   </details>
