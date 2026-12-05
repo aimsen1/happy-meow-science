@@ -13,6 +13,7 @@ import { animationTopics } from '../data/animationTopics'
 import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
 import { chemistryLessonFigures } from '../components/chemistryFigures/LessonMaps'
+import { conceptVisualFigures } from '../components/chemistryFigures/ConceptVisuals'
 import { teachingFigures } from '../components/TeachingFigures'
 import { lifePhysics } from '../data/physics/life'
 import { formulas, units } from '../data/physics/reference'
@@ -237,11 +238,14 @@ describe('教材数据校验', () => {
       }
     }
   })
-  it('化学 42 个课时都配有五项精讲、至少两张不同图和一道自检', () => {
+  it('化学 42 个课时都配有五项精讲、实物照片、至少两张不同图和一道自检', () => {
     const sections = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))
     let figures = 0
+    const usedConceptVisuals = new Set<string>()
     for (const section of sections) {
       expect(section.knowledge.length,section.title).toBeGreaterThanOrEqual(5)
+      expect(section.photo,section.title).toBeDefined()
+      expect(existsSync(join('public',section.photo!.file)),section.photo!.file).toBe(true)
       expect(section.knowledgeCheck?.question,section.title).toBeTruthy()
       expect(section.knowledgeCheck?.answer,section.title).toBeTruthy()
       const ids = new Set<string>()
@@ -251,11 +255,14 @@ describe('教材数据校验', () => {
         expect(Object.hasOwn(lessonFigures,point.figure.id),point.title).toBe(true)
         expect(point.figure.caption.trim(),point.title).toBeTruthy()
         ids.add(point.figure.id)
+        const bare = point.figure.id.replace(/^chemistry-/,'')
+        if (Object.hasOwn(conceptVisualFigures,bare)) usedConceptVisuals.add(bare)
         figures++
       }
       expect(ids.size,section.title).toBeGreaterThanOrEqual(2)
     }
-    expect(figures).toBeGreaterThanOrEqual(90)
+    expect(figures).toBeGreaterThanOrEqual(106)
+    expect(usedConceptVisuals).toEqual(new Set(Object.keys(conceptVisualFigures)))
   })
   it('数学六册每一节均有知识、联想、考点、易错辨析与原创练习', () => {
     const volumes = books.filter(book => book.subject === 'math')

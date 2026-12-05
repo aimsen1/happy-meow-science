@@ -26,15 +26,76 @@
 .lesson-map-arrow { position:absolute; z-index:1; right:-.91rem; top:50%; transform:translateY(-50%); color:var(--brand); background:var(--tint); }
 .lesson-map .math-figure { margin:.7rem 0 .85rem; }
 .lesson-map-practice { display:inline-flex; align-items:center; gap:.4rem; margin-top:.9rem; }
+.concept-outline {
+  margin:1.1rem 0 1.25rem;
+  padding:.85rem 1rem;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--tint);
+}
+.concept-outline-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  flex-wrap:wrap;
+  margin-bottom:.65rem;
+}
+.concept-outline-head strong { color:var(--brand); font-size:.96rem; }
+.concept-toggle-all { padding:.32rem .72rem; font-size:.86rem; }
+.concept-pills { display:flex; flex-wrap:wrap; gap:.45rem; }
+.concept-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:.38rem;
+  padding:.32rem .66rem;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--bg);
+  color:inherit;
+  font-size:.87rem;
+  cursor:pointer;
+  transition:border-color .15s, background .15s;
+}
+.concept-pill:hover { border-color:var(--brand); background:var(--tint); }
+.concept-pill span { color:var(--brand); font-weight:750; font-variant-numeric:tabular-nums; }
+.concept-heading { display:flex; align-items:center; gap:.5rem; }
+.concept-index {
+  display:inline-grid;
+  place-items:center;
+  min-width:1.65rem;
+  height:1.65rem;
+  padding:0 .35rem;
+  border-radius:7px;
+  background:var(--tint);
+  color:var(--brand);
+  font-size:.82rem;
+  font-weight:760;
+  font-variant-numeric:tabular-nums;
+}
+.concept-definition {
+  padding:.55rem .8rem;
+  border-inline-start:3px solid var(--brand);
+  border-radius:0 8px 8px 0;
+  background:var(--tint);
+}
 .concept-more { border-top:1px solid var(--border); margin-top:.75rem; padding-top:.55rem; }
 .concept-more summary { cursor:pointer; color:var(--brand); font-weight:650; }
-.concept-more dl { margin:.65rem 0 .15rem; }
-.concept-more dt { margin-top:.55rem; color:var(--brand); font-size:.88rem; font-weight:700; }
-.concept-more dd { margin:.15rem 0 .55rem; }
+.concept-more dl { display:grid; gap:.55rem; margin:.65rem 0 .15rem; }
+.concept-detail-block {
+  padding:.55rem .75rem;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--bg);
+}
+.concept-example-block { border-style:dashed; }
+.concept-more dt { margin:0 0 .2rem; color:var(--brand); font-size:.86rem; font-weight:720; }
+.concept-more dd { margin:0; line-height:1.65; }
 .lesson-knowledge .formula-inline,.exercise-card .formula-inline {
   display:inline-block;
   max-width:100%;
   overflow-x:auto;
+  overflow-y:hidden;
   vertical-align:middle;
   scrollbar-width:thin;
 }
