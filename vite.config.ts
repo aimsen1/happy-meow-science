@@ -11,6 +11,7 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('/node_modules/katex/')) return 'formulas'
           if (id.includes('/src/data/physics/inquiry')) return 'physics-inquiry'
+          if (id.includes('/src/data/math/review')) return 'math-review'
           const subject = id.match(/\/src\/data\/(math|physics|chemistry)\//)?.[1]
           if (subject) return subject + '-curriculum'
         },
