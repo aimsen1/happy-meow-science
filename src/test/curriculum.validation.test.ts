@@ -44,7 +44,7 @@ describe('教材数据校验', () => {
   })
   it.each([
     ['physics',3,22,85,640],
-    ['chemistry',2,12,42,277],
+    ['chemistry',2,12,42,289],
   ] as const)('%s 全册均有讲解、示意图、跟做例题及分层题', (subject, bookCount, chapterCount, sectionCount, exerciseCount) => {
     const volumes = books.filter(book=>book.subject===subject)
     const chapters = volumes.flatMap(book=>book.chapters)
@@ -95,6 +95,16 @@ describe('教材数据校验', () => {
       expect(selected[0].steps.length,selected[0].id).toBeGreaterThanOrEqual(2)
     }
     expect(titles.size).toBe(58)
+  })
+  it('化学 12 个单元均有原创证据推理题', () => {
+    const chapters = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters)
+    expect(chapters).toHaveLength(12)
+    for (const chapter of chapters) {
+      const selected = chapter.sections.flatMap(section=>section.exercises.filter(q=>q.id.endsWith('-evidence-review')))
+      expect(selected,chapter.title).toHaveLength(1)
+      expect(selected[0].evidence?.caption,selected[0].id).toBeTruthy()
+      expect(selected[0].steps.length,selected[0].id).toBeGreaterThanOrEqual(2)
+    }
   })
   it('三科各四个重点课时有独立图解、跟做例题和不同条件的先做图表题', () => {
     const figureIds = new Set<string>()

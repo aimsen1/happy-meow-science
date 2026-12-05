@@ -18,6 +18,7 @@ import { guides as solutionGuides } from './guideSolution'
 import { guides as lifeGuides } from './guideLife'
 import { addChemistryConceptNotes } from './conceptNotes'
 import { addChemistryConceptComparisons } from './conceptComparisons'
+import { addChemistryEvidenceReview } from './evidenceReview'
 
 export const chemistry9a = [
   chapter(1, '走进化学世界', ['物质的变化和性质', '化学是一门以实验为基础的科学', '走进化学实验室']),
@@ -60,9 +61,14 @@ applyChemistryGuides([...chemistry9a,...chemistry9b], {
 addLessonMaps('chemistry', [...chemistry9a,...chemistry9b], {...foundationsMaps,...applicationsMaps})
 addChemistryConceptNotes([...chemistry9a,...chemistry9b])
 addChemistryConceptComparisons([...chemistry9a,...chemistry9b])
+addChemistryEvidenceReview([...chemistry9a,...chemistry9b])
 chemistry9a[2].sections[0].animationIds.push('atom')
 chemistry9a[3].sections[2].animationIds.push('conservation')
 chemistry9a[4].sections[1].animationIds.push('conservation')
 chemistry9a[0].sections[1].animationIds.push('chromatography-lab')
+for (const i of [2,3]) chemistry9a[1].sections[i].animationIds.push('gas-prep-lab')
+for (const i of [1,3]) chemistry9a[5].sections[i].animationIds.push('gas-prep-lab')
+for (const i of [1,2]) chemistry9b[1].sections[i].animationIds.push('solubility-lab')
+for (const i of [1,2,3]) chemistry9b[2].sections[i].animationIds.push('neutralization-lab')
 for (const i of [0,1,3]) chemistry9b[2].sections[i].animationIds.push('indicator-lab')
 for (const i of [2,3]) chemistry9b[1].sections[i].animationIds.push('dilution-lab')

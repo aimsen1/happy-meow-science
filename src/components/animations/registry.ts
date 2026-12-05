@@ -32,5 +32,8 @@ export const registry = {
   'indicator-lab': {subject:'chemistry', Component:lazy(()=>import('./ChemistryExperiments').then(m=>({default:m.IndicatorLab})))},
   'chromatography-lab': {subject:'chemistry', Component:lazy(()=>import('./ChemistryExperiments').then(m=>({default:m.ChromatographyLab})))},
   'dilution-lab': {subject:'chemistry', Component:lazy(()=>import('./ChemistryExperiments').then(m=>({default:m.DilutionLab})))},
+  'gas-prep-lab': {subject:'chemistry', Component:lazy(()=>import('./GasPrepLab').then(m=>({default:m.GasPrepLab})))},
+  'solubility-lab': {subject:'chemistry', Component:lazy(()=>import('./SolubilityLab').then(m=>({default:m.SolubilityLab})))},
+  'neutralization-lab': {subject:'chemistry', Component:lazy(()=>import('./NeutralizationLab').then(m=>({default:m.NeutralizationLab})))},
 } satisfies Record<AnimationId,Entry>
 export function isAnimation(id:string):id is AnimationId {return Object.hasOwn(registry,id)}
