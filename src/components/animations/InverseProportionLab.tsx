@@ -105,23 +105,23 @@ export function InverseProportionLab() {
           y={Math.min(oy, P.y)}
           width={Math.abs(P.x - ox)}
           height={Math.abs(P.y - oy)}
-          fill="var(--accent)"
-          fillOpacity="0.16"
-          stroke="var(--accent)"
+          fill="var(--instrument-blue)"
+          fillOpacity="0.18"
+          stroke="var(--instrument-blue)"
           strokeDasharray="4 3"
-          strokeWidth="1.4"
+          strokeWidth="1.5"
         />
         <polygon
           points={`${ox},${oy} ${Mx.x},${Mx.y} ${P.x},${P.y}`}
-          fill="#e67e22"
-          fillOpacity="0.24"
-          stroke="#e67e22"
+          fill="var(--instrument-hot)"
+          fillOpacity="0.25"
+          stroke="var(--instrument-hot)"
           strokeWidth="1.6"
         />
-        <path d={branchPath(k, true)} fill="none" stroke="var(--accent)" strokeWidth="2.4" />
-        <path d={branchPath(k, false)} fill="none" stroke="var(--accent)" strokeWidth="2.4" />
+        <path d={branchPath(k, true)} fill="none" stroke="var(--instrument-blue)" strokeWidth="2.5" />
+        <path d={branchPath(k, false)} fill="none" stroke="var(--instrument-blue)" strokeWidth="2.5" />
 
-        <circle cx={P.x} cy={P.y} r="6.5" fill="#e67e22" stroke="#fff" strokeWidth="2" style={{ cursor: 'grab' }} />
+        <circle cx={P.x} cy={P.y} r="6.5" fill="var(--instrument-hot)" stroke="#fff" strokeWidth="2" style={{ cursor: 'grab' }} />
         <text className="scale-label" x={P.x + (safeX > 0 ? 8 : -54)} y={P.y + (metrics.y > 0 ? -8 : 16)}>
           P({fmt(safeX)}, {fmt(metrics.y)})
         </text>

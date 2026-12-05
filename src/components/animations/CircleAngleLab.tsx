@@ -83,16 +83,16 @@ export function CircleAngleLab() {
         onPointerMove={e => { if (e.currentTarget.hasPointerCapture?.(e.pointerId)) dragPoint(e) }}
       >
         <circle cx={cx} cy={cy} r={radius} fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.8" />
-        <path d={minorArcPath} fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" />
-        <path d={centralArc} fill="var(--accent)" fillOpacity="0.18" />
-        <line x1={cx} y1={cy} x2={A.x} y2={A.y} stroke="var(--accent)" strokeWidth="2.2" />
-        <line x1={cx} y1={cy} x2={B.x} y2={B.y} stroke="var(--accent)" strokeWidth="2.2" />
-        <line x1={P.x} y1={P.y} x2={A.x} y2={A.y} stroke="#e67e22" strokeWidth="2.2" />
-        <line x1={P.x} y1={P.y} x2={B.x} y2={B.y} stroke="#e67e22" strokeWidth="2.2" />
+        <path d={minorArcPath} fill="none" stroke="var(--instrument-blue)" strokeWidth="4" strokeLinecap="round" />
+        <path d={centralArc} fill="var(--instrument-blue)" fillOpacity="0.2" />
+        <line x1={cx} y1={cy} x2={A.x} y2={A.y} stroke="var(--instrument-blue)" strokeWidth="2.2" />
+        <line x1={cx} y1={cy} x2={B.x} y2={B.y} stroke="var(--instrument-blue)" strokeWidth="2.2" />
+        <line x1={P.x} y1={P.y} x2={A.x} y2={A.y} stroke="var(--instrument-hot)" strokeWidth="2.2" />
+        <line x1={P.x} y1={P.y} x2={B.x} y2={B.y} stroke="var(--instrument-hot)" strokeWidth="2.2" />
         <circle cx={cx} cy={cy} r="4" fill="currentColor" />
-        <circle cx={A.x} cy={A.y} r="4.5" fill="var(--accent)" />
-        <circle cx={B.x} cy={B.y} r="4.5" fill="var(--accent)" />
-        <circle cx={P.x} cy={P.y} r="7" fill="#e67e22" stroke="#fff" strokeWidth="2" style={{ cursor: 'grab' }} />
+        <circle cx={A.x} cy={A.y} r="4.5" fill="var(--instrument-blue)" />
+        <circle cx={B.x} cy={B.y} r="4.5" fill="var(--instrument-blue)" />
+        <circle cx={P.x} cy={P.y} r="7" fill="var(--instrument-hot)" stroke="#fff" strokeWidth="2" style={{ cursor: 'grab' }} />
         <text className="scale-label" x={cx + 8} y={cy - 8}>O</text>
         <text className="scale-label" x={A.x + 8} y={A.y + 14}>A</text>
         <text className="scale-label" x={B.x - 18} y={B.y + 14}>B</text>
