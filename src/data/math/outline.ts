@@ -31,6 +31,7 @@ import { questions as visual8b } from './visual8b'
 import { questions as visual9a } from './visual9a'
 import { questions as visual9b } from './visual9b'
 import { addTextbookLessons } from './textbookLessons'
+import { addMathReview } from './reviewLessons'
 
 export const math7a = [
   chapter(1, '有理数', ['正数和负数', '有理数', '有理数的加减法', '有理数的乘除法', '有理数的乘方']),
@@ -122,9 +123,13 @@ addMathVisualLessons(
   {...visual7a,...visual7b,...visual8a,...visual8b,...visual9a,...visual9b},
 )
 addTextbookLessons([...math7a,...math7b,...math8a,...math8b,...math9a,...math9b])
+addMathReview([...math7a,...math7b,...math8a,...math8b,...math9a,...math9b])
 
 for (const section of math7a[0].sections.slice(0,3)) section.animationIds.push('number-line')
 for (const section of math8a[3].sections) section.animationIds.push('area-product')
 for (const section of [math7b[3].sections[0], ...math8b[3].sections]) section.animationIds.push('linear-graphs')
 for (const section of math9b[2].sections) section.animationIds.push('right-triangle')
 for (const section of math9a[4].sections) section.animationIds.push('frequency-lab')
+for (const section of [math8a[1].sections[0], math8a[1].sections[1]]) section.animationIds.push('triangle-congruence-lab')
+math9a[3].sections[0].animationIds.push('circle-angle-lab')
+for (const section of math9b[0].sections) section.animationIds.push('inverse-proportion-lab')

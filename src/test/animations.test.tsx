@@ -19,11 +19,49 @@ import { dieFrame, type DieFace } from '../components/animations/diceMotion'
 import { DensityLab } from '../components/animations/DensityLab'
 import { hydrostaticReading, PressureLab } from '../components/animations/PressureLab'
 import { MeltingLab, thermalReading } from '../components/animations/MeltingLab'
+import { ssaSolutions, TriangleCongruenceLab } from '../components/animations/TriangleCongruenceLab'
+import { circleAngles, CircleAngleLab } from '../components/animations/CircleAngleLab'
+import { hyperbolaMetrics, InverseProportionLab } from '../components/animations/InverseProportionLab'
 
 describe('实验模型',()=>{
   it('每个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(24)
+    expect(Object.keys(registry)).toHaveLength(27)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
+  })
+  it('三角形全等判定实验在 SSA 模式下展示双解反例，在 SAS 下唯一确定并可记录', () => {
+    expect(ssaSolutions(6, 4, 30).count).toBe(2)
+    expect(ssaSolutions(6, 3, 30).count).toBe(1)
+    expect(ssaSolutions(6, 2, 30).count).toBe(0)
+    render(<TriangleCongruenceLab />)
+    expect(screen.getByText('2 个')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '记录当前组合' }))
+    const table = screen.getByRole('table', { name: '最近 8 组全等条件对照' })
+    expect(within(table).getByText('SSA')).toBeVisible()
+    fireEvent.change(screen.getByRole('combobox', { name: '判定条件模式' }), { target: { value: 'SAS' } })
+    expect(screen.getByText('1 个')).toBeVisible()
+  })
+  it('圆心角与圆周角实验满足同弧一半、直径直角与劣弧互补关系并可记录', () => {
+    expect(circleAngles(110, 260)).toMatchObject({ inscribedDeg: 55, onMajorArc: true, isDiameter: false })
+    expect(circleAngles(180, 260)).toMatchObject({ inscribedDeg: 90, isDiameter: true })
+    expect(circleAngles(110, 90)).toMatchObject({ inscribedDeg: 125, onMajorArc: false })
+    render(<CircleAngleLab />)
+    expect(screen.getByText('55°')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '设为直径（180°）' }))
+    expect(screen.getByText('90°')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '记录一组读数' }))
+    expect(within(screen.getByRole('table', { name: '最近 8 组圆周角与圆心角对照' })).getByText('90°')).toBeVisible()
+  })
+  it('反比例函数实验验证动点围成的矩形与三角形面积恒定不变并可记录', () => {
+    expect(hyperbolaMetrics(6, 2)).toEqual({ y: 3, rectArea: 6, triArea: 3, quadrant: '第一象限' })
+    expect(hyperbolaMetrics(-8, 4)).toEqual({ y: -2, rectArea: 8, triArea: 4, quadrant: '第四象限' })
+    render(<InverseProportionLab />)
+    expect(screen.getByText('(2, 3) · 第一象限')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '记录一组读数' }))
+    fireEvent.change(screen.getByRole('slider', { name: '动点横坐标 x' }), { target: { value: '3' } })
+    expect(screen.getByText('(3, 2) · 第一象限')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '记录一组读数' }))
+    const table = screen.getByRole('table', { name: '最近 8 组双曲线动点面积对照' })
+    expect(within(table).getAllByText('6')).toHaveLength(4)
   })
   it('密度台以排水差和液体质量差计算密度，改样品后重置步骤', () => {
     render(<DensityLab/>)
