@@ -26,10 +26,21 @@ export function ChemistryExplorePage() {
     <nav className="chemistry-explore-nav volume-actions" aria-label="化学拓展模块">
       {chemistryExploreIndex.map(([id,item])=><NavLink className="btn-outline" key={id} to={root+id}>{item.title}</NavLink>)}
     </nav>
-    {moduleId==='life'?<ChemistryLife/>:<div className="chemistry-articles">{module.articles.map(article=>{
+    {moduleId==='life'?<ChemistryLife/>:<>
+    <nav className="chemistry-story-index" aria-label="本模块目录">
+      <h2>本模块目录</h2>
+      <ol>{module.articles.map((article,index)=><li key={article.title}>
+        <button type="button" className="text-link" onClick={()=>{
+          const heading = document.getElementById('chem-story-'+index)
+          heading?.focus({preventScroll:true})
+          heading?.scrollIntoView?.({block:'start'})
+        }}>{article.title}</button>
+      </li>)}</ol>
+    </nav>
+    <div className="chemistry-articles">{module.articles.map((article, index)=>{
       const [book,chapter,section,label] = article.lesson
       return <article className="book-volume chemistry-article" key={article.title}>
-        {article.year && <p className="chemistry-year">{article.year}</p>}<h2>{article.title}</h2>
+        {article.year && <p className="chemistry-year">{article.year}</p>}<h2 id={'chem-story-'+index} tabIndex={-1}>{article.title}</h2>
         <div className="chemistry-story-grid">
           <div>{article.paragraphs.map(paragraph=><p key={paragraph}><FormulaText>{paragraph}</FormulaText></p>)}</div>
           <MathFigure figure={article.figure} zoomTitle={article.title}/>
@@ -45,6 +56,6 @@ export function ChemistryExplorePage() {
         </div>
         {article.source && <p className="chemistry-source"><a className="text-link" href={article.source.url} target="_blank" rel="noreferrer">{article.source.label}</a></p>}
       </article>
-    })}</div>}
+    })}</div></>}
   </section>
 }

@@ -46,7 +46,7 @@ Vite 使用相对资源基址 `./`。章节链接以 `#/subject/…` 开头，�
 
 - 首页可按章节、知识点或易错点搜索，也可继续上次学习。在章节内切换小节及五个学习模块，手机通过“打开分册目录”导航。
 - 分层习题可按本节或全章、题型、难度、重点或未掌握状态筛选，也可搜索题干与知识点。选择题可以核对正误再决定是否展开解析；填空题与解答题可暂存本轮草稿。
-- 化学主页可进入“化学与生活”“趣味化学”“化学科学史”。三组共 12 篇阅读，每篇有两张可放大的图、一道思考题及课时入口。趣味主题也可进入对应模拟实验。
+- 化学主页可进入“化学与生活”“趣味化学”“化学科学史”。共 30 篇，包括 14 篇实拍生活案例、8 篇模拟探究和 8 篇科学史。趣味与科学史页面提供目录和可放大的图解，趣味主题可进入对应模拟实验。
 - 化学 42 个课时各有 5 项带编号的核心概念精讲、1 道自检和 1 张带署名的实拍实物照片。粒子模型、实验装置、对照表、曲线与高频概念图解共插图 107 次，均可点击放大；课时顶部提供「本节核心概念速览」快速定位与「展开/收起全部详解」开关。核心知识点和易错题型都提供易混概念对照，50 组对照分别给出判断依据、两边的定义和例子，以及可展开的自检解析。概念正文、图注和对照均可用全站搜索查找。
 - 在错题本中切换错题、收藏夹、已掌握，按学科、年级、难度重练。批量移出只影响当前筛选下已掌握的错题。章节完成度由“标记本节已学完”记录。
 - 数据保存在本浏览器、本站点来源的 localStorage 中。更换设备、浏览器或清除站点数据前，可在错题本导出 JSON。导入会先检查格式、版本和引用，再合并去重；已有的最近学习位置优先保留。
@@ -105,15 +105,15 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 | 学科 | 教材 | 已收录课时 | 互动实验 | 题库 |
 | --- | --- | --- | --- | --- |
-| 数学 | 6 册，29 章 | 89 节 | 11 个 | 607 题 |
+| 数学 | 6 册，29 章 | 89 节 | 11 个 | 636 题 |
 | 物理 | 3 册，22 章 | 85 节 | 11 个 | 640 题 |
 | 化学 | 2 册，12 单元 | 34 个课题及 8 个实验活动 | 8 个 | 289 题 |
 
-题库共 1536 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。考点星级是本站编写者的复习参考。
+题库共 1565 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。考点星级是本站编写者的复习参考。
 
 三科各有 4 个重点课时提供「本节重点图 → 跟做图解例题 → 改变条件的图表练习」。例题和练习分别展开解析。课时数据在各科的 `visualTeaching.ts`，插图登记在 `src/components/TeachingFigures.tsx`。内容按现有目录组织，例题与图解对照学段要求编写。[教育部义务教育课程标准](https://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/kcjc/kcjc_js/jcjs_kcbz/)
 
-数学六册 29 章、89 节按本站现用的人教版 2011 课标体系组织。每节有重点图解、教材知识精讲和两道跟做例题。核心概念和首道例题按章号、小节 ID 维护在 `src/data/math/textbook*.ts`，第二道例题在 `extend*.ts`，补充讲解见 `guide*.ts`，第四章折叠专题见 `geometryBasics.ts`。读图题按分册维护在 `visual*.ts`。各章另配两节易混概念对照和一道证据推理题，共 58 组对照、29 道原创题，维护在 `src/data/math/review7.ts`、`review8.ts` 和 `review9.ts`。课时链接加上 `&tab=practice&view=visual` 可直接打开图表题筛选。
+数学六册 29 章、89 节按本站现用的人教版 2011 课标体系组织。每节有重点图解、教材知识精讲和两道跟做例题。核心概念和首道例题按章号、小节 ID 维护在 `src/data/math/textbook*.ts`，第二道例题在 `extend*.ts`，补充讲解见 `guide*.ts`，第四章折叠专题见 `geometryBasics.ts`。读图题按分册维护在 `visual*.ts`。各章另配两节易混概念对照和一道证据推理题，共 58 组对照、29 道原创题，维护在 `src/data/math/review7.ts`、`review8.ts` 和 `review9.ts`。每节教材知识精讲追加一项带具体例子的拓展，各章新增一道进阶应用题，涉及数据分析、条件分类、几何证明与生活建模。在分层习题可搜索「进阶应用」。数据在 `src/data/math/deepening7.ts`、`deepening8.ts` 和 `deepening9.ts`。课时链接加上 `&tab=practice&view=visual` 可直接打开图表题筛选。
 
 人民教育出版社教材目录：[七年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258405.shtml) · [七年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250721.shtml) · [八年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258417.shtml) · [八年级下册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258443.shtml) · [九年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258416.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258442.shtml)
 
@@ -135,7 +135,7 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 - 实拍条目维护在 `src/data/chemistry/videos.ts`，可播放的 MP4 与预览图放在 `public/chemistry/videos/`。新增条目需保留原作者、原文件链接、许可证、转码说明，并核对视频跳转时间。
 - 方程式、常见物质和仪器分别由 `reactionBook.ts`、`substances.ts` 和 `equipment.ts` 维护。方程式以 ` = ` 分隔配平后的两侧，分别记录条件、实验现象、用途和理解要点。每条资源关联一个课时。仪器图在 `src/components/chemistryFigures/Equipment.tsx`，新增的仪器 ID 与图解 ID 应一致。课程辨析挂载自 `conceptNotes.ts`。
-- 常见物质卡片可打开实物照片与组成示意。「化学与生活」的 10 个案例由 `lifeCases.ts` 维护，每个案例连到一节课和一项速查资源。两处共用 `gallery.ts` 中的照片署名和许可证，新增照片放入 `public/chemistry/gallery/`。
+- 常见物质卡片可打开实物照片与组成示意。「化学与生活」的 14 个案例由 `lifeCases.ts` 维护，每个案例连到一节课和一项速查资源。两处共用 `gallery.ts` 中的照片署名和许可证，新增照片放入 `public/chemistry/gallery/`。
 - 元素名称、性质、用途、位置与电子分层在 `periodic.ts`。元素分类、原子量参考 PubChem 周期表，周期表位置和电子分层数据参考 CC BY-SA 3.0 许可的 Periodic-Table-JSON。64 种元素的样品照片保存在 `public/chemistry/elements/`，逐图署名及许可证见 `elementPhotos.ts`。每个元素均可查看电子分层示意图。[PubChem 周期表](https://pubchem.ncbi.nlm.nih.gov/periodic-table/) · [Periodic-Table-JSON](https://github.com/Bowserinator/Periodic-Table-JSON)
 - `npm run validate:data` 会核对方程式两侧的元素计数、公式渲染、电子总数、资源素材与课时链接。
 

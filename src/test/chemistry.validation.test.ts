@@ -71,11 +71,11 @@ describe('化学实验与速查数据',()=>{
     expect(atomCounts('Zn')).toEqual({Zn:1})
   })
 
-  it('物质图片和 10 张生活照片均有本地资源、署名及许可证',()=>{
+  it('物质图片和 14 张生活照片均有本地资源、署名及许可证',()=>{
     expect(substances.filter(([id])=>substancePhotos(id).length>0).length).toBeGreaterThanOrEqual(60)
     expect(substancePhotos('carbon')).toHaveLength(2)
-    expect(chemistryLifeCases).toHaveLength(10)
-    expect(new Set(chemistryLifeCases.map(story=>story.photo)).size).toBe(10)
+    expect(chemistryLifeCases).toHaveLength(14)
+    expect(new Set(chemistryLifeCases.map(story=>story.photo)).size).toBe(14)
     for (const photo of Object.values(chemistryGallery)) {
       expect(existsSync(join('public',photo.file)),photo.file).toBe(true)
       expect(photo.width*photo.height).toBeGreaterThan(0)

@@ -223,7 +223,7 @@ describe('教材数据校验', () => {
   it('化学拓展的图解、实验和课时链接均有效', () => {
     expect(chemistryExploreIndex.map(([id])=>id)).toEqual(['life','fun','history'])
     for (const [id,module] of chemistryExploreIndex.filter(([id])=>id!=='life')) {
-      expect(module.articles,id).toHaveLength(4)
+      expect(module.articles,id).toHaveLength(8)
       for (const article of module.articles) {
         const [book,chapter,section] = article.lesson
         const lesson = books.find(b=>b.id===book)?.chapters.find(c=>c.number===chapter)?.sections[section-1]
@@ -271,12 +271,15 @@ describe('教材数据校验', () => {
     const sections = chapters.flatMap(chapter => chapter.sections)
     expect(chapters).toHaveLength(29)
     expect(sections).toHaveLength(89)
-    expect(sections.flatMap(section=>section.exercises)).toHaveLength(607)
+    expect(sections.flatMap(section=>section.exercises)).toHaveLength(636)
     const usedNewFigures = new Set<string>()
     const evidenceTypes = new Set<string>()
     const questionTypes = new Set<string>()
     for (const section of sections) {
       const concepts = section.knowledge.filter(point=>point.core)
+      const extension = concepts.filter(point=>point.details?.length)
+      expect(extension,section.title).toHaveLength(1)
+      expect(extension[0].details![0].trim(),section.title).toBeTruthy()
       expect(concepts.length,section.title).toBeGreaterThanOrEqual(3)
       expect(new Set(concepts.map(point=>point.title)).size,section.title).toBe(concepts.length)
       expect(section.knowledge.find(point=>!point.core)?.details,section.title).toHaveLength(2)
@@ -317,6 +320,13 @@ describe('教材数据校验', () => {
           expect(question.figure.caption.trim()).toBeTruthy()
         }
       }
+    }
+    for (const chapter of chapters) {
+      const added = chapter.sections.flatMap(section=>section.exercises).filter(q=>q.id.endsWith('-extension-1'))
+      expect(added,chapter.title).toHaveLength(1)
+      expect(added[0].tags).toContain('进阶应用')
+      expect(added[0].steps.length,chapter.title).toBeGreaterThanOrEqual(2)
+      if (added[0].type==='choice') expect(added[0].options?.[added[0].correctOption!]).toBe(added[0].answer)
     }
     expect(usedNewFigures).toEqual(new Set(Object.keys(mathLessonFigures)))
     expect(evidenceTypes).toEqual(new Set(['diagram','table','plot','bars']))
