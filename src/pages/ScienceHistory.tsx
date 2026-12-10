@@ -10,7 +10,7 @@ import { historyPhoto } from '../data/history/photos'
 import { historyInquiries } from '../data/history/inquiries'
 import { historyTrails } from '../data/history/trails'
 import { useStudy } from '../hooks/useStudy'
-import { emptyHistoryProgress, historyTaskKey } from '../lib/historyProgress'
+import { emptyHistoryProgress, historyTaskKey, recordHistoryPosition } from '../lib/historyProgress'
 import { updateHistoryProgress } from '../lib/study'
 import { historyTopics, type HistoryEvent, type HistorySubject } from '../data/history/types'
 import { sectionPath } from '../lib/catalog'
@@ -46,7 +46,8 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   const evidenceView = params.get('view') === 'evidence'
   const read = new Set(history.readStories)
   const totalRead = collection.events.filter(item => read.has(item.id)).length
-  const recent = collection.events.find(item => item.id === history.recentBySubject[subject])
+  const saved = history.recentBySubject[subject]
+  const recent = collection.events.find(item => item.id === saved?.storyId)
   const trailIndex = trail?.stops.findIndex(([id]) => id === event.id) ?? -1
   const trailRead = trail?.stops.filter(([id]) => read.has(id)).length
   const heading = useRef<HTMLHeadingElement>(null)
@@ -70,12 +71,10 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   }, [event.id])
 
   useEffect(() => {
-    updateHistoryProgress(progress => {
-      const saved = progress.recentBySubject[subject]
-      if (event.id === saved || (saved && requestedId !== event.id)) return progress
-      return { ...progress, recentBySubject: { ...progress.recentBySubject, [subject]: event.id } }
-    })
-  }, [subject, event.id, requestedId])
+    updateHistoryProgress(progress => progress.recentBySubject[subject] && requestedId !== event.id
+      ? progress
+      : recordHistoryPosition(progress, subject, event.id, trail?.id))
+  }, [subject, event.id, requestedId, trail?.id])
 
   useEffect(() => {
     if (!evidenceView || !inquiry) return
@@ -86,8 +85,7 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
 
   function toggleRead() {
     updateHistoryProgress(progress => ({
-      ...progress,
-      recentBySubject: { ...progress.recentBySubject, [subject]: event.id },
+      ...recordHistoryPosition(progress, subject, event.id, trail?.id),
       readStories: progress.readStories.includes(event.id)
         ? progress.readStories.filter(id => id !== event.id)
         : [...progress.readStories, event.id],
@@ -97,13 +95,8 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   function passTask(taskId: string) {
     const key = historyTaskKey(event.id, taskId)
     updateHistoryProgress(progress => {
-      const passed = progress.passedTasks.includes(key)
-      if (passed && progress.recentBySubject[subject] === event.id) return progress
-      return {
-        ...progress,
-        recentBySubject: { ...progress.recentBySubject, [subject]: event.id },
-        passedTasks: passed ? progress.passedTasks : [...progress.passedTasks, key],
-      }
+      const visited = recordHistoryPosition(progress, subject, event.id, trail?.id)
+      return visited.passedTasks.includes(key) ? visited : { ...visited, passedTasks: [...visited.passedTasks, key] }
     })
   }
 
@@ -145,7 +138,8 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
     <section className="history-reading-progress" aria-label={collection.title + '阅读进度'}>
       <div><strong>已读 {totalRead} / {collection.events.length} 则</strong>
         <progress value={totalRead} max={collection.events.length} aria-label="科学史故事已读进度"/></div>
-      {recent && recent !== event && <Link className="text-link" to={historyEventPath(subject, recent.id)} onClick={click => openStory(recent, click)}>
+      {recent && (recent !== event || saved?.trailId !== trail?.id) && <Link className="text-link"
+        to={historyEventPath(subject, recent.id, saved?.trailId)} onClick={click => openStory(recent, click)}>
         继续阅读 <FormulaText>{recent.title}</FormulaText>
       </Link>}
     </section>

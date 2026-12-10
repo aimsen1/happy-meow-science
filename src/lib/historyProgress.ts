@@ -1,9 +1,15 @@
 import { scienceHistories } from '../data/history'
 import { historyInquiries } from '../data/history/inquiries'
+import { historyTrails } from '../data/history/trails'
 import { historySubjects, type HistorySubject } from '../data/history/types'
 
+interface HistoryPosition {
+  storyId: string
+  trailId?: string
+}
+
 export interface HistoryProgress {
-  recentBySubject: Partial<Record<HistorySubject, string>>
+  recentBySubject: Partial<Record<HistorySubject, HistoryPosition>>
   readStories: string[]
   passedTasks: string[]
 }
@@ -27,14 +33,26 @@ export function readHistoryProgress(value: unknown): HistoryProgress | undefined
 
   const recent: HistoryProgress['recentBySubject'] = {}
   for (const subject of historySubjects) {
-    const story = scienceHistories[subject].events.find(event => event.id === recentBySubject[subject])
-    if (story) recent[subject] = story.id
+    const value = recentBySubject[subject]
+    const storyId = isObject(value) ? value.storyId : value
+    const story = scienceHistories[subject].events.find(event => event.id === storyId)
+    if (!story) continue
+    const trail = isObject(value) ? historyTrails[subject].find(item => item.id === value.trailId
+      && item.stops.some(([id]) => id === story.id)) : undefined
+    recent[subject] = trail ? { storyId: story.id, trailId: trail.id } : { storyId: story.id }
   }
   return {
     recentBySubject: recent,
     readStories: [...new Set(readStories.filter(id => stories.has(id)))],
     passedTasks: [...new Set(passedTasks.filter(id => tasks.has(id)))],
   }
+}
+
+export function recordHistoryPosition(progress: HistoryProgress, subject: HistorySubject, storyId: string, trailId?: string): HistoryProgress {
+  const current = progress.recentBySubject[subject]
+  if (current?.storyId === storyId && current.trailId === trailId) return progress
+  const position = trailId ? { storyId, trailId } : { storyId }
+  return { ...progress, recentBySubject: { ...progress.recentBySubject, [subject]: position } }
 }
 
 export function mergeHistoryProgress(current: HistoryProgress, incoming: HistoryProgress): HistoryProgress {

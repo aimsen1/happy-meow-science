@@ -4,7 +4,7 @@ import { exportStudy, importStudy, readStudy, updateHistoryProgress, updateStudy
 describe('科学史学习备份', () => {
   it('旧版备份缺少科学史字段仍可导入，且保留本机科学史进度', () => {
     updateHistoryProgress(() => ({
-      recentBySubject: { physics: 'ligo' },
+      recentBySubject: { physics: { storyId:'ligo', trailId:'seeing-with-light' } },
       readStories: ['faraday'],
       passedTasks: ['ligo/align-signals'],
     }))
@@ -13,13 +13,13 @@ describe('科学史学习备份', () => {
       study: { recent: '', completed: [], mistakeIds: [], favoriteIds: [], masteredIds: [] },
     }))
     expect(readStudy().history).toEqual({
-      recentBySubject: { physics: 'ligo' }, readStories: ['faraday'], passedTasks: ['ligo/align-signals'],
+      recentBySubject: { physics: { storyId:'ligo', trailId:'seeing-with-light' } }, readStories: ['faraday'], passedTasks: ['ligo/align-signals'],
     })
   })
 
   it('备份合并按故事和题目标识去重，保留本机阅读位置并补齐另一科记录', () => {
     updateHistoryProgress(() => ({
-      recentBySubject: { physics: 'ligo' },
+      recentBySubject: { physics: { storyId:'ligo', trailId:'seeing-with-light' } },
       readStories: ['ligo'],
       passedTasks: ['ligo/align-signals'],
     }))
@@ -32,7 +32,7 @@ describe('科学史学习备份', () => {
     importStudy(JSON.stringify(backup))
     importStudy(JSON.stringify(backup))
     expect(JSON.parse(exportStudy()).study.history).toEqual({
-      recentBySubject: { physics: 'ligo', chemistry: 'oxygen' },
+      recentBySubject: { physics: { storyId:'ligo', trailId:'seeing-with-light' }, chemistry: { storyId:'oxygen' } },
       readStories: ['ligo', 'oxygen'],
       passedTasks: ['ligo/align-signals', 'ligo/compare-delay'],
     })

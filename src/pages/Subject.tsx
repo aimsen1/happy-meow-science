@@ -46,13 +46,13 @@ export function Subject() {
   const { completed, history } = useStudy()
   if (!subject || (bookId && !volumes.some(b => b.id === bookId))) return <NotFound/>
   const historySubject = subject.id === 'chemistry' || subject.id === 'physics' ? subject.id : undefined
-  const recentStory = historySubject && history?.recentBySubject[historySubject]
+  const historyPosition = historySubject && history?.recentBySubject[historySubject]
   return <><section className={'destination subject-card ' + subject.id}>
     <div className="card-top"><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/>
       {!bookId&&<div className="volume-actions subject-actions">
         <button className="btn-fill" onClick={()=>document.getElementById('subject-books')?.focus()}><BookOpen size={16}/>翻教材目录</button>
         <Link className="btn-outline" to={'/exams?subject='+subject.id}><FileText size={16}/>查{subject.name}真题</Link>
-        {historySubject && recentStory && <Link className="btn-outline" to={historyEventPath(historySubject, recentStory)}>
+        {historySubject && historyPosition && <Link className="btn-outline" to={historyEventPath(historySubject, historyPosition.storyId, historyPosition.trailId)}>
           <BookOpen size={16} aria-hidden="true"/>继续读{subject.name}科学史
         </Link>}
       </div>}
