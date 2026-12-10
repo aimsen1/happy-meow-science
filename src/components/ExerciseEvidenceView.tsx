@@ -5,7 +5,7 @@ import { Dialog } from './Dialog'
 import { FormulaText } from './FormulaText'
 
 function Plot({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'plot'}> }) {
-  const { x, y, xTicks, yTicks, series, axes } = evidence
+  const { x, y, xTicks, yTicks, series, axes, showPoints = true } = evidence
   const px = (value: number) => 59 + (value-xTicks[0])/(xTicks.at(-1)!-xTicks[0])*311
   const py = (value: number) => 187 - (value-yTicks[0])/(yTicks.at(-1)!-yTicks[0])*136
   return <>
@@ -20,7 +20,7 @@ function Plot({ evidence }: { evidence: Extract<ExerciseEvidence,{kind:'plot'}> 
       {axes==='cartesian'&&<path d={'M'+px(0)+' 42v145M59 '+py(0)+'H379'} strokeWidth="2.3"/>}
       {series.map(({label,points},i)=><g key={label} className={i===0?'fig-accent':'fig-second'}>
         <polyline strokeWidth="3" strokeDasharray={i===0?undefined:'7 4'} points={points.map(([a,b])=>px(a)+','+py(b)).join(' ')}/>
-        {points.map(([a,b],j)=><circle key={j} cx={px(a)} cy={py(b)} r="3.5" className="fig-open"/>)}
+        {showPoints && points.map(([a,b],j)=><circle key={j} cx={px(a)} cy={py(b)} r="3.5" className="fig-open"/>)}
       </g>)}
     </svg>
     <details className="evidence-series"><summary>展开图中数据</summary>

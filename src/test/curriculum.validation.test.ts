@@ -9,6 +9,8 @@ import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { lessonFigures, mathFigures } from '../components/MathFigure'
 import { chemistryExploreIndex } from '../data/chemistry/explore'
+import { historyInquiries } from '../data/history/inquiries'
+import { gw150914 } from '../data/history/gw150914'
 import { scienceHistories } from '../data/history'
 import { historyPhoto } from '../data/history/photos'
 import { animationTopics } from '../data/animationTopics'
@@ -273,6 +275,31 @@ describe('教材数据校验', () => {
         }
       }
     }
+  })
+  it('科学史证据练习有作品归属、可读数据及可核对的选项', () => {
+    for (const science of Object.values(scienceHistories)) {
+      expect(science.events.filter(event => historyInquiries[event.id]).length).toBeGreaterThanOrEqual(3)
+    }
+    const stories = Object.values(scienceHistories).flatMap(science => science.events)
+    for (const [storyId, inquiry] of Object.entries(historyInquiries)) {
+      expect(stories.some(story => story.id === storyId), storyId).toBe(true)
+      expect(inquiry?.source[1], storyId).toMatch(/^https:\/\//)
+      expect(inquiry?.tasks.length, storyId).toBeGreaterThanOrEqual(2)
+      for (const task of inquiry?.tasks ?? []) {
+        expect(new Set(task.choices).size, task.label).toBe(3)
+        expect(task.choices[task.answer], task.label).toBeTruthy()
+        expect(task.feedback.every(Boolean), task.label).toBe(true)
+        const { observation } = task
+        if (observation.kind === 'table') {
+          for (const row of observation.rows) expect(row.length, task.label).toBe(observation.headers.length)
+        }
+        if (observation.kind === 'bars') {
+          expect(observation.bars.every(([,count]) => count >= 0 && count <= observation.ticks.at(-1)!), task.label).toBe(true)
+        }
+      }
+    }
+    expect(gw150914.map(([time]) => time)).toEqual(Array.from({length:121}, (_, index) => index+325))
+    expect(gw150914.every(([,h1,l1]) => [h1,l1].every(sample => Number.isFinite(sample) && Math.abs(sample) <= 1.2))).toBe(true)
   })
   it('科学史里的关键公式保留 LaTeX 反斜杠与化学式标记', () => {
     const matter = scienceHistories.chemistry.events.find(event=>event.id==='avogadro')

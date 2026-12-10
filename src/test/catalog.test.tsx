@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { App } from '../App'
@@ -222,5 +222,75 @@ describe('分册、章节与搜索', () => {
     expect(first.closest('details')).toHaveTextContent('怎么理解')
     expect(first.closest('details')).toHaveTextContent('举个例子')
     expect(second.closest('details')).not.toHaveAttribute('open')
+  })
+})
+
+describe('科学史证据练习', () => {
+  it('筛选可练习故事，核对错误线索并在切换对照后保留已做判断', () => {
+    open('/subject/chemistry/explore/history')
+    fireEvent.click(screen.getByRole('checkbox', { name: '只看有证据练习的故事' }))
+    const timeline = within(screen.getByRole('navigation', { name: '化学科学史时间线' }))
+    expect(timeline.getAllByRole('link')).toHaveLength(3)
+    expect(timeline.queryByRole('link', { name: /侯德榜/ })).toBeNull()
+    fireEvent.click(timeline.getByRole('link', { name: /拉瓦锡把空气记入质量账本/ }))
+    fireEvent.click(screen.getByRole('button', { name: '去做证据练习' }))
+    expect(screen.getByRole('heading', { name: '跟着拉瓦锡查质量账本' })).toHaveFocus()
+
+    const exercise = within(screen.getByRole('region', { name: '跟着拉瓦锡查质量账本' }))
+    const submit = exercise.getByRole('button', { name: '核对判断' })
+    expect(submit).toBeDisabled()
+    fireEvent.click(exercise.getByRole('radio', { name: '反应前 24 g，反应后 28 g' }))
+    fireEvent.click(submit)
+    expect(exercise.getByRole('status')).toHaveTextContent('漏计了气体')
+    fireEvent.click(exercise.getByRole('radio', { name: '反应前、后都为 32 g' }))
+    expect(exercise.getByRole('status')).toBeEmptyDOMElement()
+    fireEvent.click(submit)
+    expect(exercise.getByRole('status')).toHaveTextContent('判断正确')
+    expect(exercise.getByText('已完成 1 / 2 项')).toBeVisible()
+
+    fireEvent.click(exercise.getByRole('button', { name: '开放称量' }))
+    expect(exercise.getByRole('table')).toHaveAccessibleName(/敞口瓶/)
+    expect(exercise.getByRole('button', { name: '核对判断' })).toBeDisabled()
+    fireEvent.click(exercise.getByRole('radio', { name: '瓶外空气有 4 g 氧气进入固体' }))
+    fireEvent.click(exercise.getByRole('button', { name: '核对判断' }))
+    expect(exercise.getByText('已完成 2 / 2 项')).toBeVisible()
+    fireEvent.click(exercise.getByRole('button', { name: '密闭称量' }))
+    expect(exercise.getByRole('radio', { name: '反应前、后都为 32 g' })).toBeChecked()
+    expect(exercise.getByRole('status')).toHaveTextContent('判断正确')
+  })
+
+  it('可调整和还原两站的真实波形，并在证据筛选下直接打开对应故事', () => {
+    open('/subject/physics/history?practice=1&event=ligo')
+    expect(screen.getByRole('checkbox', { name: '只看有证据练习的故事' })).toBeChecked()
+    const exercise = within(screen.getByRole('region', { name: '用两座观测站的记录找共同信号' }))
+    const controls = exercise.getByRole('slider', { name: '汉福德波形的时间偏移' })
+    const waveform = () => exercise.getByRole('img', { name: /两站观测波形/ })
+      .querySelector('polyline[stroke-dasharray]')?.getAttribute('points')
+    const original = waveform()
+    expect(original).toBeTruthy()
+    expect(exercise.getByRole('img', { name: /两站观测波形/ }).querySelector('circle')).toBeNull()
+
+    fireEvent.change(controls, { target: { value: '-6.9' } })
+    fireEvent.click(exercise.getByRole('checkbox', { name: '取反汉福德波形' }))
+    expect(controls).toHaveAttribute('aria-valuetext', '向左移 6.9 毫秒')
+    expect(waveform()).not.toBe(original)
+    fireEvent.click(exercise.getByRole('button', { name: '还原' }))
+    expect(controls).toHaveValue('0')
+    expect(waveform()).toBe(original)
+
+    fireEvent.click(exercise.getByRole('button', { name: '核对时差' }))
+    expect(exercise.getByRole('table')).toHaveTextContent('约 6.9 ms')
+  })
+
+  it('切换练习筛选会清除不兼容的主题，并可重新选择已有练习的主题', () => {
+    open('/subject/chemistry/explore/history?topic=life&event=tu')
+    expect(screen.getByRole('heading', { level: 2, name: /屠呦呦/ })).toBeVisible()
+    fireEvent.click(screen.getByRole('checkbox', { name: '只看有证据练习的故事' }))
+    expect(screen.getByRole('combobox', { name: '阅读主题' })).toHaveValue('')
+    expect(screen.getByRole('heading', { level: 2, name: /拉瓦锡/ })).toBeVisible()
+    fireEvent.change(screen.getByRole('combobox', { name: '阅读主题' }), { target: { value: 'matter' } })
+    const timeline = within(screen.getByRole('navigation', { name: '化学科学史时间线' }))
+    expect(timeline.getAllByRole('link')).toHaveLength(2)
+    expect(timeline.getByRole('link', { name: /卢瑟福/ }).getAttribute('href')).toContain('practice=1')
   })
 })

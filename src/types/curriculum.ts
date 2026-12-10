@@ -51,7 +51,7 @@ export interface LessonMap {
 export type ExerciseEvidence =
   | { kind: 'table'; caption: string; headers: string[]; rows: string[][] }
   | { kind: 'plot'; caption: string; x: string; y: string; xTicks: number[]; yTicks: number[];
-      axes?: 'cartesian'; series: { label: string; points: [number, number][] }[] }
+      axes?: 'cartesian'; showPoints?: boolean; series: { label: string; points: [number, number][] }[] }
   | { kind: 'bars'; caption: string; unit: string; ticks: number[];
       bars: [label: string, value: number][]; touching?: boolean }
   | { kind: 'diagram'; caption: string; marks: DiagramMark[] }
