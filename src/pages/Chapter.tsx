@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { books } from '../data/books'
+import { historyForLesson } from '../data/history'
+import { FormulaText } from '../components/FormulaText'
 import { subjects } from '../data/subjects'
 import { bookPath, sectionPath } from '../lib/catalog'
 import { updateStudy } from '../lib/study'
@@ -32,6 +34,7 @@ export function ChapterPage() {
   const done = study.completed.includes(path)
   const finished = chapter.sections.filter(s => study.completed.includes(sectionPath(book,chapter,s))).length
   const chapterDone = finished===chapter.sections.length
+  const histories = historyForLesson(book.id, chapter.number, chapter.sections.indexOf(section) + 1)
   const subject = subjects.find(s => s.id === book.subject)!
   const directory = <BookTree book={book} completed={study.completed} current={path} onFollow={() => setDrawer(false)}/>
   return <><nav className="breadcrumbs" aria-label="所在位置"><Link to={'/subject/'+subject.id}>{subject.name}</Link><span aria-hidden="true">/</span><Link to={bookPath(book)}>{book.title}</Link><span aria-hidden="true">/</span><span aria-current="page">{chapter.title}</span></nav>
@@ -42,6 +45,12 @@ export function ChapterPage() {
         <div className="section-tabs" aria-label="本章小节">{chapter.sections.map(s => <Link key={s.id} to={sectionPath(book,chapter,s)} aria-current={s === section ? 'page' : undefined}>{s.title}</Link>)}</div>
         <h2>{section.title}</h2>
         <ChapterModules key={path} section={section} chapter={chapter} study={study} bookUrl={bookPath(book)}/>
+        {histories.length > 0 && <nav className="chapter-history-links" aria-label="相关科学史">
+          <h3>相关科学史</h3>
+          <ul>{histories.map(story => <li key={story.id}>
+            <Link className="text-link" to={story.path}><FormulaText>{story.title}</FormulaText></Link>
+          </li>)}</ul>
+        </nav>}
         <button className="btn-outline complete" aria-pressed={done} onClick={() => {
           updateStudy(({ completed }) => ({ completed: completed.includes(path) ? completed.filter(key => key !== path) : [...completed, path] }))
         }}>{done ? '已学完 · 撤销' : '标记本节已学完'}</button>

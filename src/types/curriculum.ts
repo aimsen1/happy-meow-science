@@ -70,6 +70,7 @@ export interface LessonPhoto {
   caption: string
   author: string
   source: string
+  sourceName?: string
   license: string
   licenseUrl?: string
 }

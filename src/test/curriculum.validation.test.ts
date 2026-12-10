@@ -9,6 +9,8 @@ import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { lessonFigures, mathFigures } from '../components/MathFigure'
 import { chemistryExploreIndex } from '../data/chemistry/explore'
+import { scienceHistories } from '../data/history'
+import { historyPhoto } from '../data/history/photos'
 import { animationTopics } from '../data/animationTopics'
 import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
@@ -222,7 +224,7 @@ describe('教材数据校验', () => {
   })
   it('化学拓展的图解、实验和课时链接均有效', () => {
     expect(chemistryExploreIndex.map(([id])=>id)).toEqual(['life','fun','history'])
-    for (const [id,module] of chemistryExploreIndex.filter(([id])=>id!=='life')) {
+    for (const [id,module] of chemistryExploreIndex.filter(([id])=>id==='fun')) {
       expect(module.articles,id).toHaveLength(8)
       for (const article of module.articles) {
         const [book,chapter,section] = article.lesson
@@ -234,6 +236,39 @@ describe('教材数据校验', () => {
         if (article.experiment) {
           expect(Object.hasOwn(animationTopics,article.experiment),article.title).toBe(true)
           expect(lesson?.animationIds,article.title).toContain(article.experiment)
+        }
+      }
+    }
+  })
+  it('两科科学史的史料、来源、课时和互动链接均有效', () => {
+    const ids = new Set<string>()
+    const files = new Set<string>()
+    for (const [subject, history] of Object.entries(scienceHistories)) {
+      expect(history.events.length).toBeGreaterThanOrEqual(12)
+      expect(new Set(history.events.map(event=>event.era))).toEqual(new Set(Object.keys(history.eras)))
+      for (const event of history.events) {
+        expect(ids.has(event.id), event.id).toBe(false)
+        ids.add(event.id)
+        expect(event.id).toMatch(/^[a-z]+(?:-[a-z]+)*$/)
+        const [bookId, chapterNumber, sectionNumber] = event.lesson
+        const book = books.find(book=>book.id===bookId && book.subject===subject)
+        const section = book?.chapters.find(chapter=>chapter.number===chapterNumber)?.sections[sectionNumber-1]
+        expect(section,event.id).toBeDefined()
+        if (event.animation) expect(Object.hasOwn(animationTopics,event.animation),event.id).toBe(true)
+        const photo = historyPhoto(event)
+        expect(existsSync(join('public',photo.file)),photo.file).toBe(true)
+        expect(files.has(photo.file),photo.file).toBe(false)
+        files.add(photo.file)
+        expect(photo.width).toBeGreaterThan(0)
+        expect(photo.height).toBeGreaterThan(0)
+        expect(photo.author).toBeTruthy()
+        expect(photo.license).toBeTruthy()
+        expect(photo.source).toMatch(/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/)
+        expect(event.source[1]).toMatch(/^https:\/\//)
+        for (const paragraph of [event.title, ...event.story, ...event.check]) {
+          for (const [,formula] of paragraph.matchAll(/\$([^$]+)\$/g)) {
+            expect(()=>katex.renderToString(formula,{throwOnError:true}),event.id).not.toThrow()
+          }
         }
       }
     }
