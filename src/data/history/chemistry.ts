@@ -47,6 +47,7 @@ export const chemistryHistory = {
       photo: ['普利斯特里 1774 年气体实验著作中的装置版画', '看当时装置里气体收集罩、容器和导管怎样连接。版画给出了气体可以被分开收集、观察和比较的线索。'],
       check: ['倒入一种气体后，微弱的木条火星复燃。发生燃烧的是氧气还是木条？', '燃烧的是木条，氧气支持燃烧。带火星木条复燃可以用作课内检验氧气的证据。'],
       lesson: ['chemistry-9a', 2, 2], animation: 'gas-prep-lab',
+      labCue: '在制气台选一种制氧气的反应，比较不同收集方式的判定。读原始观察时，再看普利斯特里怎样通过火焰的变化辨认一种气体。',
       source: ['科学史研究所 · 普利斯特里与氧气实验', 'https://www.sciencehistory.org/education/scientific-biographies/joseph-priestley/'],
     },
     {
@@ -60,6 +61,7 @@ export const chemistryHistory = {
       photo: ['《化学纲要》中的实验插图', '原始图版记录了容器和导管等装置。试着指出哪些部分可以容纳反应前后的气体。'],
       check: ['密闭瓶内有 10 g 金属和 6 g 氧气，反应后氧气剩 2 g。氧化物有多重？', '若金属完全反应，参与反应的氧气有 4 g，氧化物有 14 g。把剩余氧气也计入，瓶内物质总质量仍是 16 g。'],
       lesson: ['chemistry-9a', 5, 1], animation: 'conservation',
+      labCue: '播放粒子重排，比较开始和结束时同类原子的个数。再查拉瓦锡的质量账本，把参与转移的气体也计入同一称量范围。',
       source: ['科学史研究所 · 1789 年《化学纲要》数字化原件', 'https://digital.sciencehistory.org/works/v979v4270'],
     },
     {
@@ -73,6 +75,7 @@ export const chemistryHistory = {
       photo: ['道尔顿《化学哲学新体系》中的原子符号图', '数一数每个组合中画了几个小圆。图中的符号有自己的时代背景，可以和今天的元素符号对照。'],
       check: ['保持碳的质量相同，$\\ce{CO}$ 和 $\\ce{CO2}$ 中的氧质量比是多少？', '$1:2$。一个 $\\ce{CO}$ 分子含一个氧原子，一个 $\\ce{CO2}$ 分子含两个氧原子。'],
       lesson: ['chemistry-9a', 3, 1], animation: 'atom',
+      labCue: '比较两种元素的核内质子数，把原子模型中的对象认清。再看道尔顿怎样用当时能测到的质量比推断原子之间的组合。',
       source: ['科学史研究所 · 道尔顿著作与原子图版', 'https://digital.sciencehistory.org/works/ff365590j'],
     },
     {
@@ -86,6 +89,7 @@ export const chemistryHistory = {
       photo: ['阿梅代奥·阿伏加德罗的历史肖像', '肖像提供人物线索；气体体积数据和模型能否一致，才是这里的证据。'],
       check: ['两只同样大的气球分别装等温等压的氦气和氧气，粒子数接近相同，质量也相同吗？', '质量不同。一个氦原子的质量和一个氧分子的质量不同，数目相近的两组粒子可以有不同总质量。'],
       lesson: ['chemistry-9a', 4, 3], animation: 'conservation',
+      labCue: '在水分解动画里分别数原子和分子，观察原子如何重新组合。读阿伏加德罗的故事时，把气体体积和分子数联系起来。',
       source: ['科学史研究所 · 阿伏加德罗的气体假说', 'https://www.sciencehistory.org/education/scientific-biographies/amedeo-avogadro/'],
     },
     {
@@ -112,6 +116,7 @@ export const chemistryHistory = {
       photo: ['门捷列夫 1904 年周期表的历史印刷图', '这是后来的版本。找一找性质相似的一组元素，看它们如何被安排在一起。'],
       check: ['碲的相对原子质量略大于碘，为何现代周期表把碲排在碘之前？', '碲的原子序数为 52，碘为 53。现代周期表以质子数递增为主线排序。'],
       lesson: ['chemistry-9a', 3, 3], animation: 'atom',
+      labCue: '在元素结构中交替选钠和氯，比较最外层电子。到早期周期表里，看看门捷列夫在电子结构获知之前怎样把性质相近的元素放在一起。',
       source: ['美国国家标准与技术研究院 · 莫斯利与元素周期表', 'https://www.nist.gov/news-events/news/2024/02/henry-moseley-and-periodic-table-elements'],
     },
     {
@@ -151,6 +156,7 @@ export const chemistryHistory = {
       photo: ['美国国会图书馆馆藏的卢瑟福历史照片', '这张人物像收藏在 Bain 新闻摄影档案中。实验判断依赖散射角度的记录，照片帮助我们识别历史人物。'],
       check: ['如果只报告“大部分粒子直行”，原子中间存在很小的核是否容易从这条信息推断出来？', '很难。少量明显偏转的粒子为集中在小范围内的正电荷提供了关键线索。'],
       lesson: ['chemistry-9a', 3, 2], animation: 'atom',
+      labCue: '在原子结构图中找原子核和电子层的位置。再看散射证据，思考一次罕见的大角度偏转给原子内部结构带来了什么线索。',
       source: ['曼彻斯特大学 · 从发现原子核到量子原子模型', 'https://www.manchester.ac.uk/about/news/celebrating-100-years-of-quantum-atom-discovery/'],
     },
     {

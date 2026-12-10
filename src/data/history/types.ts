@@ -20,6 +20,7 @@ export interface HistoryEvent {
   lesson: readonly [bookId: string, chapter: number, section: number]
   source: readonly [label: string, url: string]
   animation?: string
+  labCue?: string
   related?: readonly [subject: HistorySubject, eventId: string]
 }
 

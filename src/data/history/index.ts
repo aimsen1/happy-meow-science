@@ -1,6 +1,7 @@
 import { chemistryHistory } from './chemistry'
 import { physicsHistory } from './physics'
-import type { HistoryCollection, HistorySubject } from './types'
+import { historyInquiries } from './inquiries'
+import { historySubjects, type HistoryCollection, type HistorySubject } from './types'
 
 export const scienceHistories: Record<HistorySubject, HistoryCollection> = {
   chemistry: chemistryHistory, physics: physicsHistory,
@@ -26,4 +27,14 @@ export function historyForLesson(bookId: string, chapterNumber: number, sectionN
   return scienceHistories[subject].events
     .filter(({ lesson: [book, chapter, section] }) => book === bookId && chapter === chapterNumber && section === sectionNumber)
     .map(({ id, title }) => ({ id, title, path: historyEventPath(subject, id) }))
+}
+
+export function historyForExperiment(animationId: string) {
+  return historySubjects.flatMap(subject => scienceHistories[subject].events
+    .filter(event => event.animation === animationId)
+    .map(event => ({
+      event,
+      path: historyEventPath(subject, event.id),
+      inquiryPath: historyInquiries[event.id] ? historyInquiryPath(subject, event.id) : undefined,
+    })))
 }

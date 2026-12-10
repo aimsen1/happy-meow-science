@@ -1,0 +1,36 @@
+import type { animationTopics } from './animationTopics'
+
+type Guide = { summary: string; aliases?: readonly string[] }
+
+export const animationGuides: Record<keyof typeof animationTopics, Guide> = {
+  'cube-net': { summary: '折起六个面，追踪公共边和相对面。', aliases: ['折叠正方体', '正方体展开图'] },
+  'number-line': { summary: '移动数轴上的点，比较方向、距离和绝对值。' },
+  'area-product': { summary: '调整图形的边长，用四个面积块理解乘法公式。' },
+  'linear-graphs': { summary: '改变斜率和截距，观察两条直线如何相交。' },
+  'right-triangle': { summary: '改变锐角，读取对边、邻边与斜边的比值。' },
+  'frequency-lab': { summary: '掷出立体骰子，比较频率曲线与理论概率。', aliases: ['掷骰子', '骰子概率', '扔骰子'] },
+  parabola: { summary: '移动顶点并改变开口，比较顶点式和一般式。' },
+  pythagoras: { summary: '改变两条直角边，播放正方形面积割补。' },
+  'triangle-congruence-lab': { summary: '按不同已知条件构造三角形，检验图形是否唯一。' },
+  'circle-angle-lab': { summary: '沿圆移动角的顶点，观察同一条弧对应的两个角。' },
+  'inverse-proportion-lab': { summary: '移动曲线上的点，观察坐标变化与矩形面积。' },
+  'circuit-workbench': { summary: '自由接线并切换电路，读电流、电压和故障提示。', aliases: ['电路模拟器', '自由接线'] },
+  'optics-workbench': { summary: '移动透镜和光屏，切换反射、折射及透镜成像。', aliases: ['光路试验台', '光学实验台'] },
+  lens: { summary: '改变物距和焦距，追踪三条光线与像的位置。' },
+  circuit: { summary: '切换串联与并联，观察电流、灯泡亮度和仪表读数。' },
+  'motion-lab': { summary: '改变两段小车速度，用图像比较各段的快慢。' },
+  'sound-lab': { summary: '改变振动参数，比较音调、响度与波形。' },
+  'buoyancy-lab': { summary: '改变浸入程度或密度，比较浮力和物体重力。' },
+  'lever-lab': { summary: '移动砝码和施力点，使两侧的作用达到平衡。' },
+  'density-lab': { summary: '用模拟天平和量筒读数，计算固体或液体的密度。' },
+  'pressure-lab': { summary: '拖动探头，用压强计观察液体种类、深度和朝向的影响。' },
+  'melting-lab': { summary: '比较晶体和非晶体在加热时的温度与状态。' },
+  atom: { summary: '选择元素观察电子层，并演示钠与氯的电子转移。' },
+  conservation: { summary: '逐步播放水分子重排，清点反应前后的原子。' },
+  'indicator-lab': { summary: '用紫甘蓝指示剂观察不同溶液的颜色，比较酸碱性。' },
+  'chromatography-lab': { summary: '用模拟纸层析展开墨水，比较留下的色带。' },
+  'dilution-lab': { summary: '改变盐水用量和加水量，比较稀释前后的质量分数。' },
+  'gas-prep-lab': { summary: '根据反应与气体性质，搭配发生装置和收集方法。', aliases: ['制氧气模拟', '制二氧化碳模拟'] },
+  'solubility-lab': { summary: '改变温度和用水量，从曲线读取溶解与析晶结果。' },
+  'neutralization-lab': { summary: '逐步改变滴加量，观察酸碱中和时 pH 如何变化。' },
+}

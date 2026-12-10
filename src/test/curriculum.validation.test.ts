@@ -17,6 +17,7 @@ import { scienceHistories } from '../data/history'
 import { historyArchive } from '../data/history/exhibits'
 import { fullereneMass, jupiterObservations } from '../data/history/observations'
 import { animationTopics } from '../data/animationTopics'
+import { animationGuides } from '../data/animationGuides'
 import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
 import { chemistryLessonFigures } from '../components/chemistryFigures/LessonMaps'
@@ -245,6 +246,10 @@ describe('教材数据校验', () => {
       }
     }
   })
+  it('每项动画在实验目录中都有可操作的说明', () => {
+    expect(Object.keys(animationGuides)).toEqual(Object.keys(animationTopics))
+    expect(Object.values(animationGuides).every(guide => guide.summary.trim())).toBe(true)
+  })
   it('两科科学史的史料、来源、课时和互动链接均有效', () => {
     const ids = new Set<string>()
     const files = new Set<string>()
@@ -259,7 +264,10 @@ describe('教材数据校验', () => {
         const book = books.find(book=>book.id===bookId && book.subject===subject)
         const section = book?.chapters.find(chapter=>chapter.number===chapterNumber)?.sections[sectionNumber-1]
         expect(section,event.id).toBeDefined()
-        if (event.animation) expect(Object.hasOwn(animationTopics,event.animation),event.id).toBe(true)
+        if (event.animation) {
+          expect(Object.hasOwn(animationTopics, event.animation), event.id).toBe(true)
+          expect(event.labCue?.trim(), event.id).toBeTruthy()
+        }
         if (event.related) expect(scienceHistories[event.related[0]].events.some(item=>item.id===event.related?.[1]),event.id).toBe(true)
         const views = historyArchive(event)
         expect(new Set(views.map(view => view.label)).size, event.id).toBe(views.length)

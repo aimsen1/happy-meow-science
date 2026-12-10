@@ -1,5 +1,6 @@
 import { registry, type AnimationId } from '../components/animations/registry'
 import { animationTopics } from '../data/animationTopics'
+import { animationGuides } from '../data/animationGuides'
 import { chemistryResourcePath, chemistryResources } from '../data/chemistry/resourceLinks'
 import { substances } from '../data/chemistry/substances'
 import { historyEventPath, historyInquiryPath, historyPath, scienceHistories } from '../data/history'
@@ -24,13 +25,6 @@ interface SearchEntry extends SearchHit {
 }
 
 const subjectName = (id: SubjectId) => subjects.find(subject => subject.id === id)!.name
-const animationAliases: Partial<Record<AnimationId, string[]>> = {
-  'cube-net': ['折叠正方体', '正方体展开图'],
-  'frequency-lab': ['掷骰子', '骰子概率', '扔骰子'],
-  'circuit-workbench': ['电路模拟器', '自由接线'],
-  'optics-workbench': ['光路试验台', '光学实验台'],
-  'gas-prep-lab': ['制氧气模拟', '制二氧化碳模拟'],
-}
 const entries: SearchEntry[] = [
   ...historySubjects.flatMap(subject => {
     const collection = scienceHistories[subject]
@@ -61,8 +55,8 @@ const entries: SearchEntry[] = [
   ...(Object.keys(animationTopics) as AnimationId[]).map(id => ({
     title: animationTopics[id], path: '/animations/' + id,
     label: subjectName(registry[id].subject) + ' · 互动实验',
-    terms: [subjectName(registry[id].subject), '互动动画'],
-    aliases: animationAliases[id],
+    terms: [subjectName(registry[id].subject), '互动动画', animationGuides[id].summary],
+    aliases: [...(animationGuides[id].aliases ?? [])],
   })),
   ...chemistryResources.map(([id, title, description]) => ({
     title, path: chemistryResourcePath(id), label: '化学 · 学习工具',

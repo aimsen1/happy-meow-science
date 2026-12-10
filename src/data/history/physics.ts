@@ -34,6 +34,7 @@ export const physicsHistory = {
       photo: ['《Mechanics Magazine》1824 年刊载的阿基米德杠杆图', '后世版画用地球和长杆表现杠杆设想。找出画家给支点、动力与阻力安排的位置。'],
       check: ['只给 10 N 和 20 N，能决定杠杆一定向哪一侧转吗？', '还要知道两力的作用线到支点的距离，以及它们使杠杆转动的方向。'],
       lesson: ['physics-8b', 12, 1], animation: 'lever-lab',
+      labCue: '固定左侧阻力臂，改变右侧动力臂和下压力，找两组不同的平衡读数。再把每组的力和力臂相乘，核对两侧是否相等。',
       source: ['珀尔修斯数字图书馆 · 希思编译的《论平面图形的平衡》', 'https://catalog.perseus.org/catalog/urn:cts:greekLit:tlg0552.tlg005.opp-eng1'],
     },
     {
@@ -47,6 +48,7 @@ export const physicsHistory = {
       photo: ['伽利略博物馆展出的早期望远镜实物', '注意两支镜筒的长短和端部。镜筒保持物镜与目镜的相对位置。'],
       check: ['只看一次记录，能确定木星旁的光点绕木星运行吗？', '一次记录只能给出当时的位置。连续比较位置、检查这种变化能否被同一轨道解释，证据才会更充分。'],
       lesson: ['physics-8a', 5, 5], animation: 'optics-workbench',
+      labCue: '在透镜成像里切换凸透镜和凹透镜，跟踪光经过单片透镜后的方向。再从馆藏图了解望远镜如何把两种透镜装在同一镜筒内。',
       source: ['伽利略博物馆 · 伽利略望远镜馆藏', 'https://catalogue.museogalileo.it/object/GalileosTelescope.html'],
     },
     {
@@ -60,6 +62,7 @@ export const physicsHistory = {
       photo: ['伽利略博物馆馆藏的 19 世纪斜面运动演示模型', '这是后人为演示运动规律制作的装置。研究原理可以追溯到伽利略的著作。'],
       check: ['从静止出发，第一秒累计路程是 2 cm，理想模型中第二秒内单独走过多少？', '到第二秒末的总路程是 $2\\times 2^2=8\\ \\mathrm{cm}$，扣除第一秒的 2 cm，第二秒内走过 6 cm。'],
       lesson: ['physics-8a', 1, 4], animation: 'motion-lab',
+      labCue: '设置前后两段的不同小车速度，比较等长时间内的路程变化。到斜面证据练习中，再用每一拍的位置研究从静止逐渐加速的运动。',
       source: ['伽利略博物馆 · 斜面、时间与距离的演示模型', 'https://catalogue.museogalileo.it/object/ModelInclinedPlane.html'],
     },
     {
@@ -73,6 +76,7 @@ export const physicsHistory = {
       photo: ['托里拆利的历史肖像', '肖像记录的是人物。馆藏资料可进一步看到同类仪器以及液柱怎样用于读数。'],
       check: ['若只改变管的截面积，液体密度和外界气压不变，理想模型中的液柱高度会变吗？', '理想情况下高度由 $p$、$\\rho$ 和 $g$ 决定。忽略毛细效应时，截面积不进入这个关系。'],
       lesson: ['physics-8b', 9, 3], animation: 'pressure-lab',
+      labCue: '保持槽内液体不变，比较探头在两个深度的压强。气压计用到同一个液柱关系，从液柱高度反推外部大气压。',
       source: ['伽利略博物馆 · 托里拆利的气压实验与藏品', 'https://catalogue.museogalileo.it/multimedia/TorricellisBarometricExperimentBis.html'],
     },
     {
@@ -86,6 +90,7 @@ export const physicsHistory = {
       photo: ['牛顿通信里有关双棱镜实验的原始图示', '沿图寻找光束经过的狭缝和两处棱镜。第二处让牛顿可以检验单独选出的一段光。'],
       check: ['让光谱里窄窄一段红光单独通过棱镜，预期能看到怎样的结果？', '它会折射，颜色仍集中在原来的红光范围。把整束白光送入时，才有完整的色散对照。'],
       lesson: ['physics-8a', 4, 5], animation: 'optics-workbench',
+      labCue: '在介质界面折射中改变入射角，观察光线过界面后的方向。在牛顿的记录里，再看他用第二个棱镜比较不同颜色的折射。',
       source: ['美国国会图书馆 · 牛顿棱镜实验图及原文', 'https://lccn.loc.gov/92518608'],
     },
     {
@@ -99,6 +104,7 @@ export const physicsHistory = {
       photo: ['1687 年《自然哲学的数学原理》的扉页', '留意题名里的“数学原理”。它把运动的描述、推导与可比较的天文观测放进同一套论证。'],
       check: ['一个物体正做匀速直线运动，接着所受合力仍为零。它会慢慢停下来吗？', '它会保持原来的速度和方向。日常滑行物体减速通常与阻力有关。'],
       lesson: ['physics-8b', 8, 1], animation: 'motion-lab',
+      labCue: '让前后两段小车速度相同，观察直线路程图的斜率。读牛顿的故事时，再想一想物体绕圈且速度大小保持不变，速度的方向怎样变化。',
       source: ['剑桥大学图书馆 · 牛顿《原理》数字化馆藏', 'https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001/1'],
     },
     {
@@ -112,6 +118,7 @@ export const physicsHistory = {
       photo: ['意大利科莫伏打纪念馆展出的伏打电堆', '观察装置为什么叫“堆”。多组结构按同一方向叠放，是比较电压怎样累加的线索。'],
       check: ['断开电路开关后电流表读数变为零，电池两端还可能有电压吗？', '可以。电压源的两端可以维持电势差，持续电流还需要外电路闭合。'],
       lesson: ['physics-9', 16, 1], animation: 'circuit-workbench',
+      labCue: '载入串联示例，分别读开关断开和闭合时的电压和电流。再读伏打怎样用电堆提供推动电荷持续移动的条件。',
       related: ['chemistry', 'battery'],
       source: ['英国皇家学会档案 · 伏打 1800 年报告电堆的原信', 'https://catalogues.royalsociety.org/calmview/Record.aspx?id=L%26P%2F11%2F137&src=CalmView.Catalog'],
     },
