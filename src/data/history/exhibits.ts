@@ -1,0 +1,162 @@
+import type { LessonPhoto, PhotoAnnotation } from '../../types/curriculum'
+import { historyPhoto } from './photos'
+import type { HistoryEvent } from './types'
+
+interface ArchiveView {
+  label: string
+  photo?: LessonPhoto
+  points?: readonly PhotoAnnotation[]
+}
+
+const exhibits: Partial<Record<string, readonly ArchiveView[]>> = {
+  lavoisier: [
+    {
+      label: '称量用的天平',
+      photo: {
+        file: 'history/lavoisier-balance.webp', width: 1360, height: 1259,
+        alt: '拉瓦锡著作中绘有天平横梁和秤盘的图版',
+        caption: '1789 年《化学基础论》的天平图版，由玛丽-安娜·保尔兹·拉瓦锡制图。找一找横梁与秤盘的位置。',
+        author: 'Marie-Anne Paulze Lavoisier', license: '公有领域',
+        source: "https://commons.wikimedia.org/wiki/File:Lavoisier's_balance_for_weighing.jpg",
+      },
+      points: [
+        { x: 30, y: 24, label: '横梁', description: '看左上方的弧形框和横梁。两端受到的作用改变时，横梁会绕支点偏转，可用标准砝码作比较。' },
+        { x: 22, y: 68, label: '秤盘', description: '顺着左侧的吊链向下找到秤盘。称量反应前后的整套装置时，容器和里面的气体也要记进同一份账。' },
+      ],
+    },
+    { label: '反应装置图版' },
+  ],
+  dalton: [
+    {
+      label: '道尔顿的符号表',
+      points: [
+        { x: 43, y: 12, label: '原子记号', description: '图上部的小圆用点、线条或字母区分不同原子。先比较圆内的标记，再看它们如何组合。' },
+        { x: 49, y: 50, label: '组合记号', description: '图下部把若干圆画在一起，表示道尔顿推测的原子组合。部分组合后来有了修正，例如水现在写作 H₂O。' },
+      ],
+    },
+  ],
+  mendeleev: [
+    {
+      label: '1869 年的表',
+      photo: {
+        file: 'history/mendeleev-first.webp', width: 948, height: 1280,
+        alt: '门捷列夫 1869 年元素表印刷页，其中标有问号及质量数值',
+        caption: '美国国会图书馆收藏的 1869 年早期元素表印刷页。观察问号和估计数值，再对照 1904 年版。',
+        author: 'Dmitri Mendeleev；美国国会图书馆', license: '公有领域',
+        source: 'https://commons.wikimedia.org/wiki/File:First_periodic_table_of_chemical_elements_demonstrating_the_periodic_law_LCCN92517587.jpg',
+      },
+      points: [
+        { x: 25, y: 46, label: '锂、钠、钾', description: '表中 Li、Na、K 排在同一横行。沿这一行看，数值变大，性质相近的元素被放在一起。今天的周期表则把它们放在同一纵列。' },
+        { x: 46, y: 56, label: '元素留下的位置', description: '早期表的问号有些带估计数值，例如钙下方的「? = 45」。这种可用新发现检验的预测，比只给已知元素分类多走了一步。' },
+      ],
+    },
+    { label: '1904 年的表' },
+  ],
+  fullerene: [
+    {
+      label: 'C₆₀ 分子模型',
+      photo: {
+        file: 'history/fullerene-model.webp', width: 1360, height: 907,
+        alt: '伦敦大学学院用黑色小球和连杆搭成的球笼状 C₆₀ 分子模型',
+        caption: '伦敦大学学院化学系的 C₆₀ 分子模型照片。用小球表示原子，用连杆表示原子间的连接。',
+        author: 'UCL Mathematical and Physical Sciences', license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+        source: 'https://commons.wikimedia.org/wiki/File:Molecular_Model_of_C60,_Buckminsterfullerene_-_UCL_Chemistry.jpg',
+      },
+      points: [
+        { x: 36, y: 21, label: '一个碳原子', description: '球笼上的每个黑色小球代表一个碳原子。顺着连杆观察，一个顶点和三个邻近顶点相连。' },
+        { x: 54, y: 43, label: '弯曲的球笼', description: '沿球面追踪连杆，模型上有五边形与六边形。一个分子有 12 个五边形和 20 个六边形，这种排布让表面可以闭合起来。' },
+      ],
+    },
+    {
+      label: 'C₆₀ 实物粉末',
+      photo: {
+        file: 'history/fullerene-powder.webp', width: 640, height: 480,
+        alt: '容器旁纸面上的深色 C₆₀ 固体粉末',
+        caption: '实物照片里是一小堆 C₆₀ 粉末，其中包含大量分子。用肉眼能观察样品的颜色与形态。',
+        author: 'LIU Chao @P. R. China', license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+        source: 'https://commons.wikimedia.org/wiki/File:C60_powder.jpg',
+      },
+    },
+    { label: '对照石墨样品' },
+  ],
+  galileo: [
+    {
+      label: '1610 年观测记录',
+      photo: {
+        file: 'history/galileo-record.webp', width: 869, height: 1280,
+        alt: '伽利略的《星际信使》印刷页，数行圆圈两侧的星号位置不同',
+        caption: '1610 年《星际信使》印刷页，俄克拉何马大学图书馆藏。比较圆圈两边的星号在不同记录里的位置。',
+        author: 'Galileo Galilei；俄克拉何马大学图书馆', license: '公有领域',
+        source: 'https://commons.wikimedia.org/wiki/File:Medicean_Stars.png',
+      },
+      points: [
+        { x: 39, y: 13, label: '木星与光点', description: '第一行小圆圈表示木星，两旁用星号记附近的光点。先把木星当作比较位置的参照。' },
+        { x: 64, y: 57, label: '另一条观测记录', description: '比较第三行与第一行，留意圆圈左右两侧的光点数和距离怎样变化。跨时段的记录提供了光点绕木星运动的线索。' },
+      ],
+    },
+    { label: '馆藏望远镜' },
+  ],
+  torricelli: [
+    {
+      label: '早期气压实验图',
+      photo: {
+        file: 'history/torricelli-print.webp', width: 1031, height: 1280,
+        alt: '托里拆利书信后世印本，左边绘有伸进同一液槽的两支细管',
+        caption: '美国国会图书馆收藏的托里拆利书信后世印本图版，约 1715 年。图中两支管顶部的形状不同。',
+        author: 'Evangelista Torricelli；美国国会图书馆', license: '公有领域',
+        source: 'https://commons.wikimedia.org/wiki/File:Tubes_containing_mercury_with_vacuum_at_top_showing_development_of_first_barometer_capable_of_measuring_atmospheric_pressure,_includes_page_of_text_LCCN2006690480.jpg',
+      },
+      points: [
+        { x: 27, y: 44, label: '等高的液柱', description: '看图中 A 和 B 附近的横线。管顶形状不同，液柱高度相同，支持液柱高度取决于槽面受到的外界气压。' },
+        { x: 44, y: 74, label: '与空气接触的液槽', description: '两根管伸进同一个液槽，外界空气压在液槽表面。液柱产生的压强随高度改变，可用高度反推当时的大气压。' },
+      ],
+    },
+    {
+      label: '早期馆藏气压计',
+      photo: {
+        file: 'history/torricelli-barometer.webp', width: 578, height: 1280,
+        alt: '大都会艺术博物馆收藏的英国托里拆利式气压计',
+        caption: '约 1700 至 1710 年制的英国气压计，现存玻璃管为后来更换。查看顶部刻度，再对照图版中读液柱高度的方法。',
+        author: '大都会艺术博物馆，藏品 64.101.880', license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        source: 'https://commons.wikimedia.org/wiki/File:British_Torricellian_barometer_with_floral_marquetry_(Met_64.101.880).jpg',
+      },
+    },
+    { label: '托里拆利肖像' },
+  ],
+  faraday: [
+    {
+      label: '铁环与线圈',
+      points: [
+        { x: 26, y: 38, label: '左侧绕组', description: '环的一侧绕有导线。接通或断开电源时，电流变化会使铁环中的磁场发生变化。' },
+        { x: 77, y: 64, label: '另一侧绕组', description: '另一组线圈可接到检流计。通过同一铁环的磁场发生变化时，检流计会短暂偏转。观察重点是变化的时刻。' },
+      ],
+    },
+  ],
+  wu: [
+    { label: '吴健雄档案照' },
+    {
+      label: '低温装置档案照',
+      photo: {
+        file: 'history/wu-apparatus.webp', width: 841, height: 1192,
+        alt: '1957 年美国国家标准局报告中研究人员装配低温实验装置的照片',
+        caption: '1957 年美国国家标准局年报里的装置照片。合作团队用低温和磁场让许多原子核取向一致，再比较不同方向的测量结果。',
+        author: '美国国家标准局 1957 年年报；摄影者未署名', license: '公有领域',
+        source: 'https://commons.wikimedia.org/wiki/File:Wu_experiment_at_Bureau_of_Standards.jpg',
+      },
+      points: [
+        { x: 52, y: 35, label: '实验管柱', description: '照片中的竖直管柱用于容纳样品和测量部件。研究者比较电子向不同方向发射的次数，检验过程是否与镜像相同。' },
+        { x: 52, y: 72, label: '保温外罩', description: '团队给装置加上隔热外罩，以保持实验所需的低温。控制温度使多次测量的条件可比较。' },
+      ],
+    },
+  ],
+}
+
+export function historyArchive(event: HistoryEvent) {
+  return (exhibits[event.id] ?? [{ label: '史料原图' }]).map(view => ({
+    ...view,
+    photo: view.photo ?? historyPhoto(event),
+  }))
+}

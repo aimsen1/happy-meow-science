@@ -104,6 +104,9 @@
 .history-argument { display: grid; gap: .85rem; }
 .history-argument h3 { margin-bottom: .25rem; font-weight: 750; font-size: 1rem; }
 .history-argument p { line-height: 1.85; }
+.history-archive-views { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.history-archive-views button { min-height: 2.35rem; padding: .3rem .6rem; font-size: .82rem; }
+.history-archive-views [aria-pressed="true"] { color: var(--brand); background: var(--tint); border-color: var(--brand); }
 .history-photo .photo-figure { margin: 0; }
 .history-photo .photo-open img { max-height: 20rem; object-fit: contain; }
 .history-story > .guided-example { margin-top: 1.15rem; }

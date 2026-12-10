@@ -1,0 +1,38 @@
+.photo-reading-frame {
+  --photo-height: 26rem;
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--photo-height) * var(--photo-ratio));
+  margin-inline: auto;
+}
+.history-photo .photo-reading-frame { --photo-height: 20rem; }
+.photo-figure.photo-expanded .photo-reading-frame { --photo-height: 58dvh; }
+.photo-figure .photo-reading-frame img { max-height: none; }
+.photo-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #163853;
+  color: #fff;
+  box-shadow: 0 0 0 1px #203c50, 0 2px 5px #0007;
+  font-size: .83rem;
+  font-weight: 750;
+}
+.photo-marker:hover, .photo-marker[aria-pressed="true"] { background: #81500f; z-index: 1; }
+.photo-marker:focus-visible { outline: 3px solid #f7bf56; outline-offset: 2px; z-index: 2; }
+.photo-reading-note {
+  padding: .55rem .8rem;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: .87rem;
+  line-height: 1.6;
+}
+.photo-reading-note strong { color: var(--brand); }
+@media (max-width: 640px) {
+  .history-photo .photo-reading-frame { --photo-height: 17rem; }
+}

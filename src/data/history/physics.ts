@@ -58,7 +58,7 @@ export const physicsHistory = {
         '课上算平均速度时，必须用所选一段的路程除以该段所用时间。研究斜面运动还要分别讨论坡度、摩擦、释放位置与计时误差，先让每次实验的起点和测量口径相同。',
       ],
       photo: ['伽利略博物馆馆藏的 19 世纪斜面运动演示模型', '这是后人为演示运动规律制作的装置。研究原理可以追溯到伽利略的著作。'],
-      check: ['从静止出发，第一秒累计路程是 2 cm，理想模型中第二秒内单独走过多少？', '到第二秒末的总路程是 $2\times 2^2=8\ \mathrm{cm}$，扣除第一秒的 2 cm，第二秒内走过 6 cm。'],
+      check: ['从静止出发，第一秒累计路程是 2 cm，理想模型中第二秒内单独走过多少？', '到第二秒末的总路程是 $2\\times 2^2=8\\ \\mathrm{cm}$，扣除第一秒的 2 cm，第二秒内走过 6 cm。'],
       lesson: ['physics-8a', 1, 4], animation: 'motion-lab',
       source: ['伽利略博物馆 · 斜面、时间与距离的演示模型', 'https://catalogue.museogalileo.it/object/ModelInclinedPlane.html'],
     },

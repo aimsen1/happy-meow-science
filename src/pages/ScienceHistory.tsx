@@ -3,10 +3,9 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, FlaskConical } fr
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { FormulaText } from '../components/FormulaText'
 import { HistoryInquiryPanel } from '../components/HistoryInquiryPanel'
-import { PhotoFigure } from '../components/PhotoFigure'
+import { HistoryArchive } from '../components/HistoryArchive'
 import { books } from '../data/books'
 import { historyEventPath, historyPath, scienceHistories } from '../data/history'
-import { historyPhoto } from '../data/history/photos'
 import { historyInquiries } from '../data/history/inquiries'
 import { historyTrails } from '../data/history/trails'
 import { useStudy } from '../hooks/useStudy'
@@ -219,7 +218,7 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
                 <p><FormulaText>{paragraph}</FormulaText></p>
               </section>)}
             </div>
-            <div className="history-photo"><PhotoFigure photo={historyPhoto(event)} label="史料"/></div>
+            <HistoryArchive event={event}/>
           </div>
           {inquiry && <HistoryInquiryPanel inquiry={inquiry} storyId={event.id} passedTasks={history.passedTasks} onPass={passTask}/>}
           <details className="guided-example">

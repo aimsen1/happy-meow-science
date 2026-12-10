@@ -62,6 +62,14 @@ export type DiagramMark =
   | { type: 'circle'; x: number; y: number; r: number; tone?: 'accent' | 'second' | 'dash' | 'fill' | 'shade' | 'open' | 'dot' }
   | { type: 'text'; x: number; y: number; label: string }
 
+export interface PhotoAnnotation {
+  /** Coordinates measured as percentages from the image's top left. */
+  x: number
+  y: number
+  label: string
+  description: string
+}
+
 export interface LessonPhoto {
   file: string
   width: number

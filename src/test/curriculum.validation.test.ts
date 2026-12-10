@@ -14,7 +14,7 @@ import { historyTrails } from '../data/history/trails'
 import { historySubjects } from '../data/history/types'
 import { gw150914 } from '../data/history/gw150914'
 import { scienceHistories } from '../data/history'
-import { historyPhoto } from '../data/history/photos'
+import { historyArchive } from '../data/history/exhibits'
 import { animationTopics } from '../data/animationTopics'
 import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
@@ -260,15 +260,22 @@ describe('教材数据校验', () => {
         expect(section,event.id).toBeDefined()
         if (event.animation) expect(Object.hasOwn(animationTopics,event.animation),event.id).toBe(true)
         if (event.related) expect(scienceHistories[event.related[0]].events.some(item=>item.id===event.related?.[1]),event.id).toBe(true)
-        const photo = historyPhoto(event)
-        expect(existsSync(join('public',photo.file)),photo.file).toBe(true)
-        expect(files.has(photo.file),photo.file).toBe(false)
-        files.add(photo.file)
-        expect(photo.width).toBeGreaterThan(0)
-        expect(photo.height).toBeGreaterThan(0)
-        expect(photo.author).toBeTruthy()
-        expect(photo.license).toBeTruthy()
-        expect(photo.source).toMatch(/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/)
+        const views = historyArchive(event)
+        expect(new Set(views.map(view => view.label)).size, event.id).toBe(views.length)
+        for (const { photo, points = [] } of views) {
+          expect(existsSync(join('public', photo.file)), photo.file).toBe(true)
+          expect(files.has(photo.file), photo.file).toBe(false)
+          files.add(photo.file)
+          expect(photo.width * photo.height).toBeGreaterThan(0)
+          expect(photo.alt && photo.caption && photo.author && photo.license).toBeTruthy()
+          expect(photo.source).toMatch(/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/)
+          if (photo.license.startsWith('CC')) expect(photo.licenseUrl).toMatch(/^https:\/\/creativecommons\.org\//)
+          expect(new Set(points.map(point => point.label)).size, photo.file).toBe(points.length)
+          for (const point of points) {
+            expect(point.label && point.description, photo.file).toBeTruthy()
+            expect([point.x, point.y].every(value => value > 0 && value < 100), photo.file).toBe(true)
+          }
+        }
         expect(event.source[1]).toMatch(/^https:\/\//)
         for (const paragraph of [event.title, event.question, ...event.story, ...event.check]) {
           for (const [,formula] of paragraph.matchAll(/\$([^$]+)\$/g)) {
@@ -277,6 +284,7 @@ describe('教材数据校验', () => {
         }
       }
     }
+    expect(files.size).toBeGreaterThanOrEqual(38)
   })
   it('科学史证据练习有作品归属、可读数据及可核对的选项', () => {
     for (const science of Object.values(scienceHistories)) {
@@ -330,6 +338,8 @@ describe('教材数据校验', () => {
     const pressure = scienceHistories.physics.events.find(event=>event.id==='torricelli')
     expect(matter?.story.join(' ')).toContain('\\ce{2H2 + O2 -> 2H2O}')
     expect(pressure?.story.join(' ')).toContain('p\\approx\\rho gh')
+    const incline = scienceHistories.physics.events.find(event=>event.id==='incline')
+    expect(incline?.check[1]).toContain('2\\times 2^2=8\\ \\mathrm{cm}')
   })
   it('化学 42 个课时都配有五项精讲、实物照片、至少两张不同图和一道自检', () => {
     const sections = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))
