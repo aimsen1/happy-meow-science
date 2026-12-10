@@ -20,6 +20,22 @@ beforeAll(() => {
 })
 
 describe('章节学习与分层习题', () => {
+  it('全册拓展例子可展开，进阶应用题可按标签查找', () => {
+    mount('/subject/math/book/math-7a/chapter/ch-4?section=s-4')
+    expect(screen.getByRole('heading',{name:'先算外表面再按需加余量'})).toBeVisible()
+    const summary = screen.getByText('看具体例子')
+    expect(summary.closest('details')).not.toHaveAttribute('open')
+    fireEvent.click(summary)
+    expect(summary.closest('details')).toHaveTextContent('至少 116 cm²')
+    tab('分层习题')
+    fireEvent.change(screen.getByLabelText('搜本组题目'),{target:{value:'进阶应用'}})
+    expect(cards()).toHaveLength(1)
+    const card = within(cards()[0])
+    expect(card.getByRole('table',{name:/顶部敞开/})).toBeVisible()
+    fireEvent.click(card.getByRole('button',{name:'查看答案与解析'}))
+    expect(card.getAllByText(/160 cm²/).length).toBeGreaterThan(0)
+  })
+
   it('重点课时的例题图可放大，并直达隐藏解析的变式练习', () => {
     mount('/subject/chemistry/book/chemistry-9b/chapter/ch-9?section=s-2')
     const example = within(screen.getByRole('heading',{name:'跟做图解例题'}).closest('section')!)
@@ -64,8 +80,8 @@ describe('章节学习与分层习题', () => {
   it('数学直方图按组界相接绘制，数据可展开，深链打开图表筛选', () => {
     mount('/subject/math/book/math-7b/chapter/ch-10?section=s-2&tab=practice&view=visual')
     expect(screen.getByLabelText('只看图表题')).toBeChecked()
-    expect(cards()).toHaveLength(1)
-    const chart = within(cards()[0])
+    expect(cards()).toHaveLength(2)
+    const chart = within(cards().find(card=>card.querySelector('svg[aria-label*="跳绳测试"]'))!)
     const bars = chart.getByRole('img',{name:/跳绳测试/}).querySelectorAll('rect')
     expect(bars).toHaveLength(4)
     expect(Number(bars[0].getAttribute('x'))+Number(bars[0].getAttribute('width'))).toBe(Number(bars[1].getAttribute('x')))
@@ -138,7 +154,7 @@ describe('章节学习与分层习题', () => {
   })
   it('难度与重点取交集，清除空筛选可恢复', () => {
     mount(practice)
-    expect(cards()).toHaveLength(8)
+    expect(cards()).toHaveLength(9)
     fireEvent.change(screen.getByLabelText('难度'), {target:{value:'easy'}})
     expect(cards()).toHaveLength(2)
     fireEvent.click(screen.getByLabelText('只看重点习题'))

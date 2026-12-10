@@ -1,6 +1,7 @@
 import type { SectionFigure } from '../../types/curriculum'
+import { funExpansion, historyExpansion } from './exploreExpansion'
 
-interface Article {
+export interface Article {
   title: string
   year?: string
   figure: SectionFigure
@@ -10,6 +11,7 @@ interface Article {
   answer: string
   lesson: [book: 'chemistry-9a' | 'chemistry-9b', chapter: number, section: number, label: string]
   experiment?: 'indicator-lab' | 'chromatography-lab' | 'dilution-lab' | 'conservation'
+    | 'solubility-lab' | 'neutralization-lab' | 'atom' | 'gas-prep-lab'
   source?: { label: string; url: string }
 }
 
@@ -83,6 +85,7 @@ export const chemistryExplore = {
         lesson:['chemistry-9a',5,1,'质量守恒定律'],
         experiment:'conservation',
       },
+      ...funExpansion,
     ],
   },
   history: {
@@ -103,6 +106,8 @@ export const chemistryExplore = {
         lesson:['chemistry-9a',5,1,'质量守恒定律'],
         source:{label:'科学史研究所 · 拉瓦锡',url:'https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/'},
       },
+      historyExpansion.dalton,
+      historyExpansion.avogadro,
       {
         title:'门捷列夫留下的空位',
         year:'1869 年',
@@ -145,6 +150,8 @@ export const chemistryExplore = {
         lesson:['chemistry-9a',1,2,'化学实验与证据'],
         source:{label:'诺贝尔奖官网 · 屠呦呦自述',url:'https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/'},
       },
+      historyExpansion.fullerene,
+      historyExpansion.lithium,
     ],
   },
 } satisfies Record<string, Module>

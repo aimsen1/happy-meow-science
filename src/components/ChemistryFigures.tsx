@@ -5,6 +5,7 @@ import { materialChemistryFigures } from './chemistryFigures/Materials'
 import { solutionChemistryFigures } from './chemistryFigures/Solutions'
 import { lifeChemistryFigures } from './chemistryFigures/Life'
 import { conceptVisualFigures } from './chemistryFigures/ConceptVisuals'
+import { exploreFigures } from './chemistryFigures/Explore'
 
 const label = (x: number, y: number, text: string) => <text x={x} y={y}>{text}</text>
 const line = (d: string, className?: string) => <path d={d} className={className}/>
@@ -34,6 +35,7 @@ export const chemistryFigures: Record<string, ReactNode> = {
   ...solutionChemistryFigures,
   ...lifeChemistryFigures,
   ...conceptVisualFigures,
+  ...exploreFigures,
   changes: <>{steps('变化前','比较物质','变化后')}{label(191,139,'状态或形状改变？是否有新物质？')}</>,
   evidence: <>{steps('提出问题','对照实验','记录现象','证据解释')}{label(192,144,'每次只改变要检验的条件')}</>,
   'lab-tools': <>{rect(160,25,70,130)}

@@ -178,6 +178,9 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
             <ol>{corePoints.map(point=><li key={point.title}>
               <h4><FormulaText>{point.title}</FormulaText></h4>
               <p><FormulaText>{point.explanation}</FormulaText></p>
+              {point.details?.map(example => <details className="concept-more" key={example}>
+                <summary>看具体例子</summary><p><FormulaText>{example}</FormulaText></p>
+              </details>)}
             </li>)}</ol>
           </section>
           {section.workedExample && <GuidedExample example={section.workedExample} showSteps

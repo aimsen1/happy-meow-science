@@ -17,6 +17,19 @@ beforeAll(() => {
 })
 
 describe('分册、章节与搜索', () => {
+  it('化学拓展目录可定位新增文章并打开对应的互动实验', async () => {
+    open('/subject/chemistry/explore/fun')
+    const title = '同样冷下来，哪杯会析出更多晶体？'
+    fireEvent.click(screen.getByRole('button',{name:title}))
+    const heading = screen.getByRole('heading',{name:title})
+    expect(heading).toHaveFocus()
+    const article = heading.closest('article')!
+    const link = article.querySelector('a[href$="/animations/solubility-lab"]')!
+    expect(link).toBeInTheDocument()
+    fireEvent.click(link)
+    expect(await screen.findByRole('heading',{name:'溶解度曲线与析晶实验台'})).toBeVisible()
+  })
+
   it('能搜到化学易混概念，查看两边例子并独立展开判断过程', () => {
     const route = '/subject/chemistry/book/chemistry-9b/chapter/ch-9?section=s-2'
     expect(searchCatalog('溶解度曲线的下方与上方').map(row => row.path)).toContain(route)
