@@ -6,6 +6,7 @@ import { TextbookReader } from '../components/TextbookReader'
 import { books } from '../data/books'
 import { bookPath, catalog, chapterPath, searchCatalog } from '../lib/catalog'
 import { readStudy } from '../lib/study'
+import { searchSite } from '../lib/siteSearch'
 
 function open(path: string) {
   return render(<MemoryRouter initialEntries={[path]} future={{ v7_startTransition:true, v7_relativeSplatPath:true }}><App/></MemoryRouter>)
@@ -93,6 +94,27 @@ describe('分册、章节与搜索', () => {
   it('按章节、概念、易错点和跨字段关键词搜索', () => {
     for (const term of ['二次函数','绝对值','虚像能用光屏','数学 九年级上册 顶点']) expect(searchCatalog(term).length).toBeGreaterThan(0)
     expect(searchCatalog('   ')).toEqual([])
+  })
+  it('全站搜索能找到历史人物、实验别名、化学式和物理单位', () => {
+    expect(searchSite('吴健雄')[0].path).toBe('/subject/physics/history?event=wu')
+    expect(searchSite('掷骰子')[0].path).toBe('/animations/frequency-lab')
+    expect(searchSite('ＣＯ₂')[0]).toMatchObject({ title:'二氧化碳', label:expect.stringContaining('常见物质') })
+    expect(searchSite('kWh').find(row=>row.path.includes('mode=units'))).toBeDefined()
+    expect(searchSite('化学 元素周期表').find(row=>row.path.endsWith('/periodic'))).toBeDefined()
+    expect(searchSite('　')).toEqual([])
+  })
+  it('可用键盘从全站搜索进入科学史和实验', async () => {
+    open('/')
+    const search = screen.getByRole('searchbox')
+    fireEvent.change(search,{target:{value:'吴健雄'}})
+    const first = screen.getByRole('link',{name:/吴健雄团队查验微观世界的镜像/})
+    fireEvent.keyDown(search,{key:'ArrowDown'})
+    expect(first).toHaveFocus()
+    fireEvent.click(first)
+    expect(screen.getByRole('heading',{name:'吴健雄团队查验微观世界的镜像'})).toBeVisible()
+    fireEvent.change(search,{target:{value:'掷骰子'}})
+    fireEvent.keyDown(search,{key:'Enter'})
+    expect(await screen.findByRole('heading',{name:'掷骰与频率波动'})).toBeVisible()
   })
   it('打开搜索结果，记录最近学习并保存本节完成状态', () => {
     open('/')

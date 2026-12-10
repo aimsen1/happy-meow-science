@@ -21,19 +21,19 @@ export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => ch
   return { book, chapter, section, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }
 })))
 
-function normalize(text: string) {
+export function normalizeSearch(text: string) {
   return text.normalize('NFKC').toLowerCase().replaceAll('图像', '图象')
 }
 export function searchCatalog(query: string) {
-  const terms = normalize(query).trim().split(/\s+/).filter(Boolean)
+  const terms = normalizeSearch(query).trim().split(/\s+/).filter(Boolean)
   if (!terms.length) return []
-  return catalog.filter(row => terms.every(term => normalize(row.content).includes(term)))
-    .sort((a, b) => Number(normalize(b.section.title).includes(terms[0])) - Number(normalize(a.section.title).includes(terms[0])))
+  return catalog.filter(row => terms.every(term => normalizeSearch(row.content).includes(term)))
+    .sort((a, b) => Number(normalizeSearch(b.section.title).includes(terms[0])) - Number(normalizeSearch(a.section.title).includes(terms[0])))
     .map(row => {
-      const matches = (text: string) => terms.some(term => normalize(text).includes(term))
+      const matches = (text: string) => terms.some(term => normalizeSearch(text).includes(term))
       const section = row.section
       let path = row.path
-      const comparisons = normalize(comparisonText(section))
+      const comparisons = normalizeSearch(comparisonText(section))
       if (!matches(section.title) && !matches(row.chapter.title) && !terms.every(term => comparisons.includes(term))) {
         if (section.pitfalls.some(p => matches(p.cause + p.guide + p.example))) path += '&tab=pitfalls'
         else if (section.examPoints.some(p => matches(p.title))) path += '&tab=exams'

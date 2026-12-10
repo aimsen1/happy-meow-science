@@ -1,0 +1,92 @@
+import { registry, type AnimationId } from '../components/animations/registry'
+import { animationTopics } from '../data/animationTopics'
+import { chemistryResourcePath, chemistryResources } from '../data/chemistry/resourceLinks'
+import { substances } from '../data/chemistry/substances'
+import { historyPath, scienceHistories } from '../data/history'
+import { historyTopics, type HistorySubject } from '../data/history/types'
+import { formulas, units } from '../data/physics/reference'
+import { subjects } from '../data/subjects'
+import type { SubjectId } from '../types/curriculum'
+import { normalizeSearch, searchCatalog } from './catalog'
+
+interface SearchHit {
+  title: string
+  path: string
+  label: string
+  lesson?: true
+}
+
+interface SearchEntry extends SearchHit {
+  terms: string[]
+  aliases?: string[]
+}
+
+const subjectName = (id: SubjectId) => subjects.find(subject => subject.id === id)!.name
+const animationAliases: Partial<Record<AnimationId, string[]>> = {
+  'cube-net': ['折叠正方体', '正方体展开图'],
+  'frequency-lab': ['掷骰子', '骰子概率', '扔骰子'],
+  'circuit-workbench': ['电路模拟器', '自由接线'],
+  'optics-workbench': ['光路试验台', '光学实验台'],
+  'gas-prep-lab': ['制氧气模拟', '制二氧化碳模拟'],
+}
+const historySubjects = ['chemistry','physics'] satisfies HistorySubject[]
+const entries: SearchEntry[] = [
+  ...historySubjects.flatMap(subject => {
+    const collection = scienceHistories[subject]
+    const path = historyPath(subject)
+    return [
+      { title: collection.title, path, label: subjectName(subject) + ' · 拓展', terms: [subjectName(subject), '科学发展史'] },
+      ...collection.events.map(event => ({
+        title: event.title, path: path + '?event=' + event.id,
+        label: subjectName(subject) + ' · 科学史 · ' + event.date,
+        terms: [subjectName(subject), '科学史', historyTopics[event.topic], event.question, event.date],
+      })),
+    ]
+  }),
+  ...(Object.keys(animationTopics) as AnimationId[]).map(id => ({
+    title: animationTopics[id], path: '/animations/' + id,
+    label: subjectName(registry[id].subject) + ' · 互动实验',
+    terms: [subjectName(registry[id].subject), '互动动画'],
+    aliases: animationAliases[id],
+  })),
+  ...chemistryResources.map(([id, title, description]) => ({
+    title, path: chemistryResourcePath(id), label: '化学 · 学习工具',
+    terms: [title, description, '化学'],
+  })),
+  ...substances.map(([, category, formula, name]) => ({
+    title: name, path: chemistryResourcePath('substances') + '?q=' + encodeURIComponent(name),
+    label: '化学 · 常见物质 · ' + formula, terms: ['化学', category, formula], aliases: [formula],
+  })),
+  ...formulas.map(([, , title]) => ({
+    title, path: '/subject/physics/reference?q=' + encodeURIComponent(title),
+    label: '物理 · 公式速查', terms: ['物理', '物理公式'],
+  })),
+  ...units.map(([, , title, notation]) => ({
+    title, path: '/subject/physics/reference?mode=units&q=' + encodeURIComponent(title),
+    label: '物理 · 单位速查', terms: ['物理', '单位换算', notation],
+  })),
+]
+
+const index = entries.map(({ terms, aliases = [], ...hit }) => ({
+  hit, content: normalizeSearch([hit.title, ...terms, ...aliases].join(' ')), aliases: aliases.map(normalizeSearch),
+}))
+
+export function searchSite(query: string): SearchHit[] {
+  const normalized = normalizeSearch(query).trim().replace(/\s+/g, ' ')
+  if (!normalized) return []
+  const terms = normalized.split(' ')
+  function titleScore(value: string) {
+    const title = normalizeSearch(value)
+    if (title === normalized) return 4
+    if (title.startsWith(normalized)) return 3
+    if (title.includes(normalized)) return 2
+    return terms.every(term => title.includes(term)) ? 1 : 0
+  }
+  const course = searchCatalog(query).map(({ section, path, label }) => ({
+    hit: { title: section.title, path, label, lesson: true as const }, rank: titleScore(section.title),
+  }))
+  const resources = index.filter(entry => terms.every(term => entry.content.includes(term))).map(entry => ({
+    hit: entry.hit, rank: entry.aliases.includes(normalized) ? 4 : titleScore(entry.hit.title),
+  }))
+  return [...course, ...resources].sort((a, b) => b.rank - a.rank).map(({ hit }) => hit)
+}
