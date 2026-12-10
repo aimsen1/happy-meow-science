@@ -1,10 +1,20 @@
 import { useId, useState } from 'react'
 import { Check, ExternalLink } from 'lucide-react'
 import { historyTaskKey } from '../lib/historyProgress'
-import type { HistoryInquiry } from '../data/history/inquiryTypes'
+import type { HistoryEvidenceTask, HistoryInquiry } from '../data/history/inquiryTypes'
 import { ExerciseEvidenceView } from './ExerciseEvidenceView'
 import { FormulaText } from './FormulaText'
 import { Gw150914Comparison } from './Gw150914Comparison'
+import { FullereneMassComparison, GalileoObservationComparison } from './HistoryObservations'
+
+function HistoryObservation({ observation }: { observation: HistoryEvidenceTask['observation'] }) {
+  switch (observation.kind) {
+    case 'gw150914': return <Gw150914Comparison/>
+    case 'galileo-jupiter': return <GalileoObservationComparison/>
+    case 'fullerene-mass': return <FullereneMassComparison/>
+    default: return <ExerciseEvidenceView evidence={observation}/>
+  }
+}
 
 interface Attempt {
   choice: number
@@ -34,9 +44,7 @@ export function HistoryInquiryPanel({ inquiry, storyId, passedTasks, onPass }: {
       </button>)}
     </div>
     <div key={task.id} className="history-inquiry-observation">
-      {task.observation.kind === 'gw150914'
-        ? <Gw150914Comparison/>
-        : <ExerciseEvidenceView evidence={task.observation}/>}
+      <HistoryObservation observation={task.observation}/>
     </div>
     <form onSubmit={event => {
       event.preventDefault()

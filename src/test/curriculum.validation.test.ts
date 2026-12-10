@@ -15,6 +15,7 @@ import { historySubjects } from '../data/history/types'
 import { gw150914 } from '../data/history/gw150914'
 import { scienceHistories } from '../data/history'
 import { historyArchive } from '../data/history/exhibits'
+import { fullereneMass, jupiterObservations } from '../data/history/observations'
 import { animationTopics } from '../data/animationTopics'
 import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
@@ -288,7 +289,7 @@ describe('教材数据校验', () => {
   })
   it('科学史证据练习有作品归属、可读数据及可核对的选项', () => {
     for (const science of Object.values(scienceHistories)) {
-      expect(science.events.filter(event => historyInquiries[event.id]).length).toBeGreaterThanOrEqual(3)
+      expect(science.events.filter(event => historyInquiries[event.id]).length).toBeGreaterThanOrEqual(5)
     }
     const stories = Object.values(scienceHistories).flatMap(science => science.events)
     for (const [storyId, inquiry] of Object.entries(historyInquiries)) {
@@ -308,6 +309,10 @@ describe('教材数据校验', () => {
         }
       }
     }
+    expect(Object.values(historyInquiries).flatMap(inquiry => inquiry?.tasks ?? [])).toHaveLength(21)
+    expect(jupiterObservations.map(record => record.offsets?.length ?? null)).toEqual([3, 4, 4, null, 2])
+    expect(jupiterObservations[0].offsets).toEqual([-1.5, 2, 12])
+    expect(fullereneMass.observed / fullereneMass.carbon12).toBe(60)
     expect(gw150914.map(([time]) => time)).toEqual(Array.from({length:121}, (_, index) => index+325))
     expect(gw150914.every(([,h1,l1]) => [h1,l1].every(sample => Number.isFinite(sample) && Math.abs(sample) <= 1.2))).toBe(true)
   })

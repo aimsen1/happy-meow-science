@@ -3,7 +3,7 @@ import type { ExerciseEvidence } from '../../types/curriculum'
 export interface HistoryEvidenceTask {
   id: string
   label: string
-  observation: ExerciseEvidence | { kind: 'gw150914' }
+  observation: ExerciseEvidence | { kind: 'gw150914' | 'galileo-jupiter' | 'fullerene-mass' }
   prompt: string
   choices: readonly [string, string, string]
   answer: 0 | 1 | 2
