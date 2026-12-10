@@ -244,7 +244,7 @@ describe('教材数据校验', () => {
     const ids = new Set<string>()
     const files = new Set<string>()
     for (const [subject, history] of Object.entries(scienceHistories)) {
-      expect(history.events.length).toBeGreaterThanOrEqual(12)
+      expect(history.events.length).toBeGreaterThanOrEqual(15)
       expect(new Set(history.events.map(event=>event.era))).toEqual(new Set(Object.keys(history.eras)))
       for (const event of history.events) {
         expect(ids.has(event.id), event.id).toBe(false)
@@ -255,6 +255,7 @@ describe('教材数据校验', () => {
         const section = book?.chapters.find(chapter=>chapter.number===chapterNumber)?.sections[sectionNumber-1]
         expect(section,event.id).toBeDefined()
         if (event.animation) expect(Object.hasOwn(animationTopics,event.animation),event.id).toBe(true)
+        if (event.related) expect(scienceHistories[event.related[0]].events.some(item=>item.id===event.related?.[1]),event.id).toBe(true)
         const photo = historyPhoto(event)
         expect(existsSync(join('public',photo.file)),photo.file).toBe(true)
         expect(files.has(photo.file),photo.file).toBe(false)
@@ -265,13 +266,19 @@ describe('教材数据校验', () => {
         expect(photo.license).toBeTruthy()
         expect(photo.source).toMatch(/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/)
         expect(event.source[1]).toMatch(/^https:\/\//)
-        for (const paragraph of [event.title, ...event.story, ...event.check]) {
+        for (const paragraph of [event.title, event.question, ...event.story, ...event.check]) {
           for (const [,formula] of paragraph.matchAll(/\$([^$]+)\$/g)) {
             expect(()=>katex.renderToString(formula,{throwOnError:true}),event.id).not.toThrow()
           }
         }
       }
     }
+  })
+  it('科学史里的关键公式保留 LaTeX 反斜杠与化学式标记', () => {
+    const matter = scienceHistories.chemistry.events.find(event=>event.id==='avogadro')
+    const pressure = scienceHistories.physics.events.find(event=>event.id==='torricelli')
+    expect(matter?.story.join(' ')).toContain('\\ce{2H2 + O2 -> 2H2O}')
+    expect(pressure?.story.join(' ')).toContain('p\\approx\\rho gh')
   })
   it('化学 42 个课时都配有五项精讲、实物照片、至少两张不同图和一道自检', () => {
     const sections = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))

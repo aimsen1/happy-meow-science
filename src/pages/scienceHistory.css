@@ -75,6 +75,7 @@
 .history-photo .photo-open img { max-height: 20rem; object-fit: contain; }
 .history-story > .guided-example { margin-top: 1.15rem; }
 .history-story .volume-actions { margin-top: 1rem; }
+.history-related { margin-top: .8rem; font-size: .92rem; }
 .history-source { margin-top: .9rem; line-height: 1.5; }
 .history-source svg { flex: none; }
 .history-pagination { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }

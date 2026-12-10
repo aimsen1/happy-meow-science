@@ -27,6 +27,12 @@ const archives: Record<string, Omit<LessonPhoto, 'alt' | 'caption'>> = {
   einstein: {"file":"history/einstein.webp","width":762,"height":1000,"author":"Ferdinand Schmutzer","source":"https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer.jpg","license":"公有领域"},
   wu: {"file":"history/wu.webp","width":788,"height":1000,"author":"史密森学会","source":"https://commons.wikimedia.org/wiki/File:Chien-Shiung_Wu_(1912-1997)_in_1958.jpg","license":"无已知版权限制","licenseUrl":"https://www.flickr.com/commons/usage/"},
   ligo: {"file":"history/ligo.webp","width":1120,"height":747,"author":"LIGO Laboratory","source":"https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg","license":"公有领域"},
+  oxygen: {"source":"https://commons.wikimedia.org/wiki/File:Priestly-3.jpg","author":"Joseph Priestley","license":"公有领域","width":1120,"height":939,"file":"history/oxygen.webp"},
+  rutherford: {"source":"https://commons.wikimedia.org/wiki/File:Ernest_Rutherford_1908.jpg","author":"Bain News Service；美国国会图书馆","license":"公有领域","width":753,"height":1000,"file":"history/rutherford.webp"},
+  hou: {"source":"https://commons.wikimedia.org/wiki/File:Yongli_Soda_Plant_1928.jpg","author":"摄影者佚名；南开大学档案图片","license":"公有领域","width":500,"height":300,"file":"history/hou.webp"},
+  incline: {"source":"https://commons.wikimedia.org/wiki/File:Piano_inclinato%2C_Museo_Galileo%2C_Florence%2C_Inv._104%2C_224108.jpg","author":"Zde","license":"CC BY-SA 4.0","width":1120,"height":745,"file":"history/incline.webp","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0"},
+  volta: {"source":"https://commons.wikimedia.org/wiki/File:Voltaic_pile.jpg","author":"Johnnyb11","license":"CC BY-SA 3.0","width":750,"height":1000,"file":"history/volta.webp","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0"},
+  mozi: {"file": "history/mozi.webp", "width": 960, "height": 681, "source": "https://commons.wikimedia.org/wiki/File:NCL-06924_%E5%A2%A8%E5%AD%90.pdf#page=2", "author": "《墨子》明嘉靖刊本；国立中央图书馆藏书数字化档案", "license": "公有领域"},
   fullerene: chemistryGallery.graphite,
 }
 

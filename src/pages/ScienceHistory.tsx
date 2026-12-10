@@ -33,6 +33,8 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   const book = books.find(book => book.id === bookId)
   const chapter = book?.chapters.find(chapter => chapter.number === chapterNumber)
   const section = chapter?.sections[sectionNumber-1]
+  const related = event.related
+  const relatedStory = related && scienceHistories[related[0]].events.find(item=>item.id===related[1])
 
   function focusStory() {
     heading.current?.focus({ preventScroll: true })
@@ -101,7 +103,7 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
           </div>
           <p className="history-date">{event.date} · {historyTopics[event.topic]}</p>
           <h2 id="history-story-title" tabIndex={-1} ref={heading}><FormulaText>{event.title}</FormulaText></h2>
-          <p className="history-question">{event.question}</p>
+          <p className="history-question"><FormulaText>{event.question}</FormulaText></p>
           <div className="history-story-body">
             <div className="history-argument">
               {event.story.map((paragraph, i) => <section key={paragraph}>
@@ -119,6 +121,9 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
             {book && chapter && section && <Link className="btn-outline" to={sectionPath(book, chapter, section)}><BookOpen size={16} aria-hidden="true"/>{section.title}</Link>}
             {event.animation && <Link className="btn-outline" to={'/animations/' + event.animation}><FlaskConical size={16} aria-hidden="true"/>打开互动实验</Link>}
           </div>
+          {related && relatedStory && <p className="history-related">对照阅读 <Link className="text-link" to={historyPath(related[0])+'?event='+relatedStory.id}>
+            <FormulaText>{relatedStory.title}</FormulaText>
+          </Link></p>}
           <a className="history-source text-link" href={event.source[1]} target="_blank" rel="noreferrer">
             <ExternalLink size={15} aria-hidden="true"/>{event.source[0]}
           </a>
