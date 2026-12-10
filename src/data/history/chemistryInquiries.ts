@@ -6,6 +6,7 @@ export const chemistryInquiries = {
     introduction: '先用一组教学数据核对固体和气体的质量，再比较打开容器会怎样改变称量范围。',
     tasks: [
       {
+        id: 'sealed-weighing',
         label: '密闭称量',
         observation: {
           kind: 'table', caption: '教学模型 · 反应前后均称量同一个密闭容器',
@@ -22,6 +23,7 @@ export const chemistryInquiries = {
         ],
       },
       {
+        id: 'open-weighing',
         label: '开放称量',
         observation: {
           kind: 'table', caption: '教学模型 · 只有固体与敞口瓶放在秤盘上',
@@ -45,6 +47,7 @@ export const chemistryInquiries = {
     introduction: '对照发表在发现之前的预测、镓的初测读数和复测结果，判断每条证据支持多强的结论。',
     tasks: [
       {
+        id: 'first-measurement',
         label: '比较初次读数',
         observation: {
           kind: 'table', caption: '史料记录 · 早期类铝元素预测与镓的测量（数值取约数）',
@@ -61,6 +64,7 @@ export const chemistryInquiries = {
         ],
       },
       {
+        id: 'repeat-measurement',
         label: '加入复测数据',
         observation: {
           kind: 'table', caption: '史料记录 · 同一性质的预测、初测和复测',
@@ -84,6 +88,7 @@ export const chemistryInquiries = {
     introduction: '读取盖革、马斯登论文中的罕见反弹结果，再用它区分两种关于原子内部的解释。',
     tasks: [
       {
+        id: 'reflection-rate',
         label: '读懂反弹比例',
         observation: {
           kind: 'table', caption: '1909 年论文估计的反射比例 · 特定条件下的铂反射体',
@@ -100,6 +105,7 @@ export const chemistryInquiries = {
         ],
       },
       {
+        id: 'different-materials',
         label: '更换材料作对照',
         observation: {
           kind: 'bars', caption: '1909 年论文的材料对照 · 固定布置下每分钟在屏上观察到的闪光数',
@@ -116,6 +122,7 @@ export const chemistryInquiries = {
         ],
       },
       {
+        id: 'compare-models',
         label: '比较两种解释',
         observation: {
           kind: 'table', caption: '教学整理 · 把实验发现和两种模型逐项对照',

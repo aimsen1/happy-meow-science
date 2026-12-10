@@ -225,6 +225,69 @@ describe('分册、章节与搜索', () => {
   })
 })
 
+describe('专题导读和科学史进度', () => {
+  it('可从导读进入路线，沿指定顺序阅读，并在重新打开后保留已读标记', () => {
+    const view = open('/subject/chemistry/explore/history')
+    fireEvent.click(screen.getByText('专题导读'))
+    const guides = within(screen.getByRole('navigation', { name: '科学史阅读路线' }))
+    expect(guides.getAllByRole('link')).toHaveLength(3)
+    fireEvent.click(guides.getByRole('link', { name: /从天平读数到原子核/ }))
+    expect(screen.getByRole('heading', { name: '波义耳让猜想接受实验' })).toHaveFocus()
+    expect(screen.getByText('路线第 1 / 6 则')).toBeVisible()
+    const timeline = within(screen.getByRole('navigation', { name: '化学科学史时间线' }))
+    expect(timeline.getAllByRole('link')).toHaveLength(6)
+    expect(timeline.queryByRole('link', { name: /青铜器/ })).toBeNull()
+    const mark = screen.getByRole('button', { name: '标记已读' })
+    fireEvent.click(mark)
+    expect(mark).toHaveAttribute('aria-pressed','true')
+    expect(screen.getByRole('progressbar', { name: '科学史故事已读进度' })).toHaveAttribute('value','1')
+    fireEvent.click(screen.getByRole('link', { name: /下一篇.*拉瓦锡/ }))
+    expect(screen.getByText('路线第 2 / 6 则')).toBeVisible()
+    expect(readStudy().history?.recentBySubject.chemistry).toBe('lavoisier')
+
+    view.unmount()
+    open('/subject/chemistry/explore/history?event=boyle&trail=from-mass-to-atoms')
+    expect(screen.getByRole('button', { name: '标记已读' })).toHaveAttribute('aria-pressed','true')
+    fireEvent.click(screen.getByRole('button', { name: '标记已读' }))
+    expect(readStudy().history?.readStories).toEqual([])
+  })
+
+  it('退出练习或刷新后，可以从学科首页回到故事和未完成的下一道对照', () => {
+    const view = open('/subject/physics/history?event=incline')
+    const panel = within(screen.getByRole('region', { name: '把伽利略的斜面读成一张运动图' }))
+    fireEvent.click(panel.getByRole('radio', { name: '1∶4' }))
+    fireEvent.click(panel.getByRole('button', { name: '核对判断' }))
+    expect(readStudy().history?.passedTasks).toEqual(['incline/total-distance'])
+    view.unmount()
+
+    open('/subject/physics')
+    fireEvent.click(screen.getByRole('link', { name: '继续读物理科学史' }))
+    expect(screen.getByRole('heading', { name: '伽利略怎样把下落的时间拉长' })).toBeVisible()
+    expect(screen.getByRole('button', { name: '查每段路程' })).toHaveAttribute('aria-pressed','true')
+    expect(screen.getByText('已完成 1 / 2 项')).toBeVisible()
+  })
+
+  it('搜索可以直达专题或证据题块，进入题块时保留键盘焦点', () => {
+    expect(searchSite('从天平读数到原子核')[0].path).toContain('trail=from-mass-to-atoms')
+    open('/')
+    const search = screen.getByRole('searchbox', { name: /搜索知识点/ })
+    fireEvent.change(search, { target: { value: '对齐波形' } })
+    fireEvent.click(screen.getByRole('link', { name: /用两座观测站的记录找共同信号/ }))
+    expect(screen.getByRole('heading', { name: '用两座观测站的记录找共同信号' })).toHaveFocus()
+    expect(screen.getByRole('slider', { name: '汉福德波形的时间偏移' })).toBeVisible()
+  })
+
+  it('兼容把练习筛选分享给没有练习的导读路线', () => {
+    open('/subject/chemistry/explore/history?trail=materials-and-life&practice=1')
+    expect(screen.getByRole('heading', { name: '青铜器里的材料学' })).toBeVisible()
+    expect(screen.queryByRole('checkbox', { name: '只看有证据练习的故事' })).toBeNull()
+    fireEvent.change(screen.getByRole('combobox', { name: '阅读主题' }), { target: { value: 'materials' } })
+    const timeline = within(screen.getByRole('navigation', { name: '化学科学史时间线' }))
+    expect(timeline.getAllByRole('link')).toHaveLength(4)
+    expect(screen.getByRole('link', { name: '完整时间线' })).toBeVisible()
+  })
+})
+
 describe('科学史证据练习', () => {
   it('筛选可练习故事，核对错误线索并在切换对照后保留已做判断', () => {
     open('/subject/chemistry/explore/history')

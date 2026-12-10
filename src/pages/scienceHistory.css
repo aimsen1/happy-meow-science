@@ -15,6 +15,39 @@
   gap: .4rem;
 }
 .history-intro .text-link { margin-top: .45rem; }
+.history-reading-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin-bottom: .8rem;
+  padding: .65rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--surface);
+  font-size: .9rem;
+}
+.history-reading-progress > div { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .8rem; }
+.history-reading-progress progress { width: min(28vw, 8rem); height: .65rem; accent-color: var(--brand); }
+.history-trails { margin-bottom: 1.1rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--surface); }
+.history-trails > summary { cursor: pointer; padding: .65rem .9rem; color: var(--brand); font-weight: 710; }
+.history-trail-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; padding: 0 .8rem .8rem; }
+.history-trail-links .book-volume { display: block; margin: 0; padding: .7rem; }
+.history-trail-links .book-volume[aria-current] { border-color: var(--brand); background: var(--tint); }
+.history-trail-links p, .history-trail-links small { margin-top: .3rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.history-trail-progress { display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin-top: .35rem; align-items: baseline; }
+.history-trail-progress small { color: var(--muted); }
+.history-trail-cue {
+  margin-bottom: .85rem;
+  border-inline-start: 3px solid var(--brand);
+  padding: .55rem .7rem;
+  color: var(--muted);
+  background: var(--tint);
+  line-height: 1.65;
+}
+.history-trail-cue strong { color: var(--brand); margin-inline-end: .25rem; }
+.history-mark-read[aria-pressed="true"] { background: var(--tint); color: var(--brand); border-color: var(--brand); }
 .history-reader {
   display: grid;
   grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
@@ -152,6 +185,7 @@
 @media (max-width: 680px) {
   .history-reader { grid-template-columns: minmax(0, 1fr); }
   .history-index { position: static; padding: .85rem; }
+  .history-trail-links { grid-template-columns: minmax(0, 1fr); }
   .history-index nav { max-height: 10rem; }
   .history-photo { grid-row: 1; }
   .history-photo .photo-open img { max-height: 17rem; }

@@ -6,6 +6,7 @@ export const physicsInquiries = {
     introduction: '从静止放球，用摆的等时节拍记下位置。用同一组教学数据分别比较累计路程和每段路程。',
     tasks: [
       {
+        id: 'total-distance',
         label: '查累计路程',
         observation: {
           kind: 'plot', caption: '教学模型 · 斜面小球从静止出发，等时间隔标出位置',
@@ -22,6 +23,7 @@ export const physicsInquiries = {
         ],
       },
       {
+        id: 'interval-distance',
         label: '查每段路程',
         observation: {
           kind: 'table', caption: '教学模型 · 把相邻两次位置相减',
@@ -45,6 +47,7 @@ export const physicsInquiries = {
     introduction: '一组线圈接电源，另一组接检测表。比较开关操作和检测表的反应，用对照找出感应电流的条件。',
     tasks: [
       {
+        id: 'connect-and-hold',
         label: '接通与稳定',
         observation: {
           kind: 'table', caption: '根据法拉第实验记录整理 · 比较接通瞬间与持续接通',
@@ -61,6 +64,7 @@ export const physicsInquiries = {
         ],
       },
       {
+        id: 'connect-and-disconnect',
         label: '接通与断开',
         observation: {
           kind: 'table', caption: '根据原研究整理方向 · 甲和乙代表相反的偏转',
@@ -84,6 +88,7 @@ export const physicsInquiries = {
     introduction: '动手移动论文中的汉福德波形并试着取反，再用论文报告的时差核对传播条件。',
     tasks: [
       {
+        id: 'align-signals',
         label: '动手对齐波形',
         observation: { kind: 'gw150914' },
         prompt: '试比较左右移动和取反。哪种处理能让主要的几次起伏更接近利文斯顿的记录？',
@@ -96,6 +101,7 @@ export const physicsInquiries = {
         ],
       },
       {
+        id: 'compare-delay',
         label: '核对时差',
         observation: {
           kind: 'table', caption: '论文记录 · 一次真实事件的到达时差与两站最大传播时差',

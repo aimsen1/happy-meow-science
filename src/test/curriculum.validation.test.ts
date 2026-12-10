@@ -10,6 +10,8 @@ import 'katex/contrib/mhchem'
 import { lessonFigures, mathFigures } from '../components/MathFigure'
 import { chemistryExploreIndex } from '../data/chemistry/explore'
 import { historyInquiries } from '../data/history/inquiries'
+import { historyTrails } from '../data/history/trails'
+import { historySubjects } from '../data/history/types'
 import { gw150914 } from '../data/history/gw150914'
 import { scienceHistories } from '../data/history'
 import { historyPhoto } from '../data/history/photos'
@@ -300,6 +302,28 @@ describe('教材数据校验', () => {
     }
     expect(gw150914.map(([time]) => time)).toEqual(Array.from({length:121}, (_, index) => index+325))
     expect(gw150914.every(([,h1,l1]) => [h1,l1].every(sample => Number.isFinite(sample) && Math.abs(sample) <= 1.2))).toBe(true)
+  })
+  it('两科的专题导读依时代顺序连接同学科故事，证据任务标识可用于保存进度', () => {
+    for (const subject of historySubjects) {
+      const routes = historyTrails[subject]
+      expect(routes.length).toBeGreaterThanOrEqual(3)
+      expect(new Set(routes.flatMap(route=>route.stops.map(([id])=>id)))).toEqual(new Set(scienceHistories[subject].events.map(event=>event.id)))
+      expect(new Set(routes.map(route=>route.id)).size).toEqual(routes.length)
+      for (const route of routes) {
+        expect(route.stops.length).toBeGreaterThanOrEqual(3)
+        const order = route.stops.map(([id,cue]) => {
+          expect(cue).toBeTruthy()
+          return scienceHistories[subject].events.findIndex(event=>event.id===id)
+        })
+        expect(order[0]).toBeGreaterThanOrEqual(0)
+        expect(order.slice(1).every((index,i)=>index>order[i]),route.id).toBe(true)
+      }
+    }
+    for (const inquiry of Object.values(historyInquiries)) {
+      const ids = inquiry?.tasks.map(task=>task.id) ?? []
+      expect(new Set(ids).size).toBe(ids.length)
+      expect(ids.every(id=>/^[a-z]+(?:-[a-z]+)*$/.test(id))).toBe(true)
+    }
   })
   it('科学史里的关键公式保留 LaTeX 反斜杠与化学式标记', () => {
     const matter = scienceHistories.chemistry.events.find(event=>event.id==='avogadro')

@@ -1,6 +1,7 @@
 import type { ExerciseEvidence } from '../../types/curriculum'
 
 export interface HistoryEvidenceTask {
+  id: string
   label: string
   observation: ExerciseEvidence | { kind: 'gw150914' }
   prompt: string

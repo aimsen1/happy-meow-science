@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { Check, ExternalLink } from 'lucide-react'
+import { historyTaskKey } from '../lib/historyProgress'
 import type { HistoryInquiry } from '../data/history/inquiryTypes'
 import { ExerciseEvidenceView } from './ExerciseEvidenceView'
 import { FormulaText } from './FormulaText'
@@ -10,24 +11,29 @@ interface Attempt {
   checked: boolean
 }
 
-export function HistoryInquiryPanel({ inquiry, storyId }: { inquiry: HistoryInquiry; storyId: string }) {
+export function HistoryInquiryPanel({ inquiry, storyId, passedTasks, onPass }: {
+  inquiry: HistoryInquiry; storyId: string; passedTasks: readonly string[]; onPass: (taskId: string) => void
+}) {
   const headingId = 'history-inquiry-' + storyId
   const answerGroup = useId()
-  const [index, setIndex] = useState(0)
-  const [attempts, setAttempts] = useState<Partial<Record<number, Attempt>>>({})
-  const [solved, setSolved] = useState<number[]>([])
+  const hasPassed = (taskId: string) => passedTasks.includes(historyTaskKey(storyId, taskId))
+  const [index, setIndex] = useState(() => Math.max(0, inquiry.tasks.findIndex(task => !hasPassed(task.id))))
+  const [attempts, setAttempts] = useState<Partial<Record<string, Attempt>>>({})
+  const completed = inquiry.tasks.filter(task => hasPassed(task.id)).length
   const task = inquiry.tasks[index]
-  const attempt = attempts[index]
+  const attempt = attempts[task.id]
   const correct = attempt?.choice === task.answer
 
   return <section className="history-inquiry" aria-labelledby={headingId}>
     <h3 id={headingId} tabIndex={-1}>{inquiry.title}</h3>
     <p>{inquiry.introduction}</p>
     <div className="history-inquiry-stages" role="group" aria-label="证据对照">
-      {inquiry.tasks.map(({ label }, step) => <button className="btn-outline" key={label} type="button"
-        aria-pressed={index === step} onClick={() => setIndex(step)}>{label}</button>)}
+      {inquiry.tasks.map(({ id, label }, step) => <button className="btn-outline" key={id} type="button"
+        title={hasPassed(id) ? '已完成' : undefined} aria-pressed={index === step} onClick={() => setIndex(step)}>
+        {hasPassed(id) && <Check size={15} aria-hidden="true"/>}{label}
+      </button>)}
     </div>
-    <div key={task.label} className="history-inquiry-observation">
+    <div key={task.id} className="history-inquiry-observation">
       {task.observation.kind === 'gw150914'
         ? <Gw150914Comparison/>
         : <ExerciseEvidenceView evidence={task.observation}/>}
@@ -35,20 +41,20 @@ export function HistoryInquiryPanel({ inquiry, storyId }: { inquiry: HistoryInqu
     <form onSubmit={event => {
       event.preventDefault()
       if (!attempt) return
-      setAttempts(previous => ({ ...previous, [index]: { ...attempt, checked: true } }))
-      if (correct) setSolved(previous => previous.includes(index) ? previous : [...previous, index])
+      setAttempts(previous => ({ ...previous, [task.id]: { ...attempt, checked: true } }))
+      if (correct) onPass(task.id)
     }}>
       <fieldset className="choices history-inquiry-choices">
         <legend><FormulaText>{task.prompt}</FormulaText></legend>
         {task.choices.map((choice, position) => <label key={choice}>
           <input type="radio" name={answerGroup} checked={attempt?.choice === position}
-            onChange={() => setAttempts(previous => ({ ...previous, [index]: { choice: position, checked: false } }))}/>
+            onChange={() => setAttempts(previous => ({ ...previous, [task.id]: { choice: position, checked: false } }))}/>
           <span><FormulaText>{choice}</FormulaText></span>
         </label>)}
       </fieldset>
       <div className="history-inquiry-actions">
         <button className="btn-outline" type="submit" disabled={!attempt || attempt.checked}>核对判断</button>
-        {solved.length > 0 && <span>已完成 {solved.length} / {inquiry.tasks.length} 项</span>}
+        {completed > 0 && <span>已完成 {completed} / {inquiry.tasks.length} 项</span>}
       </div>
       <div role="status">
         {attempt?.checked && <p className="history-inquiry-feedback" data-correct={correct}>

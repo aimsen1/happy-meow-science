@@ -1,13 +1,17 @@
-import { useLayoutEffect, useRef, type MouseEvent } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, FlaskConical } from 'lucide-react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, FlaskConical } from 'lucide-react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { FormulaText } from '../components/FormulaText'
 import { HistoryInquiryPanel } from '../components/HistoryInquiryPanel'
 import { PhotoFigure } from '../components/PhotoFigure'
 import { books } from '../data/books'
-import { historyPath, scienceHistories } from '../data/history'
+import { historyEventPath, historyPath, scienceHistories } from '../data/history'
 import { historyPhoto } from '../data/history/photos'
 import { historyInquiries } from '../data/history/inquiries'
+import { historyTrails } from '../data/history/trails'
+import { useStudy } from '../hooks/useStudy'
+import { emptyHistoryProgress, historyTaskKey } from '../lib/historyProgress'
+import { updateHistoryProgress } from '../lib/study'
 import { historyTopics, type HistoryEvent, type HistorySubject } from '../data/history/types'
 import { sectionPath } from '../lib/catalog'
 import './scienceHistory.css'
@@ -24,14 +28,27 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   const collection = scienceHistories[subject]
   const other = subject === 'chemistry' ? 'physics' : 'chemistry'
   const [params, setParams] = useSearchParams()
-  const practiceOnly = params.get('practice') === '1'
-  const available = practiceOnly ? collection.events.filter(event => historyInquiries[event.id]) : collection.events
+  const { key: locationKey } = useLocation()
+  const { history = emptyHistoryProgress } = useStudy()
+  const routes = historyTrails[subject]
+  const trail = routes.find(route => route.id === params.get('trail'))
+  const scoped = trail ? collection.events.filter(item => trail.stops.some(([id]) => id === item.id)) : collection.events
+  const hasPractice = scoped.some(item => historyInquiries[item.id])
+  const practiceOnly = hasPractice && params.get('practice') === '1'
+  const available = practiceOnly ? scoped.filter(event => historyInquiries[event.id]) : scoped
   const topics = [...new Set(available.map(event => event.topic))]
   const topic = topics.find(id => id === params.get('topic')) ?? ''
   const events = available.filter(event => !topic || event.topic === topic)
-  const index = Math.max(0, events.findIndex(event => event.id === params.get('event')))
+  const requestedId = params.get('event')
+  const index = Math.max(0, events.findIndex(event => event.id === requestedId))
   const event = events[index]
   const inquiry = historyInquiries[event.id]
+  const evidenceView = params.get('view') === 'evidence'
+  const read = new Set(history.readStories)
+  const totalRead = collection.events.filter(item => read.has(item.id)).length
+  const recent = collection.events.find(item => item.id === history.recentBySubject[subject])
+  const trailIndex = trail?.stops.findIndex(([id]) => id === event.id) ?? -1
+  const trailRead = trail?.stops.filter(([id]) => read.has(id)).length
   const heading = useRef<HTMLHeadingElement>(null)
   const moving = useRef(false)
   const [bookId, chapterNumber, sectionNumber] = event.lesson
@@ -52,21 +69,63 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
     focusStory()
   }, [event.id])
 
+  useEffect(() => {
+    updateHistoryProgress(progress => {
+      const saved = progress.recentBySubject[subject]
+      if (event.id === saved || (saved && requestedId !== event.id)) return progress
+      return { ...progress, recentBySubject: { ...progress.recentBySubject, [subject]: event.id } }
+    })
+  }, [subject, event.id, requestedId])
+
+  useEffect(() => {
+    if (!evidenceView || !inquiry) return
+    const practice = document.getElementById('history-inquiry-' + event.id)
+    practice?.focus({ preventScroll: true })
+    practice?.scrollIntoView?.({ block: 'start' })
+  }, [evidenceView, event.id, inquiry, locationKey])
+
+  function toggleRead() {
+    updateHistoryProgress(progress => ({
+      ...progress,
+      recentBySubject: { ...progress.recentBySubject, [subject]: event.id },
+      readStories: progress.readStories.includes(event.id)
+        ? progress.readStories.filter(id => id !== event.id)
+        : [...progress.readStories, event.id],
+    }))
+  }
+
+  function passTask(taskId: string) {
+    const key = historyTaskKey(event.id, taskId)
+    updateHistoryProgress(progress => {
+      const passed = progress.passedTasks.includes(key)
+      if (passed && progress.recentBySubject[subject] === event.id) return progress
+      return {
+        ...progress,
+        recentBySubject: { ...progress.recentBySubject, [subject]: event.id },
+        passedTasks: passed ? progress.passedTasks : [...progress.passedTasks, key],
+      }
+    })
+  }
+
   function updateFilter(key: 'topic' | 'practice', value: string) {
     const next = new URLSearchParams(params)
     if (value) next.set(key, value)
     else next.delete(key)
-    const onlyPractice = next.get('practice') === '1'
-    const nextTopic = next.get('topic')
-    const matches = (item: HistoryEvent) => !onlyPractice || Boolean(historyInquiries[item.id])
-    if (nextTopic && !collection.events.some(item => item.topic === nextTopic && matches(item))) next.delete('topic')
-    if (!matches(event) || (next.has('topic') && event.topic !== next.get('topic'))) next.delete('event')
+    next.delete('view')
+    if (!hasPractice) next.delete('practice')
+    const pool = next.get('practice') === '1' ? scoped.filter(item => historyInquiries[item.id]) : scoped
+    const matches = pool.filter(item => !next.has('topic') || item.topic === next.get('topic'))
+    const candidates = matches.length ? matches : pool
+    if (!matches.length) next.delete('topic')
+    const selected = candidates.find(item => item.id === event.id) ?? candidates[0]
+    next.set('event', selected.id)
     setParams(next)
   }
 
   function storyLink(target: HistoryEvent) {
     const next = new URLSearchParams()
     if (practiceOnly) next.set('practice', '1')
+    if (trail) next.set('trail', trail.id)
     if (topic) next.set('topic', topic)
     next.set('event', target.id)
     return '?' + next.toString()
@@ -83,20 +142,46 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
       <p>{collection.intro}</p>
       <Link className="text-link" to={historyPath(other)}>去读{scienceHistories[other].title} <ArrowRight size={16} aria-hidden="true"/></Link>
     </div>
+    <section className="history-reading-progress" aria-label={collection.title + '阅读进度'}>
+      <div><strong>已读 {totalRead} / {collection.events.length} 则</strong>
+        <progress value={totalRead} max={collection.events.length} aria-label="科学史故事已读进度"/></div>
+      {recent && recent !== event && <Link className="text-link" to={historyEventPath(subject, recent.id)} onClick={click => openStory(recent, click)}>
+        继续阅读 <FormulaText>{recent.title}</FormulaText>
+      </Link>}
+    </section>
+    <details className="history-trails">
+      <summary>专题导读</summary>
+      <nav aria-label="科学史阅读路线" className="history-trail-links">
+        {routes.map(route => {
+          const remaining = route.stops.filter(([id]) => !read.has(id))
+          const start = remaining[0]?.[0] ?? route.stops[0][0]
+          const target = collection.events.find(item => item.id === start)
+          return <Link className="book-volume" aria-current={route === trail ? 'step' : undefined} key={route.id}
+            to={historyEventPath(subject, start, route.id)} onClick={click => { if (target) openStory(target, click) }}>
+            <strong>{route.title}</strong><p>{route.question}</p>
+            <small>已读 {route.stops.length - remaining.length} / {route.stops.length} 则</small>
+          </Link>
+        })}
+      </nav>
+    </details>
     <div className="history-reader">
       <aside className="history-index book-volume">
         <div className="history-index-top">
-          <h2>发展时间线</h2>
+          <h2>{trail ? trail.title : '发展时间线'}</h2>
+          {trail && <div className="history-trail-progress">
+            <small>路线已读 {trailRead} / {trail.stops.length} 则</small>
+            <Link className="text-link" to={historyEventPath(subject, event.id)}>完整时间线</Link>
+          </div>}
           <label>阅读主题
             <select value={topic} onChange={e => updateFilter('topic', e.currentTarget.value)}>
               <option value="">全部主题</option>
               {topics.map(id => <option key={id} value={id}>{historyTopics[id]}</option>)}
             </select>
           </label>
-          <label className="history-practice-toggle">
+          {hasPractice && <label className="history-practice-toggle">
             <input type="checkbox" checked={practiceOnly} onChange={e => updateFilter('practice', e.currentTarget.checked ? '1' : '')}/>
             只看有证据练习的故事
-          </label>
+          </label>}
         </div>
         <nav aria-label={collection.title + '时间线'}>
           {Object.entries(collection.eras).map(([id, era]) => {
@@ -107,7 +192,9 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
               <ol>{entries.map(item => <li key={item.id}>
                 <Link to={storyLink(item)} onClick={click => openStory(item, click)} aria-current={item === event ? 'page' : undefined}>
                   <span>{item.date}</span><FormulaText>{item.title}</FormulaText>
-                  {historyInquiries[item.id] && <small className="history-practice-label">证据练习</small>}
+                  {(historyInquiries[item.id] || read.has(item.id)) && <small className="history-practice-label">
+                    {[historyInquiries[item.id] ? '证据练习' : '', read.has(item.id) ? '已读' : ''].filter(Boolean).join(' · ')}
+                  </small>}
                 </Link>
               </li>)}</ol>
             </div>
@@ -123,6 +210,9 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
           <p className="history-date">{event.date} · {historyTopics[event.topic]}</p>
           <h2 id="history-story-title" tabIndex={-1} ref={heading}><FormulaText>{event.title}</FormulaText></h2>
           <p className="history-question"><FormulaText>{event.question}</FormulaText></p>
+          {trail && trailIndex >= 0 && <p className="history-trail-cue">
+            <strong>路线第 {trailIndex + 1} / {trail.stops.length} 则</strong> {trail.stops[trailIndex][1]}
+          </p>}
           {inquiry && <button type="button" className="text-link history-practice-jump" onClick={() => {
             const practice = document.getElementById('history-inquiry-' + event.id)
             practice?.focus({ preventScroll: true })
@@ -137,12 +227,15 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
             </div>
             <div className="history-photo"><PhotoFigure photo={historyPhoto(event)} label="史料"/></div>
           </div>
-          {inquiry && <HistoryInquiryPanel inquiry={inquiry} storyId={event.id}/>}
+          {inquiry && <HistoryInquiryPanel inquiry={inquiry} storyId={event.id} passedTasks={history.passedTasks} onPass={passTask}/>}
           <details className="guided-example">
             <summary><FormulaText>{event.check[0]}</FormulaText></summary>
             <p><FormulaText>{event.check[1]}</FormulaText></p>
           </details>
           <div className="volume-actions">
+            <button type="button" className="btn-outline history-mark-read" aria-pressed={read.has(event.id)} onClick={toggleRead}>
+              {read.has(event.id) && <Check size={16} aria-hidden="true"/>}标记已读
+            </button>
             {book && chapter && section && <Link className="btn-outline" to={sectionPath(book, chapter, section)}><BookOpen size={16} aria-hidden="true"/>{section.title}</Link>}
             {event.animation && <Link className="btn-outline" to={'/animations/' + event.animation}><FlaskConical size={16} aria-hidden="true"/>打开互动实验</Link>}
           </div>

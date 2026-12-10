@@ -1,4 +1,5 @@
-export type HistorySubject = 'chemistry' | 'physics'
+export const historySubjects = ['chemistry', 'physics'] as const
+export type HistorySubject = typeof historySubjects[number]
 export type HistoryTopic = 'materials' | 'matter' | 'methods' | 'life' | 'motion' | 'light' | 'energy' | 'electricity'
 
 export const historyTopics: Record<HistoryTopic, string> = {

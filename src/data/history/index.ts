@@ -10,10 +10,20 @@ export const historyPath = (subject: HistorySubject) => subject === 'chemistry'
   ? '/subject/chemistry/explore/history'
   : '/subject/physics/history'
 
+export function historyEventPath(subject: HistorySubject, storyId: string, trailId?: string) {
+  const params = new URLSearchParams({ event: storyId })
+  if (trailId) params.set('trail', trailId)
+  return historyPath(subject) + '?' + params
+}
+
+export function historyInquiryPath(subject: HistorySubject, storyId: string) {
+  return historyEventPath(subject, storyId) + '&view=evidence'
+}
+
 export function historyForLesson(bookId: string, chapterNumber: number, sectionNumber: number) {
   const subject = bookId.startsWith('chemistry-') ? 'chemistry' : bookId.startsWith('physics-') ? 'physics' : undefined
   if (!subject) return []
   return scienceHistories[subject].events
     .filter(({ lesson: [book, chapter, section] }) => book === bookId && chapter === chapterNumber && section === sectionNumber)
-    .map(({ id, title }) => ({ id, title, path: historyPath(subject) + '?event=' + id }))
+    .map(({ id, title }) => ({ id, title, path: historyEventPath(subject, id) }))
 }

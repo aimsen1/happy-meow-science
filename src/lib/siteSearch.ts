@@ -2,8 +2,10 @@ import { registry, type AnimationId } from '../components/animations/registry'
 import { animationTopics } from '../data/animationTopics'
 import { chemistryResourcePath, chemistryResources } from '../data/chemistry/resourceLinks'
 import { substances } from '../data/chemistry/substances'
-import { historyPath, scienceHistories } from '../data/history'
-import { historyTopics, type HistorySubject } from '../data/history/types'
+import { historyEventPath, historyInquiryPath, historyPath, scienceHistories } from '../data/history'
+import { historyInquiries } from '../data/history/inquiries'
+import { historyTrails } from '../data/history/trails'
+import { historySubjects, historyTopics } from '../data/history/types'
 import { formulas, units } from '../data/physics/reference'
 import { subjects } from '../data/subjects'
 import type { SubjectId } from '../types/curriculum'
@@ -29,18 +31,31 @@ const animationAliases: Partial<Record<AnimationId, string[]>> = {
   'optics-workbench': ['光路试验台', '光学实验台'],
   'gas-prep-lab': ['制氧气模拟', '制二氧化碳模拟'],
 }
-const historySubjects = ['chemistry','physics'] satisfies HistorySubject[]
 const entries: SearchEntry[] = [
   ...historySubjects.flatMap(subject => {
     const collection = scienceHistories[subject]
     const path = historyPath(subject)
     return [
       { title: collection.title, path, label: subjectName(subject) + ' · 拓展', terms: [subjectName(subject), '科学发展史'] },
-      ...collection.events.map(event => ({
-        title: event.title, path: path + '?event=' + event.id,
-        label: subjectName(subject) + ' · 科学史 · ' + event.date,
-        terms: [subjectName(subject), '科学史', historyTopics[event.topic], event.question, event.date],
+      ...historyTrails[subject].map(trail => ({
+        title: trail.title, path: historyEventPath(subject, trail.stops[0][0], trail.id),
+        label: subjectName(subject) + ' · 科学史专题',
+        terms: [subjectName(subject), '科学史', '专题导读', trail.question],
       })),
+      ...collection.events.flatMap(event => {
+        const story = {
+          title: event.title, path: historyEventPath(subject, event.id),
+          label: subjectName(subject) + ' · 科学史 · ' + event.date,
+          terms: [subjectName(subject), '科学史', historyTopics[event.topic], event.question, event.date],
+        }
+        const inquiry = historyInquiries[event.id]
+        if (!inquiry) return [story]
+        return [story, {
+          title: inquiry.title, path: historyInquiryPath(subject, event.id),
+          label: subjectName(subject) + ' · 证据练习',
+          terms: [subjectName(subject), '证据练习', event.title, ...inquiry.tasks.map(task => task.label)],
+        }]
+      }),
     ]
   }),
   ...(Object.keys(animationTopics) as AnimationId[]).map(id => ({
