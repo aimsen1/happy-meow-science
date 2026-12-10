@@ -7,7 +7,7 @@ import { examSourcePapers } from '../data/exams/sourcePapers'
 import { examProvinces, examYears } from '../types/exams'
 
 function open(path:string) {
-  return render(<MemoryRouter initialEntries={[path]} future={{v7_startTransition:true,v7_relativeSplatPath:true}}><App/></MemoryRouter>)
+  return render(<MemoryRouter initialEntries={[path]}><App/></MemoryRouter>)
 }
 
 beforeAll(()=>{

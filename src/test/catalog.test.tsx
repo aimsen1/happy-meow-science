@@ -8,7 +8,7 @@ import { bookPath, catalog, chapterPath, searchCatalog } from '../lib/catalog'
 import { readStudy } from '../lib/study'
 
 function open(path: string) {
-  return render(<MemoryRouter initialEntries={[path]} future={{ v7_startTransition:true, v7_relativeSplatPath:true }}><App/></MemoryRouter>)
+  return render(<MemoryRouter initialEntries={[path]}><App/></MemoryRouter>)
 }
 // jsdom does not implement the native dialog top layer.
 beforeAll(() => {

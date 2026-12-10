@@ -5,7 +5,7 @@ import { App } from '../App'
 import { filterStep, freshFilter, indicatorResult, metalResult, solutionResult } from '../data/chemistry/labModel'
 
 function open(path:string) {
-  return render(<MemoryRouter initialEntries={['/subject/chemistry'+path]} future={{v7_startTransition:true,v7_relativeSplatPath:true}}><App/></MemoryRouter>)
+  return render(<MemoryRouter initialEntries={['/subject/chemistry'+path]}><App/></MemoryRouter>)
 }
 const click = (name:string) => fireEvent.click(screen.getByRole('button',{name}))
 
