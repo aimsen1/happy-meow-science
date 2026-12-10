@@ -43,7 +43,7 @@ export function Home() {
       <div className="quick-grid">
         <Link to="/animations"><span className="quick-icon"><FlaskConical/></span><div><h3>动画实验室</h3><p>调整参数，观察图像和实验变化</p></div></Link>
         <Link to="/exams"><span className="quick-icon blue"><FileText/></span><div><h3>中考真题</h3><p>按年份、地区和学科查找试卷</p></div></Link>
-        <Link to="/mistakes"><span className="quick-icon amber"><BookMarked/></span><div><h3>我的错题本</h3><p>{pending} 道待复习错题</p></div></Link>
+        <Link to={pending ? "/mistakes?status=pending" : "/mistakes"}><span className="quick-icon amber"><BookMarked/></span><div><h3>我的错题本</h3><p>{pending} 道待复习错题</p></div></Link>
       </div>
     </section>
     <ExperimentPreviews/>
