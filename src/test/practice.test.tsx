@@ -8,7 +8,7 @@ import { exportStudy, importStudy, readStudy, updateStudy } from '../lib/study'
 const row = catalog.find(row => row.section.exercises.some(q => q.id === 'math-absolute-1'))!
 const practice = row.path + '&tab=practice'
 function mount(path: string) {
-  return render(<MemoryRouter initialEntries={[path]} future={{ v7_startTransition:true, v7_relativeSplatPath:true }}><App/></MemoryRouter>)
+  return render(<MemoryRouter initialEntries={[path]}><App/></MemoryRouter>)
 }
 const cards = () => Array.from(document.querySelectorAll<HTMLElement>('.exercise-card'))
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
