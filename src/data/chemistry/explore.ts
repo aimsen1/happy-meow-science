@@ -1,9 +1,8 @@
 import type { SectionFigure } from '../../types/curriculum'
-import { funExpansion, historyExpansion } from './exploreExpansion'
+import { funExpansion } from './exploreExpansion'
 
 export interface Article {
   title: string
-  year?: string
   figure: SectionFigure
   context: { title: string; explanation: string; figure: SectionFigure }
   paragraphs: string[]
@@ -90,69 +89,8 @@ export const chemistryExplore = {
   },
   history: {
     title: '化学科学史',
-    description: '沿着时间线，看称量、分类、材料和药物发现如何改变科学解释。',
-    articles: [
-      {
-        title:'拉瓦锡与定量称量',
-        year:'1789 年',
-        figure:{id:'physics-balance-physics',caption:'定量测量有助于核对质量在反应体系中的去向。'},
-        context:{title:'称量结果怎样排除一种解释',explanation:'若金属加热后固体增重，可提出“有成分从空气进入固体”。把原先没有称入的气体也计入，在封闭体系中就能同时比较固体增量和气体减量。此时守恒成为可借助数据核验的解释。',figure:{id:'chemistry-weighing-boundary',caption:'称整套装置与只称固体是两种不同的测量，比较前要先明确边界。'}},
-        paragraphs:[
-          '拉瓦锡把严谨称量用于燃烧等研究，还重视反应过程中气体的参与。他在 1789 年出版的著作系统展示了这种用实验和测量组织化学知识的方式。',
-          '称量思路可以迁移到今天的课堂：先确定装置、试剂和气体是否都计入，再用结果区分“物质消失”和“物质转移或反应”。',
-        ],
-        question:'为什么定量研究燃烧时只称剩下的固体通常不够？',
-        answer:'气体既可能来自产物，也可能参与反应。只称固体便漏掉系统中的部分物质。',
-        lesson:['chemistry-9a',5,1,'质量守恒定律'],
-        source:{label:'科学史研究所 · 拉瓦锡',url:'https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/'},
-      },
-      historyExpansion.dalton,
-      historyExpansion.avogadro,
-      {
-        title:'门捷列夫留下的空位',
-        year:'1869 年',
-        figure:{id:'chemistry-elements',caption:'现代元素周期表依据原子序数排列，可用元素格读出元素身份。'},
-        context:{title:'先有预测，再等证据',explanation:'预留空位并写下对相邻性质的推断，相当于提前约定将来该查什么。若新发现元素的性质不符合预期，分类方案就需要重新检查。这与发现后才解释为什么把元素放在某处的证据强度不同。',figure:{id:'chemistry-periodic-grid',caption:'现代周期表的前三周期节选。横向读周期，纵向观察同族化学性质的联系。'}},
-        paragraphs:[
-          '门捷列夫在 1869 年发表第一版周期表，综合相对原子质量与化学性质组织元素，并给一些尚未发现的元素预留位置。空位把一个分类方案变成了可检验的预测。',
-          '1913 年莫塞莱用 X 射线测量提供了按原子序数排列的实验证据。周期性的当代表述与核电荷数相联系。',
-        ],
-        question:'留空位为什么比强行塞入一个已知元素更有科学价值？',
-        answer:'空位能给出待检验的位置与性质预测，后来观测可以支持或挑战分类方案。',
-        lesson:['chemistry-9a',3,3,'元素与周期表'],
-        source:{label:'美国国家标准与技术研究院 · 莫塞莱与周期表',url:'https://www.nist.gov/news-events/news/2024/02/henry-moseley-and-periodic-table-elements'},
-      },
-      {
-        title:'电木与合成材料',
-        year:'1907 年',
-        figure:{id:'chemistry-polymer',caption:'交联结构会限制许多材料加热时的流动和重新塑形。'},
-        context:{title:'把“能成型”分成加工前和固化后',explanation:'如果样品在制造阶段可被制成特定形状，而固化后反复加热也很难恢复流动，这两条记录可以同时成立。观察时加上材料所处阶段，才能把加工特点、使用表现和回收方法讲清楚。',figure:{id:'chemistry-polymer-chains',caption:'对照较能滑动的链与交联网络，理解材料为什么在受热时表现不同。'}},
-        paragraphs:[
-          '贝克兰在 1907 年制得后来称为电木的早期全合成塑料。它用在开关、器具外壳等场景，把绝缘、形状稳定等性质带进日常产品。',
-          '材料创新要兼顾能否加工、使用时是否可靠，以及退休后如何处置。电木能在制造时成型，而固化后通常不容易再熔融塑形。',
-        ],
-        question:'为何注重使用时热稳定性的材料，有时不容易靠简单加热回收？',
-        answer:'交联会让分子链跨链连接，限制整体流动；能耐热和能反复熔塑不必同时具备。',
-        lesson:['chemistry-9b',12,3,'有机合成材料'],
-        source:{label:'美国化学会 · 电木发明史',url:'https://www.acs.org/education/whatischemistry/landmarks/bakelite.html'},
-      },
-      {
-        title:'屠呦呦团队如何找到青蒿素',
-        year:'20 世纪 70 年代',
-        figure:{id:'chemistry-evidence',caption:'从文献线索、对照实验到成分分离，需要多步证据。'},
-        context:{title:'一次有效不等于成分已经确定',explanation:'团队需比较多份样品的结果，再追问是哪部分成分与效果有关。分离后还要继续核对活性与结构，才能把“这份混合物有效”推进为“有证据支持某个化合物起作用”。',figure:{id:'chemistry-extraction-evidence',caption:'文献线索帮助提出问题，之后需要比较样品、分离和检验。'}},
-        paragraphs:[
-          '屠呦呦团队从古代文献获得启发，重新考虑提取条件，比较不同样品后逐步分离出有活性的成分。进一步研究确定了青蒿素的化学身份和结构。屠呦呦于 2015 年获诺贝尔生理学或医学奖。',
-          '实验中要区分混合提取物、分离出的化合物与药物制剂。植物资料可以提出假设，药物应用则需要系统检验和医学证据。',
-        ],
-        question:'发现某种植物提取物有效，为什么还要继续分离和测试？',
-        answer:'提取物可含许多成分，需找出起作用的物质并测定它的身份、作用和适用条件。',
-        lesson:['chemistry-9a',1,2,'化学实验与证据'],
-        source:{label:'诺贝尔奖官网 · 屠呦呦自述',url:'https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/'},
-      },
-      historyExpansion.fullerene,
-      historyExpansion.lithium,
-    ],
+    description: '从青铜到锂电池，读实验原件、历史照片与材料实物。',
+    articles: [],
   },
 } satisfies Record<string, Module>
 

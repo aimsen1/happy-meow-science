@@ -9,10 +9,15 @@ export function Dialog({ title, children, close, drawer = false, wide = false }:
     dialog.showModal()
     return () => dialog.close()
   }, [])
+  const dismiss = () => {
+    // Let the browser return focus to the trigger before the dialog unmounts.
+    ref.current?.close()
+    close()
+  }
   return <dialog ref={ref} className={'catalog-dialog' + (drawer ? ' directory-drawer' : '') + (wide?' catalog-dialog-wide':'')} aria-labelledby={titleId}
-    onCancel={event => { event.preventDefault(); close() }}
-    onClick={event => { if (event.target === ref.current) close() }}>
+    onCancel={event => { event.preventDefault(); dismiss() }}
+    onClick={event => { if (event.target === ref.current) dismiss() }}>
     <div className="dialog-inner"><div className="section-heading"><h2 id={titleId}>{title}</h2>
-      <button className="icon-button" onClick={close} aria-label="关闭弹窗"><X/></button></div>{children}</div>
+      <button className="icon-button" onClick={dismiss} aria-label="关闭弹窗"><X/></button></div>{children}</div>
   </dialog>
 }

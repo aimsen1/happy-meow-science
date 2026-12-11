@@ -51,7 +51,7 @@ export interface LessonMap {
 export type ExerciseEvidence =
   | { kind: 'table'; caption: string; headers: string[]; rows: string[][] }
   | { kind: 'plot'; caption: string; x: string; y: string; xTicks: number[]; yTicks: number[];
-      axes?: 'cartesian'; series: { label: string; points: [number, number][] }[] }
+      axes?: 'cartesian'; showPoints?: boolean; series: { label: string; points: [number, number][] }[] }
   | { kind: 'bars'; caption: string; unit: string; ticks: number[];
       bars: [label: string, value: number][]; touching?: boolean }
   | { kind: 'diagram'; caption: string; marks: DiagramMark[] }
@@ -62,6 +62,14 @@ export type DiagramMark =
   | { type: 'circle'; x: number; y: number; r: number; tone?: 'accent' | 'second' | 'dash' | 'fill' | 'shade' | 'open' | 'dot' }
   | { type: 'text'; x: number; y: number; label: string }
 
+export interface PhotoAnnotation {
+  /** Coordinates measured as percentages from the image's top left. */
+  x: number
+  y: number
+  label: string
+  description: string
+}
+
 export interface LessonPhoto {
   file: string
   width: number
@@ -70,6 +78,7 @@ export interface LessonPhoto {
   caption: string
   author: string
   source: string
+  sourceName?: string
   license: string
   licenseUrl?: string
 }

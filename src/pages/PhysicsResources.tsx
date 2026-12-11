@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Calculator, Camera, Droplets, Ruler, Scale, Thermometer, Zap, Focus } from 'lucide-react'
+import { ArrowRight, BookOpen, Calculator, Camera, Droplets, Landmark, Ruler, Scale, Thermometer, Zap, Focus } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { books } from '../data/books'
 import { units, formulas, referenceGroups, type ReferenceGroup } from '../data/physics/reference'
@@ -18,6 +18,7 @@ const resources = [
   { label:animationTopics['pressure-lab'], description:'移动探头，比较不同深度和液体的压强', to:'/animations/pressure-lab', Icon:Droplets },
   { label:animationTopics['melting-lab'], description:'调加热功率，记录温度曲线，比较熔化过程', to:'/animations/melting-lab', Icon:Thermometer },
   { label:'生活中的物理', description:'从真实照片读懂实验、现象和日常设备', to:root+'/life', Icon:Camera },
+  { label:'物理科学史', description:'看历史仪器和原件，沿时间线阅读关键实验', to:root+'/history', Icon:Landmark },
   { label:'物理公式合集', description:'查符号、使用条件与代入实例', to:root+'/reference', Icon:Calculator },
   { label:'物理单位速查', description:'查常用单位和换算关系', to:root+'/reference?mode=units', Icon:Ruler },
 ]

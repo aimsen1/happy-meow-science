@@ -1,16 +1,113 @@
-import { Link,useParams } from 'react-router-dom'
-import { ExperimentPreviews } from '../components/ExperimentPreviews'
+import { useState } from 'react'
+import { Archive, ArrowLeft, BookOpen, Search } from 'lucide-react'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { ExperimentCards, experimentIds } from '../components/ExperimentPreviews'
+import { FormulaText } from '../components/FormulaText'
 import { Experiment } from '../components/animations/Experiment'
-import { isAnimation } from '../components/animations/registry'
-import { catalog } from '../lib/catalog'
+import { isAnimation, registry, type AnimationId } from '../components/animations/registry'
+import { animationGuides } from '../data/animationGuides'
+import { animationTopics } from '../data/animationTopics'
+import { historyForExperiment } from '../data/history'
+import { subjects } from '../data/subjects'
+import { catalog, normalizeSearch } from '../lib/catalog'
 import { NotFound } from './NotFound'
 
-export function AnimationLab(){
-  const {animationId}=useParams()
-  if(animationId && !isAnimation(animationId))return <NotFound/>
-  const row=catalog.find(row=>row.section.animationIds.includes(animationId??''))
-  return <div className="lab-page"><h1>动画实验室</h1>
-    {animationId&&isAnimation(animationId)?<><div className="lab-links"><Link to="/animations">全部实验</Link>
-      {row&&<Link to={row.path+'&tab=animations'}>{row.label} · 本节动画</Link>}</div><Experiment key={animationId} id={animationId}/></>
-      : <ExperimentPreviews all/>}</div>
+const experiments = experimentIds.map(id => {
+  const subject = subjects.find(item => item.id === registry[id].subject)!
+  const histories = historyForExperiment(id)
+  const { summary, aliases = [] } = animationGuides[id]
+  const terms = normalizeSearch([animationTopics[id], subject.name, summary, ...aliases,
+    ...histories.map(({ event }) => event.title)].join(' '))
+  return { id, subject: subject.id, histories, terms }
+})
+
+function ExperimentDirectory() {
+  const [params, setParams] = useSearchParams()
+  const subject = subjects.find(item => item.id === params.get('subject'))
+  const query = params.get('q') ?? ''
+  const onlyHistory = params.get('history') === '1'
+  const tokens = normalizeSearch(query).trim().split(/\s+/).filter(Boolean)
+  const results = experiments.filter(experiment =>
+    (!subject || experiment.subject === subject.id)
+    && (!onlyHistory || experiment.histories.length > 0)
+    && tokens.every(token => experiment.terms.includes(token)))
+
+  function setFilter(name: 'subject' | 'q' | 'history', value: string) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(name, value)
+    else next.delete(name)
+    setParams(next, { replace: name === 'q' })
+  }
+
+  return <section className="experiment-previews lab-directory" aria-label="查找互动实验">
+    <div className="lab-filters">
+      <div className="lab-subject-filters" role="group" aria-label="按学科筛选">
+        <button className="btn-outline" type="button" aria-pressed={!subject} onClick={() => setFilter('subject', '')}>全部学科</button>
+        {subjects.map(item => <button key={item.id} className="btn-outline" type="button"
+          aria-pressed={subject === item} onClick={() => setFilter('subject', item.id)}>{item.name}</button>)}
+      </div>
+      <label className="lab-filter-search"><Search size={17} aria-hidden="true"/>
+        <span className="sr-only">搜索互动实验</span>
+        <input type="search" value={query} placeholder="搜索实验名称、知识点或人物"
+          onChange={event => setFilter('q', event.currentTarget.value)}/>
+      </label>
+      <label className="lab-history-filter">
+        <input type="checkbox" checked={onlyHistory} onChange={event => setFilter('history', event.currentTarget.checked ? '1' : '')}/>
+        有科学史导读
+      </label>
+      <p className="lab-result-count" role="status">找到 {results.length} / {experiments.length} 项实验</p>
+    </div>
+    {results.length > 0
+      ? <ExperimentCards ids={results.map(experiment => experiment.id)} search={params.toString()}/>
+      : <div className="book-volume lab-empty">
+        <p>当前条件下没有匹配的实验。</p>
+        <button className="btn-outline" type="button" onClick={() => setParams({})}>清除筛选</button>
+      </div>}
+  </section>
+}
+
+function ExperimentDetail({ id }: { id: AnimationId }) {
+  const [params] = useSearchParams()
+  const [showGuide, setShowGuide] = useState(false)
+  const histories = experiments.find(experiment => experiment.id === id)!.histories
+  const lessons = catalog.filter(row => row.section.animationIds.includes(id))
+  const firstLesson = lessons[0]
+
+  return <>
+    <nav className="lab-links" aria-label="实验学习入口">
+      <Link to={{ pathname: '/animations', search: params.toString() }}><ArrowLeft size={16} aria-hidden="true"/>返回实验列表</Link>
+      {firstLesson && <Link to={firstLesson.path + '&tab=animations'}><BookOpen size={16} aria-hidden="true"/>{firstLesson.section.title} · 教材课时</Link>}
+      {histories.length > 0 && <button id="lab-history-toggle" className="text-link" type="button"
+        aria-controls="lab-history-guide" aria-expanded={showGuide} onClick={() => setShowGuide(current => !current)}>
+        <Archive size={16} aria-hidden="true"/>科学史导读
+      </button>}
+    </nav>
+    {histories.length > 0 && <section id="lab-history-guide" className="book-volume lab-history-guide"
+      aria-labelledby="lab-history-toggle" hidden={!showGuide}>
+      <ul>{histories.map(({ event, path, inquiryPath }) => <li key={event.id}>
+        <h3><FormulaText>{event.title}</FormulaText></h3>
+        <p><FormulaText>{event.labCue ?? ''}</FormulaText></p>
+        <div className="volume-actions">
+          <Link className="btn-outline" to={path} aria-label={'读故事与史料：' + event.title}>读故事与史料</Link>
+          {inquiryPath && <Link className="btn-outline" to={inquiryPath} aria-label={'做证据练习：' + event.title}>做证据练习</Link>}
+        </div>
+      </li>)}</ul>
+    </section>}
+    <Experiment id={id}/>
+    {lessons.length > 1 && <details className="book-volume lab-lesson-links">
+      <summary>关联教材课时（{lessons.length}）</summary>
+      <ul>{lessons.map(row => <li key={row.path}>
+        <Link className="text-link" to={row.path + '&tab=animations'}>{row.book.title} · {row.number} {row.section.title}</Link>
+      </li>)}</ul>
+    </details>}
+  </>
+}
+
+export function AnimationLab() {
+  const { animationId } = useParams()
+  if (animationId !== undefined && !isAnimation(animationId)) return <NotFound/>
+  return <div className="lab-page">
+    <h1>动画实验室</h1>
+    {animationId ? <ExperimentDetail key={animationId} id={animationId}/> : <ExperimentDirectory/>}
+  </div>
 }

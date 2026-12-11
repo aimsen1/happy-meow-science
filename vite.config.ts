@@ -9,6 +9,7 @@ export default defineConfig({
       output: {
         onlyExplicitManualChunks: true,
         manualChunks(id) {
+          if (/\/node_modules\/(?:react|react-dom|react-router(?:-dom)?|scheduler|@remix-run\/router)\//.test(id)) return 'react-vendor'
           if (id.includes('/node_modules/katex/')) return 'formulas'
           if (id.includes('/src/data/physics/inquiry')) return 'physics-inquiry'
           if (id.includes('/src/data/math/review')) return 'math-review'

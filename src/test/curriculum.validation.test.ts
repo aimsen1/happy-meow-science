@@ -9,7 +9,15 @@ import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { lessonFigures, mathFigures } from '../components/MathFigure'
 import { chemistryExploreIndex } from '../data/chemistry/explore'
+import { historyInquiries } from '../data/history/inquiries'
+import { historyTrails } from '../data/history/trails'
+import { historySubjects } from '../data/history/types'
+import { gw150914 } from '../data/history/gw150914'
+import { scienceHistories } from '../data/history'
+import { historyArchive } from '../data/history/exhibits'
+import { fullereneMass, jupiterObservations } from '../data/history/observations'
 import { animationTopics } from '../data/animationTopics'
+import { animationGuides } from '../data/animationGuides'
 import { mathLessonFigures } from '../components/MathLessonFigures'
 import { physicsLessonFigures } from '../components/PhysicsLessonFigures'
 import { chemistryLessonFigures } from '../components/chemistryFigures/LessonMaps'
@@ -222,7 +230,7 @@ describe('教材数据校验', () => {
   })
   it('化学拓展的图解、实验和课时链接均有效', () => {
     expect(chemistryExploreIndex.map(([id])=>id)).toEqual(['life','fun','history'])
-    for (const [id,module] of chemistryExploreIndex.filter(([id])=>id!=='life')) {
+    for (const [id,module] of chemistryExploreIndex.filter(([id])=>id==='fun')) {
       expect(module.articles,id).toHaveLength(8)
       for (const article of module.articles) {
         const [book,chapter,section] = article.lesson
@@ -237,6 +245,114 @@ describe('教材数据校验', () => {
         }
       }
     }
+  })
+  it('每项动画在实验目录中都有可操作的说明', () => {
+    expect(Object.keys(animationGuides)).toEqual(Object.keys(animationTopics))
+    expect(Object.values(animationGuides).every(guide => guide.summary.trim())).toBe(true)
+  })
+  it('两科科学史的史料、来源、课时和互动链接均有效', () => {
+    const ids = new Set<string>()
+    const files = new Set<string>()
+    for (const [subject, history] of Object.entries(scienceHistories)) {
+      expect(history.events.length).toBeGreaterThanOrEqual(15)
+      expect(new Set(history.events.map(event=>event.era))).toEqual(new Set(Object.keys(history.eras)))
+      for (const event of history.events) {
+        expect(ids.has(event.id), event.id).toBe(false)
+        ids.add(event.id)
+        expect(event.id).toMatch(/^[a-z]+(?:-[a-z]+)*$/)
+        const [bookId, chapterNumber, sectionNumber] = event.lesson
+        const book = books.find(book=>book.id===bookId && book.subject===subject)
+        const section = book?.chapters.find(chapter=>chapter.number===chapterNumber)?.sections[sectionNumber-1]
+        expect(section,event.id).toBeDefined()
+        if (event.animation) {
+          expect(Object.hasOwn(animationTopics, event.animation), event.id).toBe(true)
+          expect(event.labCue?.trim(), event.id).toBeTruthy()
+        }
+        if (event.related) expect(scienceHistories[event.related[0]].events.some(item=>item.id===event.related?.[1]),event.id).toBe(true)
+        const views = historyArchive(event)
+        expect(new Set(views.map(view => view.label)).size, event.id).toBe(views.length)
+        for (const { photo, points = [] } of views) {
+          expect(existsSync(join('public', photo.file)), photo.file).toBe(true)
+          expect(files.has(photo.file), photo.file).toBe(false)
+          files.add(photo.file)
+          expect(photo.width * photo.height).toBeGreaterThan(0)
+          expect(photo.alt && photo.caption && photo.author && photo.license).toBeTruthy()
+          expect(photo.source).toMatch(/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/)
+          if (photo.license.startsWith('CC')) expect(photo.licenseUrl).toMatch(/^https:\/\/creativecommons\.org\//)
+          expect(new Set(points.map(point => point.label)).size, photo.file).toBe(points.length)
+          for (const point of points) {
+            expect(point.label && point.description, photo.file).toBeTruthy()
+            expect([point.x, point.y].every(value => value > 0 && value < 100), photo.file).toBe(true)
+          }
+        }
+        expect(event.source[1]).toMatch(/^https:\/\//)
+        for (const paragraph of [event.title, event.question, ...event.story, ...event.check]) {
+          for (const [,formula] of paragraph.matchAll(/\$([^$]+)\$/g)) {
+            expect(()=>katex.renderToString(formula,{throwOnError:true}),event.id).not.toThrow()
+          }
+        }
+      }
+    }
+    expect(files.size).toBeGreaterThanOrEqual(38)
+  })
+  it('科学史证据练习有作品归属、可读数据及可核对的选项', () => {
+    for (const science of Object.values(scienceHistories)) {
+      expect(science.events.filter(event => historyInquiries[event.id]).length).toBeGreaterThanOrEqual(5)
+    }
+    const stories = Object.values(scienceHistories).flatMap(science => science.events)
+    for (const [storyId, inquiry] of Object.entries(historyInquiries)) {
+      expect(stories.some(story => story.id === storyId), storyId).toBe(true)
+      expect(inquiry?.source[1], storyId).toMatch(/^https:\/\//)
+      expect(inquiry?.tasks.length, storyId).toBeGreaterThanOrEqual(2)
+      for (const task of inquiry?.tasks ?? []) {
+        expect(new Set(task.choices).size, task.label).toBe(3)
+        expect(task.choices[task.answer], task.label).toBeTruthy()
+        expect(task.feedback.every(Boolean), task.label).toBe(true)
+        const { observation } = task
+        if (observation.kind === 'table') {
+          for (const row of observation.rows) expect(row.length, task.label).toBe(observation.headers.length)
+        }
+        if (observation.kind === 'bars') {
+          expect(observation.bars.every(([,count]) => count >= 0 && count <= observation.ticks.at(-1)!), task.label).toBe(true)
+        }
+      }
+    }
+    expect(Object.values(historyInquiries).flatMap(inquiry => inquiry?.tasks ?? [])).toHaveLength(21)
+    expect(jupiterObservations.map(record => record.offsets?.length ?? null)).toEqual([3, 4, 4, null, 2])
+    expect(jupiterObservations[0].offsets).toEqual([-1.5, 2, 12])
+    expect(fullereneMass.observed / fullereneMass.carbon12).toBe(60)
+    expect(gw150914.map(([time]) => time)).toEqual(Array.from({length:121}, (_, index) => index+325))
+    expect(gw150914.every(([,h1,l1]) => [h1,l1].every(sample => Number.isFinite(sample) && Math.abs(sample) <= 1.2))).toBe(true)
+  })
+  it('两科的专题导读依时代顺序连接同学科故事，证据任务标识可用于保存进度', () => {
+    for (const subject of historySubjects) {
+      const routes = historyTrails[subject]
+      expect(routes.length).toBeGreaterThanOrEqual(3)
+      expect(new Set(routes.flatMap(route=>route.stops.map(([id])=>id)))).toEqual(new Set(scienceHistories[subject].events.map(event=>event.id)))
+      expect(new Set(routes.map(route=>route.id)).size).toEqual(routes.length)
+      for (const route of routes) {
+        expect(route.stops.length).toBeGreaterThanOrEqual(3)
+        const order = route.stops.map(([id,cue]) => {
+          expect(cue).toBeTruthy()
+          return scienceHistories[subject].events.findIndex(event=>event.id===id)
+        })
+        expect(order[0]).toBeGreaterThanOrEqual(0)
+        expect(order.slice(1).every((index,i)=>index>order[i]),route.id).toBe(true)
+      }
+    }
+    for (const inquiry of Object.values(historyInquiries)) {
+      const ids = inquiry?.tasks.map(task=>task.id) ?? []
+      expect(new Set(ids).size).toBe(ids.length)
+      expect(ids.every(id=>/^[a-z]+(?:-[a-z]+)*$/.test(id))).toBe(true)
+    }
+  })
+  it('科学史里的关键公式保留 LaTeX 反斜杠与化学式标记', () => {
+    const matter = scienceHistories.chemistry.events.find(event=>event.id==='avogadro')
+    const pressure = scienceHistories.physics.events.find(event=>event.id==='torricelli')
+    expect(matter?.story.join(' ')).toContain('\\ce{2H2 + O2 -> 2H2O}')
+    expect(pressure?.story.join(' ')).toContain('p\\approx\\rho gh')
+    const incline = scienceHistories.physics.events.find(event=>event.id==='incline')
+    expect(incline?.check[1]).toContain('2\\times 2^2=8\\ \\mathrm{cm}')
   })
   it('化学 42 个课时都配有五项精讲、实物照片、至少两张不同图和一道自检', () => {
     const sections = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))

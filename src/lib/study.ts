@@ -1,4 +1,5 @@
 import { catalog } from './catalog'
+import { emptyHistoryProgress, mergeHistoryProgress, readHistoryProgress, type HistoryProgress } from './historyProgress'
 
 export interface Study {
   recent: string
@@ -6,6 +7,7 @@ export interface Study {
   mistakeIds: string[]
   favoriteIds: string[]
   masteredIds: string[]
+  history?: HistoryProgress
 }
 export type ExerciseList = 'mistakeIds' | 'favoriteIds' | 'masteredIds'
 export const studyChanged = 'happy-meow:study-changed'
@@ -25,12 +27,14 @@ export function readStudy(): Study {
   if (memoryOnly) return transient
   try {
     const data = JSON.parse(localStorage.getItem(key) || '{}')
+    const history = readHistoryProgress(data?.history)
     return {
       recent: validPaths.has(data?.recent) ? data.recent : '',
       completed: knownIds(data?.completed, validPaths),
       mistakeIds: knownIds(data?.mistakeIds, exerciseIds),
       favoriteIds: knownIds(data?.favoriteIds, exerciseIds),
       masteredIds: knownIds(data?.masteredIds, exerciseIds),
+      ...(history ? { history } : {}),
     }
   } catch { return empty }
 }
@@ -42,6 +46,12 @@ export function updateStudy(change: Partial<Study> | ((current: Study) => Partia
   try { localStorage.setItem(key, JSON.stringify(next)) } catch { memoryOnly = true }
   window.dispatchEvent(new Event(studyChanged))
   return next
+}
+
+export function updateHistoryProgress(change: (previous: HistoryProgress) => HistoryProgress) {
+  const current = readStudy().history ?? emptyHistoryProgress
+  const next = change(current)
+  if (next !== current) updateStudy({ history: next })
 }
 
 export function toggleExercise(list: ExerciseList, id: string) {
@@ -73,6 +83,8 @@ export function importStudy(text: string) {
   const file = JSON.parse(text)
   if (file?.format !== 'happy-meow-study' || file.version !== 1 || !file.study) throw new Error('请选择快乐喵导出的第 1 版学习记录。')
   const incoming = file.study
+  const history = readHistoryProgress(incoming.history)
+  if (Object.hasOwn(incoming, 'history') && !history) throw new Error('备份中的科学史进度格式无效。')
   if (incoming.recent !== '' && !validPaths.has(incoming.recent)) throw new Error('最近学习的小节无效。')
   const lists = ['completed', 'mistakeIds', 'favoriteIds', 'masteredIds'] as const
   for (const list of lists) {
@@ -84,6 +96,7 @@ export function importStudy(text: string) {
   return updateStudy(current => {
     const merged = { ...current, recent: current.recent || incoming.recent }
     for (const list of lists) merged[list] = [...new Set<string>([...current[list], ...incoming[list]])]
+    if (history) merged.history = mergeHistoryProgress(current.history ?? emptyHistoryProgress, history)
     return merged
   })
 }

@@ -20,7 +20,6 @@
 .chemistry-article .guided-example { margin-bottom:.8rem; }
 .chemistry-article h2 { margin: 0 0 .5rem; }
 .chemistry-article p { margin: .6rem 0; line-height: 1.65; }
-.chemistry-year { color: var(--brand); font-weight: 650; }
 .chemistry-life > h1 { margin:.62rem 0 .24rem; font-size:clamp(1.7rem,4vw,2.55rem); font-weight:800; line-height:1.2; }
 .chem-life-filters { display:flex; flex-wrap:wrap; gap:.45rem; margin:0 0 1.1rem; }
 .chem-life-filters [aria-pressed="true"], .chem-life-options [aria-pressed="true"] { border-color:var(--brand); color:var(--brand); background:var(--bg); }
