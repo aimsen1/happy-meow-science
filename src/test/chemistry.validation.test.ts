@@ -3,6 +3,8 @@ import { join } from 'node:path'
 import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { describe, expect, it } from 'vitest'
+import { atlas } from '../data/chemistry/atlas'
+import { catalog } from '../lib/catalog'
 import { books } from '../data/books'
 import { equipmentDrawings } from '../components/chemistryFigures/Equipment'
 import { elementPhotos } from '../data/chemistry/elementPhotos'
@@ -18,6 +20,25 @@ import { chemistryLifeCases } from '../data/chemistry/lifeCases'
 import { substancePhotos } from '../components/SubstanceImages'
 import { atomCounts } from '../lib/chemicalComposition'
 import { matchesChem } from '../pages/ChemistryResourceFrame'
+
+it('逐点读覆盖两册课题和实验，双图有效，每条笔记可被检索', () => {
+  const rows=catalog.filter(row=>row.book.subject==='chemistry')
+  expect(Object.keys(atlas)).toEqual(rows.map(row=>row.number))
+  for (const {number,content} of rows) {
+    const note=atlas[number]
+    expect(new Set(note.photos).size).toBe(2)
+    for(const photo of note.photos) expect(Object.hasOwn(chemistryGallery,photo),number).toBe(true)
+    expect(note.summary && note.answer && note.cue && note.extend,number).toBeTruthy()
+    expect(note.groups.length).toBeGreaterThanOrEqual(2)
+    for (const {points} of note.groups) {
+      expect(new Set(points.map(([label])=>label)).size).toBe(points.length)
+      for(const [label,explanation] of points) {
+        expect(label && explanation,number).toBeTruthy()
+        expect(content).toContain(explanation)
+      }
+    }
+  }
+})
 
 const lessonPaths = books.filter(book=>book.subject==='chemistry').flatMap(book=>
   book.chapters.flatMap(chapter=>chapter.sections.map((section,index)=>({
@@ -74,8 +95,8 @@ describe('化学实验与速查数据',()=>{
   it('物质图片和 14 张生活照片均有本地资源、署名及许可证',()=>{
     expect(substances.filter(([id])=>substancePhotos(id).length>0).length).toBeGreaterThanOrEqual(60)
     expect(substancePhotos('carbon')).toHaveLength(2)
-    expect(chemistryLifeCases).toHaveLength(14)
-    expect(new Set(chemistryLifeCases.map(story=>story.photo)).size).toBe(14)
+    expect(chemistryLifeCases).toHaveLength(20)
+    expect(new Set(chemistryLifeCases.map(story=>story.photo)).size).toBe(20)
     for (const photo of Object.values(chemistryGallery)) {
       expect(existsSync(join('public',photo.file)),photo.file).toBe(true)
       expect(photo.width*photo.height).toBeGreaterThan(0)

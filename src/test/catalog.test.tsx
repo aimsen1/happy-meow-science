@@ -286,12 +286,37 @@ describe('分册、章节与搜索', () => {
   })
 })
 
+describe('化学逐点读', () => {
+  it('从首页查单个知识点，进入课时后能翻看双图和解析', () => {
+    const view=open('/subject/chemistry')
+    fireEvent.click(screen.getByText(/按单元翻笔记/))
+    fireEvent.change(screen.getByLabelText('查找化学笔记'), {target:{value:'液封'}})
+    const link=view.container.querySelector('.reading-row')!
+    expect(link).toHaveAttribute('href',expect.stringContaining('/ch-6?section=s-2'))
+    fireEvent.click(link)
+    expect(view.container.querySelectorAll('.reading-pair img')).toHaveLength(2)
+    fireEvent.click(screen.getByText('核对读图思路'))
+    expect(screen.getByText(/比较速率还要考虑颗粒大小/)).toBeVisible()
+    expect(searchSite('液封').some(item=>item.path.endsWith('/ch-6?section=s-2'))).toBe(true)
+  })
+  it('生活问题可分享和搜索，答后能返回完整列表', () => {
+    const path='/subject/chemistry/explore/life?case=syrup'
+    expect(searchSite('糖浆放凉').some(item=>item.path===path)).toBe(true)
+    const view=open(path)
+    expect(view.container.querySelectorAll('.chem-life-question')).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button',{name:'24 g'}))
+    expect(screen.getByText('答对了。')).toBeVisible()
+    fireEvent.click(screen.getByText('查看全部生活案例'))
+    expect(view.container.querySelectorAll('.chem-life-question')).toHaveLength(20)
+  })
+})
+
 describe('专题导读和科学史进度', () => {
   it('可从导读进入路线，沿指定顺序阅读，并在重新打开后保留已读标记', () => {
     const view = open('/subject/chemistry/explore/history')
     fireEvent.click(screen.getByText('专题导读'))
     const guides = within(screen.getByRole('navigation', { name: '科学史阅读路线' }))
-    expect(guides.getAllByRole('link')).toHaveLength(4)
+    expect(guides.getAllByRole('link')).toHaveLength(5)
     fireEvent.click(guides.getByRole('link', { name: /从天平读数到原子核/ }))
     expect(screen.getByRole('heading', { name: '波义耳让猜想接受实验' })).toHaveFocus()
     expect(screen.getByText('路线第 1 / 6 则')).toBeVisible()

@@ -8,6 +8,7 @@ import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 import { MathFigure } from './MathFigure'
 import { PhotoFigure } from './PhotoFigure'
+import { ChemistryReading } from './ChemistryReading'
 import { ChemistryReasoning } from './ChemistryReasoning'
 import { ConceptDetails, LessonMap } from './LessonMap'
 import { ConceptComparisons } from './ConceptComparisons'
@@ -159,7 +160,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
         {section.chemistryCase && <nav className="chem-jumps" aria-label="本节学习导航">
           {[
-            ['.lesson-map', '本节重点'], ['.chem-reasoning', '推理练习'],
+            ['.reading-lesson', '课本逐点读'], ['.lesson-map', '本节重点'], ['.chem-reasoning', '推理练习'],
             ['.concept-outline', '概念精讲'], ['.concept-check', '课末自检'],
           ].map(([selector, label]) => <button type="button" key={selector} onClick={event => {
             const target = event.currentTarget.closest('#module-panel')?.querySelector<HTMLElement>(selector)
@@ -167,6 +168,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
             target?.scrollIntoView({ block: 'start' })
           }}>{label}</button>)}
         </nav>}
+        {section.chemistryCase && <ChemistryReading key={'reading-' + chapter.id + section.id} chapter={chapter.number} section={section.id}/>}
         {section.lessonMap&&<LessonMap map={section.lessonMap}
           onPractice={!section.visualExample&&section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice','visual'):undefined}/>}
         {section.chemistryCase && <ChemistryReasoning key={chapter.id + section.id} activity={section.chemistryCase}/>}

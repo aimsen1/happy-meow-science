@@ -2,6 +2,7 @@ import { registry, type AnimationId } from '../components/animations/registry'
 import { animationTopics } from '../data/animationTopics'
 import { animationGuides } from '../data/animationGuides'
 import { chemistryResourcePath, chemistryResources } from '../data/chemistry/resourceLinks'
+import { chemistryLifeCases } from '../data/chemistry/lifeCases'
 import { substances } from '../data/chemistry/substances'
 import { historyEventPath, historyInquiryPath, historyPath, scienceHistories } from '../data/history'
 import { historyInquiries } from '../data/history/inquiries'
@@ -57,6 +58,10 @@ const entries: SearchEntry[] = [
     label: subjectName(registry[id].subject) + ' · 互动实验',
     terms: [subjectName(registry[id].subject), '互动动画', animationGuides[id].summary],
     aliases: [...(animationGuides[id].aliases ?? [])],
+  })),
+  ...chemistryLifeCases.map(item=>({
+    title: item.title, path: '/subject/chemistry/explore/life?case='+item.id,
+    label: '化学与生活 · '+item.topic, terms: ['化学', item.scene, ...item.clues],
   })),
   ...chemistryResources.map(([id, title, description]) => ({
     title, path: chemistryResourcePath(id), label: '化学 · 学习工具',

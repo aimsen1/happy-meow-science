@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { PhotoFigure } from '../components/PhotoFigure'
 import { chemistryGallery } from '../data/chemistry/gallery'
 import { chemistryLifeCases, lifeTopics, type ChemistryLifeCase, type LifeTopic } from '../data/chemistry/lifeCases'
@@ -46,7 +46,13 @@ function LifeStory({story}:{story:ChemistryLifeCase}) {
 }
 
 export function ChemistryLife() {
+  const [params,setParams]=useSearchParams()
+  const selectedCase=chemistryLifeCases.find(item=>item.id===params.get('case'))
   const [topic,setTopic]=useState<LifeTopic|'全部'>('全部')
+  if (selectedCase) return <>
+      <button className="btn-outline" type="button" onClick={()=>setParams({})}>查看全部生活案例</button>
+      <LifeStory key={selectedCase.id} story={selectedCase}/>
+  </>
   return <>
     <div className="chem-life-filters" role="group" aria-label="筛选生活场景">
       {(['全部',...lifeTopics] as const).map(item=><button key={item} className="btn-outline" type="button" aria-pressed={topic===item} onClick={()=>setTopic(item)}>{item}</button>)}

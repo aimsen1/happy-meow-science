@@ -1,3 +1,4 @@
+import { readingFor } from '../data/chemistry/atlas'
 import { books } from '../data/books'
 import { subjects } from '../data/subjects'
 import type { Book, Chapter, Section } from '../types/curriculum'
@@ -12,7 +13,10 @@ const comparisonText = (section: Section) => section.conceptComparisons?.flatMap
 export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => chapter.sections.map((section, index) => {
   const subjectName = subjects.find(subject => subject.id === book.subject)!.name
   const label = subjectName + ' · ' + book.title + ' · ' + chapter.title
-  const content = [section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
+  const reading = section.chemistryCase && readingFor(chapter.number, section.id)
+  const readingText = reading ? [reading.cue, reading.answer, reading.summary, reading.extend,
+    ...reading.groups.flatMap(g => [g.title, ...g.points.flat()])].join(' ') : ''
+  const content = [readingText, section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
     section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',
     comparisonText(section),
     ...(section.chemistryCase ? [section.chemistryCase.title, section.chemistryCase.prompt,
@@ -20,7 +24,7 @@ export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => ch
     section.visualExample?.prompt ?? '', section.visualExample?.evidence?.caption ?? '',
     ...section.knowledge.flatMap(k => [k.title, k.explanation, k.tip ?? '', ...(k.details ?? []), k.figure?.caption ?? '']),
     ...section.pitfalls.flatMap(p => [p.cause, p.guide, p.example]), ...section.examPoints.map(p => p.title), ...section.exercises.flatMap(q => q.tags)].join(' ')
-  return { book, chapter, section, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }
+  return { book, chapter, section, readingText, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }
 })))
 
 export function normalizeSearch(text: string) {
@@ -36,7 +40,7 @@ export function searchCatalog(query: string) {
       const section = row.section
       let path = row.path
       const comparisons = normalizeSearch(comparisonText(section))
-      if (!matches(section.title) && !matches(row.chapter.title) && !terms.every(term => comparisons.includes(term))) {
+      if (!terms.every(term => normalizeSearch(row.readingText).includes(term)) && !matches(section.title) && !matches(row.chapter.title) && !terms.every(term => comparisons.includes(term))) {
         if (section.pitfalls.some(p => matches(p.cause + p.guide + p.example))) path += '&tab=pitfalls'
         else if (section.examPoints.some(p => matches(p.title))) path += '&tab=exams'
         else if (section.exercises.some(q => q.tags.some(matches)) && !section.knowledge.some(k => matches([k.title,k.explanation,...(k.details ?? [])].join(' ')))) path += '&tab=practice'

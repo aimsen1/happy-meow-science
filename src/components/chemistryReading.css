@@ -1,0 +1,34 @@
+.chem-reading {
+  margin: 1rem 0;
+  padding: clamp(.75rem, 2vw, 1.4rem);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 6rem;
+}
+.chem-reading h2, .chem-reading h3 { margin: .35rem 0; line-height: 1.55; }
+.chem-reading small { color: var(--muted); display: block; }
+.chem-reading details { border-top: 1px solid var(--border); margin-top: .4rem; }
+.chem-reading summary { cursor: pointer; padding: .7rem 0; font-weight: 700; }
+.chem-reading dl, .chem-reading dd { margin: 0; }
+.chem-reading dl div { display: grid; grid-template-columns: 7em 1fr; gap: .6rem; padding: .5rem; }
+.chem-reading dt { font-weight: bold; color: var(--brand); }
+.chem-reading dl div:nth-child(odd), .reading-tip, .reading-links a { background: var(--tint); border-radius: .6rem; }
+.reading-links { display: flex; gap: .5rem; flex-wrap: wrap; }
+.reading-links a, .reading-tip { padding: .6rem .8rem; }
+.reading-links a, .reading-row { color: var(--brand); text-decoration: underline; text-underline-offset: .2em; }
+.reading-row { display: block; padding: .6rem 0; text-decoration: none; }
+.reading-row:hover strong { text-decoration: underline; }
+.reading-index input { width: 100%; padding: .65rem; border-radius: .5rem; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 1rem; }
+.reading-pair { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.reading-pair .photo-figure img { height: clamp(10rem, 22vw, 15rem); }
+@media (max-width: 600px) {
+  .chem-reading dl div { display: block; }
+  .reading-pair { grid-template-columns: 1fr; gap: 0; }
+}
+.reading-pair .photo-credit { display: flex; flex-wrap: wrap; gap: .1rem .55rem; }
+.chem-reading .reading-tip, .chem-reading .reading-answer p { margin: .8rem 0; }
+.chem-reading .reading-answer { background: var(--tint); border-radius: .7rem; padding: 0 .75rem; border: 0; }
+.reading-answer p { padding-bottom: .75rem; }
