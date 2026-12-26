@@ -195,3 +195,40 @@ describe('化学实验与速查数据',()=>{
     }
   })
 })
+
+describe('化学课内推理', () => {
+  it('42 个课时各有独立判断，每个单元有一组可对照图', () => {
+    const titles = new Set<string>()
+    const diagrams = new Set<string>()
+    for (const book of books.filter(item => item.subject === 'chemistry')) {
+      for (const chapter of book.chapters) {
+        expect(chapter.sections.some(section => section.chemistryCase?.diagram), chapter.title).toBe(true)
+        for (const section of chapter.sections) {
+          const item = section.chemistryCase!
+          expect(item, section.title).toBeDefined()
+          expect(titles.has(item.title)).toBe(false)
+          titles.add(item.title)
+          expect(new Set(item.choices).size).toBe(2)
+          expect(item.choices[item.answer]).toBeTruthy()
+          if (item.diagram) {
+            diagrams.add(item.diagram[0])
+            expect(item.diagram[1]).not.toBe(item.diagram[2])
+          }
+          for (const field of [item.prompt, ...item.choices, item.misconception, item.reasoning, item.transfer]) {
+            expect(field.trim(), item.title).toBeTruthy()
+            expect(field.split('$').length % 2, item.title).toBe(1)
+            for (const [,formula] of field.matchAll(/\$([^$]+)\$/g)) {
+              katex.renderToString(formula, { throwOnError: true, strict: 'error' })
+              if (formula.startsWith('\\ce{') && formula.includes('->')) {
+                const [left, right] = formula.slice(4, -1).split(/->(?:\[[^\]]+\])?/)
+                expect(countAtoms(left.trim()), item.title).toEqual(countAtoms(right.trim()))
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(titles.size).toBe(42)
+    expect(diagrams.size).toBe(12)
+  })
+})

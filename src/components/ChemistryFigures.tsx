@@ -61,9 +61,19 @@ export const chemistryFigures: Record<string, ReactNode> = {
   elements: <>{rect(112,27,160,120)}{label(192,62,'11 · 原子序数')}
     <text x="192" y="100" style={{fontSize:26,fontWeight:700}}>Na</text>{label(192,128,'钠 · 相对原子质量约 23')}</>,
   'water-cycle': <>{steps('蒸发','凝结','降水','地表径流')}{line('M307 110q40 65-218 44-42-4-33-44m-5 7 5-7 2 9','fig-accent')}{label(176,140,'汇入河湖海洋')}</>,
-  'water-filter': <>{line('M119 29h145l-57 66v28h-30V95Z','fig-fill')}
-    {line('M131 38h121l-57 48z','fig-shade')}{line('M163 16l21 38','fig-second')}{ball(188,63,4)}{ball(196,74,4)}
-    {beaker(122,127,137,38)}{ball(192,139,4,true)}{label(295,65,'滤纸截留固体')}{label(309,153,'溶解盐随滤液通过')}</>,
+  'water-filter': <>
+    <path d="M43 38H192L124 110H110Z" className="fig-fill"/>
+    <path d="M57 47H178L117 104Z" className="chem-gold"/>
+    <path d="M77 64H158L117 100Z" className="chem-water"/>
+    {line('M110 110v34h14v-34')}
+    {line('M86 11l10 54','fig-accent')}
+    {[99,124,140].map((x,i)=><circle key={i} cx={x} cy={i===1?83:71} r="5" className="chem-mineral"/>)}
+    {line('M146 71L204 49h12','fig-second')}{label(291,53,'泥沙被滤纸截留')}
+    {line('M103 124h7v47h114v-47h5')}
+    <path d="M112 152H222V169H112Z" className="chem-water"/>
+    {line('M115 143v13','fig-accent')}
+    {line('M193 158L257 123h29','fig-accent')}{label(296,114,'盐随水通过')}
+  </>,
   'water-split': <>{beaker(46,80,289,79)}{circuit}{line('M69 56h55v93H69zM261 56h55v93h-55z')}
     {rect(70,57,53,37,'fig-fill')}{rect(262,57,53,18,'fig-fill')}{label(97,74,'H₂')}{label(289,71,'O₂')}
     {label(76,32,'−')}{label(264,32,'+')}{label(183,178,'同温同压体积约 2 : 1')}</>,

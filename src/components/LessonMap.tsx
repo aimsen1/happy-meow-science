@@ -12,7 +12,7 @@ const kinds = {
 
 export function LessonMap({ map, onPractice }: { map: LessonMapData; onPractice?: () => void }) {
   const { name,Icon } = kinds[map.kind]
-  return <section className="lesson-map" aria-labelledby="lesson-map-heading">
+  return <section tabIndex={-1} className="lesson-map" aria-labelledby="lesson-map-heading">
     <h3 id="lesson-map-heading"><Lightbulb aria-hidden="true" size={19}/>本节重点</h3>
     <p className="lesson-map-takeaway"><FormulaText>{map.takeaway}</FormulaText></p>
     {map.figure&&<MathFigure figure={map.figure} zoomTitle="本节重点"/>}

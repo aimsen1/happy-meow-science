@@ -70,12 +70,24 @@ export const foundingChemistryFigures: Record<string,ReactNode> = {
   </>,
   'gas-apparatus': <>
     {text(94,24,'固体与液体')}{text(292,24,'固体受热')}
-    {flask(89,62,'water')}{colorBox(58,130,57,4,'mineral')}{ink('M78 62h22M91 63V44h52v50','fig-accent')}
-    {arrow(143,69,143,97)}{text(147,119,'导气')}
-    {stand(226,46)}{ink('M227 66l34 8M271 68l61-17q22 0 19 13-3 8-15 12l-64 16z','fig-fill')}
-    {ink('M273 79l-21 5v17h-28','fig-accent')}{arrow(243,101,217,101)}
-    <path d="M311 124q-14-12 1-29 13 17 3 29z" className="chem-shape chem-gold"/>
-    {text(91,163,'常温反应的装置类型')}{text(292,163,'需要加热的装置类型')}
+    {flask(80,65,'water')}
+    {colorBox(54,132,51,6,'mineral')}{colorBox(68,58,24,11,'mineral')}
+    {ink('M80 78V41H151V91','fig-accent')}{arrow(151,83,151,100)}
+    {text(151,119,'导气')}
+    {stand(230,40)}
+    {ink('M230 58L279 71','fig-accent')}
+    <g transform="translate(262 83) rotate(-14)">
+      {ink('M0 -13H83a13 13 0 0 1 0 26H0Z','fig-fill')}
+      {colorBox(-3,-13,12,26,'mineral')}
+      {ink('M20 -16v32m6-32v32','fig-second')}
+      <path d="M55 10l10-6 16-2 9 6-7 3H55Z" className="chem-mineral"/>
+      {ink('M14 0H-17','fig-accent')}
+    </g>
+    {ink('M246 87V107H208','fig-accent')}{arrow(219,107,202,107)}
+    {ink('M310 140l8-22h20l8 22z','fig-fill')}{colorBox(320,112,16,7,'mineral')}
+    <path d="M328 112Q313 106 328 78Q331 93 337 99Q342 110 328 112" className="chem-gold"/>
+    <path d="M328 111q-7 -4 1 -13q8 10 -1 13" fill="#df7e36" stroke="none"/>
+    {text(90,165,'常温 · 瓶内导管露出液面')}{text(286,165,'加热 · 试管口略向下')}
   </>,
   'gas-collection': <>
     {cup(30,100,134,42,.76)}{ink('M68 126V37h56v89','fig-fill')}{colorBox(70,79,52,45,'water')}
@@ -96,7 +108,10 @@ export const foundingChemistryFigures: Record<string,ReactNode> = {
     {[18,141,264].map(x=><g key={x}>{box(x,45,102,96)}</g>)}
     {water(45,70)}{water(80,86)}{water(52,113)}
     {Array.from({length:9},(_,i)=><g key={i}>{atom(159+i%3*30,62+Math.floor(i/3)*28,8,'mineral')}</g>)}
-    {Array.from({length:9},(_,i)=><g key={i}>{atom(282+i%3*30,62+Math.floor(i/3)*28,8,i%2?'green':'blue',i%2?'−':'+')}</g>)}
+    {Array.from({length:12},(_,i)=>{
+      const negative = (i + Math.floor(i/4)) % 2 === 1
+      return <g key={i}>{atom(278+i%4*23,62+Math.floor(i/4)*28,10,negative?'green':'blue',negative?'−':'+')}</g>
+    })}
     {text(69,167,'水分子')}{text(192,167,'铜原子')}{text(315,167,'食盐中的离子')}
   </>,
   compression: <>

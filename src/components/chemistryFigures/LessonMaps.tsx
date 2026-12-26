@@ -28,13 +28,19 @@ export const chemistryLessonFigures: Record<string,ReactNode> = {
     {text(132,155,'体积份额示意')}
   </>,
   'water-treatment': <>
-    {cup(21,52,56,68,.67)}{atom(35,91,5,'mineral')}{atom(49,108,4,'mineral')}{atom(60,82,5,'gold')}
-    {arrow(80,84,115,84)}{ink('M120 57h57l-22 42v18h-13V99z','fig-fill')}
-    {colorBox(133,75,32,8,'mineral')}{arrow(180,84,214,84)}
-    {cup(217,52,56,68,.67)}{atom(230,99,5,'gold')}{atom(254,86,5,'mineral')}
-    {arrow(277,84,311,84)}{cup(314,52,49,68,.67)}
-    {text(48,145,'待处理水')}{text(148,145,'沉降、过滤')}{text(245,145,'吸附')}{text(338,145,'消毒')}
-    {text(145,168,'去悬浮颗粒')}{text(258,168,'处理色味或微生物')}
+    {cup(16,42,64,82,.74)}
+    {[29,41,56,66].map((x,i)=><g key={x}>{atom(x,80+i%2*20,4,'mineral')}</g>)}
+    {arrow(85,86,103,86)}{ink('M106 52h72l-31 43v24h-10V95z','fig-fill')}
+    <path d="M115 58h54l-27 33z" className="chem-shape chem-gold"/>
+    {atom(140,74,4,'mineral')}{atom(150,67,3,'mineral')}
+    {arrow(173,86,199,86)}
+    {box(206,46,56,76)}
+    {Array.from({length:24},(_,i)=><g key={i}>{atom(217+i%4*11,57+Math.floor(i/4)*11,5,'mineral')}</g>)}
+    {arrow(268,86,291,86)}
+    {cup(300,42,66,82,.74)}
+    {ink('M327 69l6 6 13-17','fig-accent')}
+    {text(48,145,'原水')}{text(142,145,'沉降、过滤')}{text(234,145,'活性炭')}{text(333,145,'消毒')}
+    {text(142,166,'去悬浮物')}{text(234,166,'吸附色味')}{text(333,166,'控制微生物')}
   </>,
   'formula-symbols': <>
     {box(27,49,144,76)}{box(216,49,142,76,'fig-shade')}
