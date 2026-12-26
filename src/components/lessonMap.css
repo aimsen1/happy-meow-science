@@ -81,7 +81,7 @@
 }
 .concept-more { border-top:1px solid var(--border); margin-top:.75rem; padding-top:.55rem; }
 .concept-more summary { cursor:pointer; color:var(--brand); font-weight:650; }
-.concept-more dl { display:grid; gap:.55rem; margin:.65rem 0 .15rem; }
+.concept-more dl { display:grid; grid-template-columns:minmax(0,1fr); gap:.55rem; margin:.65rem 0 .15rem; }
 .concept-detail-block {
   padding:.55rem .75rem;
   border:1px solid var(--border);

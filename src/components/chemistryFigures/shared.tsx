@@ -7,7 +7,8 @@ export const colorBox = (x: number,y: number,w: number,h: number,tone: Tone) =>
   <rect x={x} y={y} width={w} height={h} rx="2" className={'chem-shape chem-'+tone}/>
 export const atom = (x: number,y: number,r: number,tone: Tone,caption?: string) => <g>
   <circle cx={x} cy={y} r={r} className={'chem-shape chem-'+tone}/>
-  {caption && <text x={x} y={y+3.9} style={{fontSize:Math.min(14,r),fontWeight:700}}>{caption}</text>}
+  {!caption && r >= 4 && <ellipse cx={x-r*.3} cy={y-r*.38} rx={r*.37} ry={r*.19} fill="white" stroke="none" opacity=".62"/>}
+  {caption && <text x={x} y={y+3.9} style={{fontSize:Math.min(14,r*1.25, r*2.75/caption.length),fontWeight:700}}>{caption}</text>}
 </g>
 export function arrow(x1: number,y1: number,x2: number,y2: number, tone = 'fig-accent') {
   const angle=Math.atan2(y2-y1,x2-x1)
@@ -27,8 +28,17 @@ export function flask(x: number,y: number,tone: Tone='water') {
   </g>
 }
 export function cup(x:number,y:number,w:number,h:number,level:number,tone:Tone='water') {
-  return <g>{colorBox(x+1,y+h*(1-level),w-2,h*level-1,tone)}
-    {ink('M'+x+' '+y+'v'+h+'h'+w+'v-'+h)}</g>
+  const surface = y + h * (1-level)
+  const base = y + h
+  return <g>
+    <path d={`M${x} ${y}V${base-5}q0 5 5 5h${w-10}q5 0 5-5V${y}`} fill="var(--fig-wash)" fillOpacity=".42"/>
+    <path d={`M${x+1} ${surface}q${w/2-1} 3 ${w-2} 0V${base-5}q0 4-4 4h${10-w}q-4 0-4-4Z`}
+      className={'chem-shape chem-'+tone} stroke="none"/>
+    <path d={`M${x+1} ${surface}q${w/2-1} 3 ${w-2} 0`} className="fig-accent" strokeWidth="1.3"/>
+    <path d={`M${x+5} ${y+6}V${base-6}`} stroke="#fff" opacity=".55" strokeWidth="2.5"/>
+    {ink(`M${x-4} ${y-2}l4 2V${base-5}q0 5 5 5h${w-10}q5 0 5-5V${y}l3-2`)}
+    {h>50 && [12,20,28].map((dy,i)=><path key={dy} d={`M${x+w} ${y+dy}h${i===1?-5:-9}`} opacity=".55" strokeWidth="1"/>)}
+  </g>
 }
 export function row(items: string[][], widths: number[], startY: number, rowHeight: number) {
   const start = (384-widths.reduce((a,b)=>a+b,0))/2

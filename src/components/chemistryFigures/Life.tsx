@@ -34,9 +34,9 @@ export const lifeChemistryFigures: Record<string,ReactNode> = {
   precipitation: <>
     {cup(26,39,119,97,.78)}{cup(237,39,120,97,.78)}
     {atom(44,82,13,'blue','Ca²⁺')}{atom(106,78,15,'red','CO₃²⁻')}
-    {atom(64,113,13,'green','Cl⁻')}{atom(124,110,13,'gold','Na⁺')}
+    {atom(66,114,14,'green','2Cl⁻')}{atom(120,113,16,'gold','2Na⁺')}
     {arrow(153,87,230,87)}
-    {atom(260,76,13,'green','Cl⁻')}{atom(333,77,13,'gold','Na⁺')}
+    {atom(262,80,14,'green','2Cl⁻')}{atom(331,80,16,'gold','2Na⁺')}
     {colorBox(251,109,91,20,'mineral')}{text(297,124,'CaCO₃ ↓')}
     {text(87,162,'混合时离子在水中')}{text(296,162,'生成碳酸钙沉淀')}
   </>,
@@ -84,6 +84,14 @@ export const lifeChemistryFigures: Record<string,ReactNode> = {
   'food-label': <>
     {row([['项目','每 100 g','一份 25 g'],['钠','360 mg','90 mg'],['示例换算','× 25 ÷ 100','实际含量']],[105,105,126],36,35)}
     {text(192,167,'统一基准再乘实际份量')}
+  </>,
+  'calcium-content': <>
+    {text(192,33,'500 mg 碳酸钙中，钙占多少？')}
+    {colorBox(32,67,128,43,'blue')}{colorBox(160,67,38.4,43,'mineral')}{colorBox(198.4,67,153.6,43,'red')}
+    {text(96,94,'Ca · 40')}{text(179,94,'12')}{text(275,94,'3 个 O · 48')}
+    {ink('M179 65V50h24')}{text(220,55,'C')}
+    {ink('M32 116v12h128v-12','fig-accent')}
+    {text(96,148,'钙占 40%')}{text(264,148,'500 mg × 40% = 200 mg')}
   </>,
   'elements-health': <>
     {ink('M37 99q-18-14-3-22 9-6 18 5l42-22q-1-15 11-14 16 2 7 19 7 15-8 17-6 0-11-5l-40 23q1 15-12 14-10-3-4-15z','fig-fill')}

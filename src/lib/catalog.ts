@@ -15,6 +15,8 @@ export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => ch
   const content = [section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
     section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',
     comparisonText(section),
+    ...(section.chemistryCase ? [section.chemistryCase.title, section.chemistryCase.prompt,
+      section.chemistryCase.reasoning, section.chemistryCase.transfer] : []),
     section.visualExample?.prompt ?? '', section.visualExample?.evidence?.caption ?? '',
     ...section.knowledge.flatMap(k => [k.title, k.explanation, k.tip ?? '', ...(k.details ?? []), k.figure?.caption ?? '']),
     ...section.pitfalls.flatMap(p => [p.cause, p.guide, p.example]), ...section.examPoints.map(p => p.title), ...section.exercises.flatMap(q => q.tags)].join(' ')

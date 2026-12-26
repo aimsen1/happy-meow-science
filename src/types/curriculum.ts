@@ -110,6 +110,7 @@ export interface Section {
   exercises: Exercise[]
   animationIds: string[]
   figure?: SectionFigure
+  chemistryCase?: import('../data/chemistry/reasoning').ChemistryCase
   knowledgeCheck?: KnowledgeCheck
   workedExample?: WorkedExample
   followUpExample?: WorkedExample

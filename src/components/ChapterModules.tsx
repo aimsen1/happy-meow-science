@@ -8,6 +8,7 @@ import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 import { MathFigure } from './MathFigure'
 import { PhotoFigure } from './PhotoFigure'
+import { ChemistryReasoning } from './ChemistryReasoning'
 import { ConceptDetails, LessonMap } from './LessonMap'
 import { ConceptComparisons } from './ConceptComparisons'
 import { ExerciseEvidenceView } from './ExerciseEvidenceView'
@@ -38,7 +39,7 @@ function KnowledgeCards({points,section,onInquiry,showOutline=false}:{points:Kno
   const [allExpanded, setAllExpanded] = useState<boolean | null>(null)
   const hasDetailCards = showOutline && points.length >= 3 && section.lessonMap && points.some(point => point.details && !point.inquiry)
   return <>
-    {hasDetailCards && <nav className="concept-outline" aria-label="本节核心概念速览">
+    {hasDetailCards && <nav tabIndex={-1} className="concept-outline" aria-label="本节核心概念速览">
       <div className="concept-outline-head">
         <strong>本节核心概念（{points.length} 项）</strong>
         <button type="button" className="btn-outline concept-toggle-all" onClick={() => setAllExpanded(prev => prev === true ? false : true)}>
@@ -156,8 +157,19 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
+        {section.chemistryCase && <nav className="chem-jumps" aria-label="本节学习导航">
+          {[
+            ['.lesson-map', '本节重点'], ['.chem-reasoning', '推理练习'],
+            ['.concept-outline', '概念精讲'], ['.concept-check', '课末自检'],
+          ].map(([selector, label]) => <button type="button" key={selector} onClick={event => {
+            const target = event.currentTarget.closest('#module-panel')?.querySelector<HTMLElement>(selector)
+            target?.focus({ preventScroll: true })
+            target?.scrollIntoView({ block: 'start' })
+          }}>{label}</button>)}
+        </nav>}
         {section.lessonMap&&<LessonMap map={section.lessonMap}
           onPractice={!section.visualExample&&section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice','visual'):undefined}/>}
+        {section.chemistryCase && <ChemistryReasoning key={chapter.id + section.id} activity={section.chemistryCase}/>}
         {section.visualExample && <GuidedExample example={section.visualExample} title="跟做图解例题"
           practiceLabel="做本节图表题" onPractice={()=>goTo('practice','visual')}/>}
         {section.figure && section.figure.id!==section.lessonMap?.figure?.id && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}
@@ -192,7 +204,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
             <KnowledgeCards points={section.knowledge.filter(point=>!point.core)} section={section}/>
           </details>
         </> : <KnowledgeCards points={section.knowledge} section={section} showOutline onInquiry={()=>goTo('practice','inquiry')}/>}
-        {section.knowledgeCheck && <section className="guided-example concept-check">
+        {section.knowledgeCheck && <section tabIndex={-1} className="guided-example concept-check">
           <h3>用自己的话解释</h3>
           <p><FormulaText>{section.knowledgeCheck.question}</FormulaText></p>
           <details><summary>核对你的解释</summary><p><FormulaText>{section.knowledgeCheck.answer}</FormulaText></p></details>

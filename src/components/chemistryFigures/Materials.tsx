@@ -77,11 +77,20 @@ export const materialChemistryFigures: Record<string,ReactNode> = {
     {text(192,170,'燃料燃烧时会有产物和能量转移')}
   </>,
   'metal-properties': <>
-    {ink('M28 82q22-36 44 0t46 0','fig-accent')}{atom(31,82,6,'gold')}{atom(113,82,6,'gold')}
-    {ink('M139 61v39h70V61m-7 6h19','fig-fill')}{flame(173,131)}
-    {ink('M234 52h51v52h-51z','fig-fill')}{ink('M243 90q32-10 31-26','fig-accent')}
-    {ink('M302 107l27-62 26 62m-39-30h26','fig-accent')}
-    {text(71,153,'导电')}{text(174,153,'导热')}{text(260,153,'延展')}{text(328,153,'比较密度')}
+    {text(97,23,'导电性 · 铜芯导线')}{text(284,23,'导热性 · 金属锅')}
+    {ink('M28 60H154','fig-accent')}
+    <path d="M31 51H96V69H31a9 9 0 0 1 0-18Z" className="chem-blue"/>
+    {[55,60,65].map((y,i)=><path key={y} d={'M97 '+y+'h30l31 '+(i-1)*7} stroke="#bd6e35" strokeWidth="3"/>)}
+    {ink('M244 40v26q0 8 9 8h59q9 0 9-8V40Z','fig-fill')}
+    {ink('M245 46h-13v7h13m77-7h13v7h-13')}
+    {[264,282,300].map(x=><g key={x}>{arrow(x,91,x,64,'fig-second')}</g>)}
+    {box(34,108,23,29,'fig-shade')}{arrow(65,122,97,122)}
+    {ink('M104 124h62l-9-5h-61Z','fig-fill')}
+    {[244,302].map((x,i)=><g key={x}>
+      {box(x,101,37,28,i?'fig-shade':'fig-fill')}{text(x+18,120,i?'铜':'铝')}
+      {text(x+18,146,i?'8.9 g':'2.7 g')}
+    </g>)}
+    {text(94,168,'延展性 · 压成薄片')}{text(283,168,'各取 1 cm³ 比质量')}
   </>,
   'alloy-lattice': <>
     {[24,225].map((x,j)=><g key={x}>{box(x,41,133,98)}
@@ -111,7 +120,7 @@ export const materialChemistryFigures: Record<string,ReactNode> = {
     {colorBox(40,125,168,25,'gold')}{text(124,142,'其中铁 56 g')}
     {text(192,176,'例：氧化铁中铁元素的质量分数为 70%')}
   </>,
-  'rust-controls': <>
+  'rust-trials': <>
     {[65,193,320].map((x,i)=><g key={x}>{rustTrial(x,i)}
       {text(x,166,['干燥空气','隔绝空气的水','潮湿空气'][i])}</g>)}
     {text(65,31,'少水')}{text(192,31,'少可用氧')}{text(321,31,'水和氧')}

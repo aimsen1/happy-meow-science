@@ -354,12 +354,12 @@ describe('教材数据校验', () => {
     const incline = scienceHistories.physics.events.find(event=>event.id==='incline')
     expect(incline?.check[1]).toContain('2\\times 2^2=8\\ \\mathrm{cm}')
   })
-  it('化学 42 个课时都配有五项精讲、实物照片、至少两张不同图和一道自检', () => {
+  it('化学 42 个课时都配有六项精讲、实物照片、至少两张不同图和一道自检', () => {
     const sections = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters.flatMap(chapter=>chapter.sections))
     let figures = 0
     const usedConceptVisuals = new Set<string>()
     for (const section of sections) {
-      expect(section.knowledge.length,section.title).toBeGreaterThanOrEqual(5)
+      expect(section.knowledge.length,section.title).toBeGreaterThanOrEqual(6)
       expect(section.photo,section.title).toBeDefined()
       expect(existsSync(join('public',section.photo!.file)),section.photo!.file).toBe(true)
       expect(section.knowledgeCheck?.question,section.title).toBeTruthy()
