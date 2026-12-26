@@ -1,6 +1,44 @@
 import type { HistoryInquiry } from './inquiryTypes'
 
 export const physicsInquiries = {
+  zhangheng: {
+    title: '检验地动仪的触发条件', introduction: '先把古籍里的话与模型设计分栏，再站到底座上判断相对运动。',
+    tasks: [
+      {
+        id: 'source', label: '分辨出处',
+        observation: { kind: 'table', caption: '文献和复原说明对读',
+          headers: ['材料', '记录'], rows: [['《后汉书》', '中有都柱，傍行八道'], ['《后汉书》', '外有八龙，首衔铜丸'], ['科博馆复原方案', '都柱倾倒，压下 Y 形叉']] },
+        prompt: '仅依据前两行，画图时能确定什么？', choices: ['叉一定呈 Y 形', '外有八龙，龙口衔丸', '都柱的精确高度'], answer: 1,
+        feedback: ['Y 形只在第三行出现，这是现代复原者的选择。', '第二行直接写明位置、数量和龙口中的物体。', '第一行给出都柱的位置，没有长度数据。'],
+      },
+      {
+        id: 'trigger', label: '预测触发',
+        observation: { kind: 'table', caption: '教学假设 · 一维滑块代替都柱，初始静止，短时间内忽略水平阻力',
+          headers: ['相对地面', '起点', '稍后'], rows: [['底座中心', '0 mm', '向右 3 mm'], ['滑块中心', '0 mm', '0 mm']] },
+        prompt: '开关固定在底座上，相对偏移达到 2 mm 就触发。哪边先触发？', choices: ['右侧', '都不触发', '左侧'], answer: 2,
+        feedback: ['向右移动的是底座。想象自己跟着底座走，滑块落在哪一侧？', '相对地面静止的滑块与底座中心已相距 3 mm，超过阈值。', '取向右为正，滑块相对底座的位置为 0 − 3 = −3 mm。模型只能判断触发侧，不能据此定位震中。'],
+      },
+    ],
+    source: ['国立自然科学博物馆 · 都柱、Y 形叉与杠杆的复原方案', 'https://epub.nmns.edu.tw/m202602-1/'],
+  },
+  shenkua: {
+    title: '转动磁针读磁偏角', introduction: '把图的上方固定为地理北。先预测针的两端会落在哪边，再移动滑块。',
+    tasks: [
+      {
+        id: 'needle', label: '转动磁针', observation: { kind: 'declination' },
+        prompt: '要让指南端向东偏 8°，滑块应停在哪个数？', choices: ['−8°', '+8°', '0°'], answer: 0,
+        feedback: ['南端偏东时北端偏西，按指北端读作 −8°。8° 是练习设定。', '把滑块推到 +8° 看下端。向东偏的是北端，南端朝西偏了。', '零度时磁针和地理南北线重合，没有偏角。'],
+      },
+      {
+        id: 'record', label: '复核记录',
+        observation: { kind: 'table', caption: '原文和教学设定分开读',
+          headers: ['出处', '指南端'], rows: [['《梦溪笔谈》', '常微偏東，不全南也'], ['练习设定', '从正南向东偏 8°']] },
+        prompt: '为古籍做读书笔记，哪句最严谨？', choices: ['沈括测得磁偏角为 −8°', '有偏向记载，没有确切角度', '所有地方的磁北都偏西'], answer: 1,
+        feedback: ['数值来自练习。原文只写了“微”。', '“偏東”交代指南端偏向，“微”只说明偏得少。', '一处观察不能推广到全球，磁偏角还会随时间变化。'],
+      },
+    ],
+    source: ['美国国家环境信息中心 · 磁偏角的定义与正负', 'https://www.ncei.noaa.gov/products/magnetic-declination'],
+  },
   incline: {
     title: '把伽利略的斜面读成一张运动图',
     introduction: '从静止放球，用摆的等时节拍记下位置。用同一组教学数据分别比较累计路程和每段路程。',

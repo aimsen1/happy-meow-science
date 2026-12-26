@@ -10,6 +10,14 @@ export interface HistoryTrail {
 export const historyTrails: Record<HistorySubject, readonly HistoryTrail[]> = {
   chemistry: [
     {
+      id: 'chinese-materials', title: '从器物到元素名称', question: '看颜色、查成分、读旧名，各能告诉我们什么？',
+      stops: [
+        ['bronze', '找到鼎上的纹饰，区分铸造工艺与合金成分。'],
+        ['celadon', '把釉色与烧成气氛联系起来，追问怎样检验铁的状态。'],
+        ['xushou', '对照中文旧名、符号和西名，辨认元素。'],
+      ],
+    },
+    {
       id: 'from-mass-to-atoms',
       title: '从天平读数到原子核',
       question: '看不见的微粒，是怎样一步步被实验检验的？',
@@ -47,6 +55,14 @@ export const historyTrails: Record<HistorySubject, readonly HistoryTrail[]> = {
     },
   ],
   physics: [
+    {
+      id: 'chinese-instruments', title: '从古籍重做观察', question: '读完一段古文，哪些现象能重现，哪些细节还得推测？',
+      stops: [
+        ['mozi', '用两条光线检验倒像的方向。'],
+        ['zhangheng', '把古书记载的部件和复原者设计的连接方式分开。'],
+        ['shenkua', '先找到文中说的针尖，再转动磁针找另一端。'],
+      ],
+    },
     {
       id: 'measuring-motion',
       title: '从杠杆平衡到机械能转化',

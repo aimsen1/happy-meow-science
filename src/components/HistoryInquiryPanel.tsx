@@ -5,10 +5,11 @@ import type { HistoryEvidenceTask, HistoryInquiry } from '../data/history/inquir
 import { ExerciseEvidenceView } from './ExerciseEvidenceView'
 import { FormulaText } from './FormulaText'
 import { Gw150914Comparison } from './Gw150914Comparison'
-import { FullereneMassComparison, GalileoObservationComparison } from './HistoryObservations'
+import { DeclinationComparison, FullereneMassComparison, GalileoObservationComparison } from './HistoryObservations'
 
 function HistoryObservation({ observation }: { observation: HistoryEvidenceTask['observation'] }) {
   switch (observation.kind) {
+    case 'declination': return <DeclinationComparison/>
     case 'gw150914': return <Gw150914Comparison/>
     case 'galileo-jupiter': return <GalileoObservationComparison/>
     case 'fullerene-mass': return <FullereneMassComparison/>

@@ -223,6 +223,8 @@ describe('分册、章节与搜索', () => {
     fireEvent.click(gallery.getByRole('button', { name: /放大史料：门捷列夫 1869/ }))
     const dialog = within(screen.getByRole('dialog', { name: '史料' }))
     expect(dialog.getByRole('button', { name: '2 · 元素留下的位置' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(dialog.getByRole('button', { name: '放大细节' }))
+    expect(dialog.getByRole('region', { name: /放大区域/ })).toHaveAttribute('tabindex', '0')
     fireEvent.click(dialog.getByRole('button', { name: '1 · 锂、钠、钾' }))
     expect(dialog.getByRole('status')).toHaveTextContent('Li、Na、K')
     fireEvent.click(dialog.getByRole('button', { name: '关闭弹窗' }))
@@ -289,7 +291,7 @@ describe('专题导读和科学史进度', () => {
     const view = open('/subject/chemistry/explore/history')
     fireEvent.click(screen.getByText('专题导读'))
     const guides = within(screen.getByRole('navigation', { name: '科学史阅读路线' }))
-    expect(guides.getAllByRole('link')).toHaveLength(3)
+    expect(guides.getAllByRole('link')).toHaveLength(4)
     fireEvent.click(guides.getByRole('link', { name: /从天平读数到原子核/ }))
     expect(screen.getByRole('heading', { name: '波义耳让猜想接受实验' })).toHaveFocus()
     expect(screen.getByText('路线第 1 / 6 则')).toBeVisible()
@@ -356,7 +358,7 @@ describe('科学史证据练习', () => {
     open('/subject/chemistry/explore/history')
     fireEvent.click(screen.getByRole('checkbox', { name: '只看有证据练习的故事' }))
     const timeline = within(screen.getByRole('navigation', { name: '化学科学史时间线' }))
-    expect(timeline.getAllByRole('link')).toHaveLength(5)
+    expect(timeline.getAllByRole('link')).toHaveLength(7)
     expect(timeline.queryByRole('link', { name: /侯德榜/ })).toBeNull()
     fireEvent.click(timeline.getByRole('link', { name: /拉瓦锡把空气记入质量账本/ }))
     fireEvent.click(screen.getByRole('button', { name: '去做证据练习' }))
@@ -413,15 +415,30 @@ describe('科学史证据练习', () => {
     expect(screen.getByRole('heading', { level: 2, name: /屠呦呦/ })).toBeVisible()
     fireEvent.click(screen.getByRole('checkbox', { name: '只看有证据练习的故事' }))
     expect(screen.getByRole('combobox', { name: '阅读主题' })).toHaveValue('')
-    expect(screen.getByRole('heading', { level: 2, name: /舍勒和普利斯特里/ })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: /龙泉青瓷/ })).toBeVisible()
     fireEvent.change(screen.getByRole('combobox', { name: '阅读主题' }), { target: { value: 'matter' } })
     const timeline = within(screen.getByRole('navigation', { name: '化学科学史时间线' }))
-    expect(timeline.getAllByRole('link')).toHaveLength(3)
+    expect(timeline.getAllByRole('link')).toHaveLength(4)
     expect(timeline.getByRole('link', { name: /卢瑟福/ }).getAttribute('href')).toContain('practice=1')
   })
 })
 
 describe('原始观测读图', () => {
+  it.each(['龙泉青瓷', '傅兰雅', '候风地动仪', '梦溪笔谈'])('搜索 %s 可以分别分享故事与证据练习', term => {
+    const paths = searchSite(term).map(result => result.path).filter(path => path.includes('history?event='))
+    expect(paths).toHaveLength(2)
+    expect(paths[1]).toBe(paths[0] + '&view=evidence')
+  })
+
+  it('磁偏角以指北端计，正负改变时南北两端反向偏转', () => {
+    open('/subject/physics/history?event=shenkua&view=evidence')
+    const slider = screen.getByRole('slider', { name: '磁偏角' })
+    for (const [value, direction] of [['0', '正北、正南'], ['-8', '北偏西 8°，南偏东 8°'], ['8', '北偏东 8°，南偏西 8°']]) {
+      fireEvent.change(slider, { target: { value } })
+      expect(screen.getByRole('img', { name: '磁针指向' + direction })).toBeVisible()
+    }
+  })
+
   it('切换木星观测时刻后光点位置随记录改变，云遮时保留缺测', () => {
     open('/subject/physics/history?event=galileo&view=evidence')
     expect(screen.getByRole('heading', { name: '逐晚比对木星旁的光点' })).toHaveFocus()

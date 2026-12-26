@@ -254,7 +254,7 @@ describe('教材数据校验', () => {
     const ids = new Set<string>()
     const files = new Set<string>()
     for (const [subject, history] of Object.entries(scienceHistories)) {
-      expect(history.events.length).toBeGreaterThanOrEqual(15)
+      expect(history.events.length).toBeGreaterThanOrEqual(17)
       expect(new Set(history.events.map(event=>event.era))).toEqual(new Set(Object.keys(history.eras)))
       for (const event of history.events) {
         expect(ids.has(event.id), event.id).toBe(false)
@@ -277,7 +277,7 @@ describe('教材数据校验', () => {
           files.add(photo.file)
           expect(photo.width * photo.height).toBeGreaterThan(0)
           expect(photo.alt && photo.caption && photo.author && photo.license).toBeTruthy()
-          expect(photo.source).toMatch(/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/)
+          expect(photo.source).toMatch(/^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/|www\.metmuseum\.org\/art\/collection\/search\/\d+$)/)
           if (photo.license.startsWith('CC')) expect(photo.licenseUrl).toMatch(/^https:\/\/creativecommons\.org\//)
           expect(new Set(points.map(point => point.label)).size, photo.file).toBe(points.length)
           for (const point of points) {
@@ -293,11 +293,11 @@ describe('教材数据校验', () => {
         }
       }
     }
-    expect(files.size).toBeGreaterThanOrEqual(38)
+    expect(files.size).toBeGreaterThanOrEqual(43)
   })
   it('科学史证据练习有作品归属、可读数据及可核对的选项', () => {
     for (const science of Object.values(scienceHistories)) {
-      expect(science.events.filter(event => historyInquiries[event.id]).length).toBeGreaterThanOrEqual(5)
+      expect(science.events.filter(event => historyInquiries[event.id]).length).toBeGreaterThanOrEqual(7)
     }
     const stories = Object.values(scienceHistories).flatMap(science => science.events)
     for (const [storyId, inquiry] of Object.entries(historyInquiries)) {
@@ -317,7 +317,7 @@ describe('教材数据校验', () => {
         }
       }
     }
-    expect(Object.values(historyInquiries).flatMap(inquiry => inquiry?.tasks ?? [])).toHaveLength(21)
+    expect(Object.values(historyInquiries).flatMap(inquiry => inquiry?.tasks ?? [])).toHaveLength(29)
     expect(jupiterObservations.map(record => record.offsets?.length ?? null)).toEqual([3, 4, 4, null, 2])
     expect(jupiterObservations[0].offsets).toEqual([-1.5, 2, 12])
     expect(fullereneMass.observed / fullereneMass.carbon12).toBe(60)
