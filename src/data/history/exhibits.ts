@@ -9,6 +9,34 @@ interface ArchiveView {
 }
 
 const exhibits: Partial<Record<string, readonly ArchiveView[]>> = {
+  celadon: [{ label: '莲瓣碗', points: [
+    { x: 73, y: 44, label: '口沿', description: '沿着碗口追一圈。高光和阴影随位置变化，一张照片里的亮度不能用来量铁含量。' },
+    { x: 43, y: 62, label: '外壁', description: '看看从碗足向上伸展的莲瓣轮廓。表面起伏也会影响反光。' },
+  ] }],
+  xushou: [{ label: '中西对照表', points: [
+    { x: 84, y: 32, label: '華名', description: '右侧前三行依次是養氣、輕氣、淡氣。注意每个名称在一行内竖写。' },
+    { x: 64, y: 53, label: '西號', description: '同一行向右找 N，向左找 Nitrogen。两处都能帮你核对“淡氣”。' },
+    { x: 30, y: 85, label: '西名', description: '从左侧的 Bromine 向右读，Br 的第二个字母是小写。' },
+  ] }],
+  zhangheng: [{ label: '展览模型', points: [
+    { x: 53, y: 43, label: '龙首', description: '看正前方垂下的龙首，想象铜丸离开龙口后将落向哪里。' },
+    { x: 54, y: 65, label: '蟾蜍', description: '下方仰头的蟾蜍与龙首上下相对，承接落丸。' },
+  ] }],
+  shenkua: [
+    { label: '展柜全景', points: [
+      { x: 46, y: 29, label: '磁针仪器', description: '右边小盒中有圆盘。只看展柜，无法确定拍摄地点的地理北方向。' },
+      { x: 24, y: 62, label: '展页', description: '下方展页有卷号，切换到“卷二十四局部”再读。' },
+    ] },
+    { label: '卷二十四局部', photo: {
+      file: 'history/shen-text.webp', width: 690, height: 920, alt: '《梦溪笔谈》展页中从方家以磁石磨针锋开始的文字',
+      caption: '皇家安大略博物馆展页局部，版本未详。自右向左逐列阅读，找出水浮和缕悬的差别。',
+      author: 'Daeva Trạc（2023 年摄，裁切转码）', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      source: 'https://commons.wikimedia.org/wiki/File:A_magnetic_needle_compass_(artifact_in_Royal_Ontario_Museum).jpg',
+    }, points: [
+      { x: 79, y: 83, label: '微偏東', description: '往左看这一列末尾的“微偏東”，再接读下一列开头的“不全南也”。' },
+      { x: 22, y: 45, label: '無風處', description: '右侧一列写着“無風處懸之”。气流也会推动细丝和针，干扰读数。' },
+    ] },
+  ],
   lavoisier: [
     {
       label: '称量用的天平',

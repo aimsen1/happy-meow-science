@@ -4,6 +4,22 @@ import type { HistoryEvent } from './types'
 
 // The local WebP copies are resized from the credited originals.
 const archives: Record<string, Omit<LessonPhoto, 'alt' | 'caption'>> = {
+  celadon: {
+    file: 'history/celadon.webp', width: 1240, height: 930, author: 'The Metropolitan Museum of Art', sourceName: '大都会艺术博物馆',
+    source: 'https://www.metmuseum.org/art/collection/search/48487', license: '公有领域（CC0）', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  xushou: {
+    file: 'history/xushou.webp', width: 1360, height: 1131, author: '傅兰雅口译、徐寿笔述 · 中国国家图书馆藏（裁切）',
+    source: 'https://commons.wikimedia.org/wiki/File:NLC892-312001045525-404553_化學鑒原_六卷_第1冊.pdf#page=24', license: '公有领域',
+  },
+  zhangheng: {
+    file: 'history/zhangheng.webp', width: 858, height: 1300, author: 'Cyborian（缩放转码）',
+    source: 'https://commons.wikimedia.org/wiki/File:Antique_Chinese_seismograph.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  shenkua: {
+    file: 'history/shenkua.webp', width: 975, height: 1300, author: 'Daeva Trạc（缩放转码）',
+    source: 'https://commons.wikimedia.org/wiki/File:A_magnetic_needle_compass_(artifact_in_Royal_Ontario_Museum).jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
   bronze: {"file":"history/bronze.webp","width":768,"height":1000,"author":"Mlogic","source":"https://commons.wikimedia.org/wiki/File:HouMuWuDingFullView.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0"},
   boyle: {"file":"history/boyle.webp","width":633,"height":1000,"author":"Robert Boyle","source":"https://commons.wikimedia.org/wiki/File:Boyle_air_pump.jpg","license":"公有领域"},
   lavoisier: {"source": "https://commons.wikimedia.org/wiki/File:Scientific_apparatus_used_by_Lavoisier_in_studying_chemical_reactions_in_combustion_of_substances%2C_including_mercury%2C_top_right)_-_Paulze_Lavoisier%2C_sculpt_LCCN92517580.jpg", "author": "Marie-Anne Paulze Lavoisier 制版；美国国会图书馆", "license": "公有领域", "width": 1120, "height": 720, "file": "history/lavoisier.webp"},

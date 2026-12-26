@@ -85,3 +85,37 @@ export function FullereneMassComparison() {
     </p>
   </figure>
 }
+
+export function DeclinationComparison() {
+  const [angle, setAngle] = useState(0)
+  const tilt = Math.abs(angle) + '°'
+  const reading = angle === 0 ? '正北、正南' : angle > 0
+    ? '北偏东 ' + tilt + '，南偏西 ' + tilt
+    : '北偏西 ' + tilt + '，南偏东 ' + tilt
+  const value = (angle > 0 ? '+' : '') + angle + '°'
+  return <figure className="history-observation">
+    <figcaption><strong>地理南北线与磁针</strong>
+      <p>教学示意 · 虚线固定。把下端调向东，留意带圆点的指北端。可用方向键每次调 1°。</p>
+    </figcaption>
+    <svg viewBox="0 0 240 240" style={{ maxWidth: '18rem' }} role="img" aria-label={'磁针指向' + reading}>
+      <circle cx="120" cy="120" r="90" fill="none" className="history-observation-grid"/>
+      <path d="M120 26V214 M30 120H210" className="history-observation-axis" strokeWidth="2"/>
+      <g textAnchor="middle" fill="var(--ink)" fontSize="16">
+        <text x="120" y="19">北</text><text x="120" y="236">南</text>
+        <text x="14" y="126">西</text><text x="226" y="126">东</text>
+      </g>
+      <g transform={'rotate(' + angle + ' 120 120)'}>
+        <path d="M111 120L120 43L129 120Z" fill="var(--brand)"/>
+        <circle cx="120" cy="43" r="5" fill="var(--brand)"/>
+        <path d="M111 120L120 197L129 120Z" fill="var(--ink)"/>
+        <circle cx="120" cy="120" r="5" className="history-observation-candidate"/>
+      </g>
+    </svg>
+    <label className="history-observation-slider">
+      <span>磁偏角（西负东正）<strong>{value}</strong></span>
+      <input type="range" min="-30" max="30" step="1" value={angle} aria-label="磁偏角"
+        aria-valuetext={value + '，' + reading} onChange={event => setAngle(event.currentTarget.valueAsNumber)}/>
+    </label>
+    <p className="history-observation-reading">{reading}</p>
+  </figure>
+}

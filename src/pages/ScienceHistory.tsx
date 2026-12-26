@@ -76,11 +76,15 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   }, [subject, event.id, requestedId, trail?.id])
 
   useEffect(() => {
-    if (!evidenceView || !inquiry) return
+    if (!evidenceView || !inquiry) {
+      // A shared URL or a search result can open below the entire mobile timeline.
+      if (requestedId === event.id && !params.has('topic') && !params.has('practice')) focusStory()
+      return
+    }
     const practice = document.getElementById('history-inquiry-' + event.id)
     practice?.focus({ preventScroll: true })
     practice?.scrollIntoView?.({ block: 'start' })
-  }, [evidenceView, event.id, inquiry, locationKey])
+  }, [evidenceView, event.id, inquiry, locationKey, requestedId, params])
 
   function toggleRead() {
     updateHistoryProgress(progress => ({

@@ -1,6 +1,48 @@
 import type { HistoryInquiry } from './inquiryTypes'
 
 export const chemistryInquiries = {
+  celadon: {
+    title: '釉色变化能证明什么', introduction: '先设计对照，再核对现代有田釉试片的数据。只做纸面推理，一氧化碳有毒。',
+    tasks: [
+      {
+        id: 'control', label: '选对照组',
+        observation: { kind: 'table', caption: '教学假设 · 同配方、同厚度、同保温时间',
+          headers: ['试片', '温度 / ℃', '气氛中 CO 占比'], rows: [['甲', '1300', '0.5%'], ['乙', '1250', '1%'], ['丙', '1300', '1%']] },
+        prompt: '想单独考察 CO 占比的影响，其余气体条件相同时，选哪两片？',
+        choices: ['甲和乙', '甲和丙', '乙和丙'], answer: 1,
+        feedback: ['再看温度列。两片相差 50 ℃，变色可能还与温度有关。', '两片都在 1300 ℃ 烧成，只有要研究的气氛条件不同。', '最后一列都是 1%，这组适合考察温度。'],
+      },
+      {
+        id: 'iron', label: '读光谱结果',
+        observation: { kind: 'table', caption: '2014 年论文实测 · 有田试验釉，1300 ℃ 保温 30 分钟',
+          headers: ['气氛中 CO 占比', '二价铁占全部铁的比例'], rows: [['0.5%', '85.9%'], ['1%', '95.6%']] },
+        prompt: '从第一行到第二行，可以支持哪项结论？',
+        choices: ['釉中铁的总量翻倍', '宋代碗中二价铁占 95.6%', '试片中二价铁占比增加 9.7 个百分点'], answer: 2,
+        feedback: ['翻倍的是气氛中的 CO 占比。右列没有给铁的总质量。', '回看表题。研究者测的是现代试片，古碗还需要单独检测。', '95.6 − 85.9 = 9.7。两行的分母都是各试片中的全部铁。'],
+      },
+    ],
+    source: ['日本陶瓷学会期刊 · 有田青瓷釉铁价态与颜色实验（2014）', 'https://www.jstage.jst.go.jp/article/jcersj2/122/1426/122_JCSJ-N14032/_article'],
+  },
+  xushou: {
+    title: '替旧表补上现代名称', introduction: '遮住表中的一列，用另外两列寻找答案。再把旧表与今天的周期表对读。',
+    tasks: [
+      {
+        id: 'row', label: '对齐行',
+        observation: { kind: 'table', caption: '据 1872 年刻本摘录 · 省去分剂栏和西文句点',
+          headers: ['西名', '西號', '華名'], rows: [['Oxygen', 'O', '養氣'], ['Hydrogen', '？', '輕氣'], ['Nitrogen', 'N', '淡氣']] },
+        prompt: '为问号补上符号和现代元素名。', choices: ['H，氢', 'N，氮', 'H₂，氢气'], answer: 0,
+        feedback: ['Hydrogen 对应氢，元素符号写 H。旧名里的“輕”和“氢”读音相同。', '沿 N 这一行向右看，它与淡氣对应。', 'H₂ 表示氢气或一个氢分子，这里要填元素符号。'],
+      },
+      {
+        id: 'symbol', label: '核对符号',
+        observation: { kind: 'table', caption: '刻本西号与现代元素周期表对照',
+          headers: ['西名', '旧表', '现行符号'], rows: [['Chlorine', 'Cl', 'Cl'], ['Fluorine', 'Fl', 'F'], ['Bromine', 'Br', 'Br']] },
+        prompt: '今天为氯、氟、溴制作元素标签，哪一组能直接用？', choices: ['Cl、Fl、Br', 'Cl、F、Br', 'CL、F、BR'], answer: 1,
+        feedback: ['第二行新旧符号不同。Fl 在现代周期表中另有所指。', '按最右列校对。氟只写 F，氯和溴的第二个字母小写。', '检查双字母符号的第二个字母，氯是 Cl，溴是 Br。'],
+      },
+    ],
+    source: ['国际纯粹与应用化学联合会 · 现行元素周期表', 'https://iupac.org/what-we-do/periodic-table-of-elements/'],
+  },
   lavoisier: {
     title: '跟着拉瓦锡查质量账本',
     introduction: '先用一组教学数据核对固体和气体的质量，再比较打开容器会怎样改变称量范围。',

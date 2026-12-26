@@ -8,6 +8,15 @@
 .history-photo .photo-reading-frame { --photo-height: 20rem; }
 .photo-figure.photo-expanded .photo-reading-frame { --photo-height: 58dvh; }
 .photo-figure .photo-reading-frame img { max-height: none; }
+.photo-pan {
+  max-height: 46dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.photo-expanded .photo-pan .photo-reading-frame {
+  width: 200%;
+  max-width: none;
+}
 .photo-marker {
   position: absolute;
   display: grid;
