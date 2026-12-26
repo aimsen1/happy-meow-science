@@ -9,7 +9,7 @@ export const animationGuides: Record<keyof typeof animationTopics, Guide> = {
   'linear-graphs': { summary: '改变斜率和截距，观察两条直线如何相交。' },
   'right-triangle': { summary: '改变锐角，读取对边、邻边与斜边的比值。' },
   'frequency-lab': { summary: '掷出立体骰子，比较频率曲线与理论概率。', aliases: ['掷骰子', '骰子概率', '扔骰子'] },
-  parabola: { summary: '移动顶点并改变开口，比较顶点式和一般式。' },
+  parabola: { summary: '移动顶点、改变开口，平移水平线，从交点读出方程的解。', aliases: ['抛物线', '二次函数与一元二次方程', '零点', '水平线交点'] },
   pythagoras: { summary: '改变两条直角边，播放正方形面积割补。' },
   'triangle-congruence-lab': { summary: '按不同已知条件构造三角形，检验图形是否唯一。' },
   'circle-angle-lab': { summary: '沿圆移动角的顶点，观察同一条弧对应的两个角。' },
