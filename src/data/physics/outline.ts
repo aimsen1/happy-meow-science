@@ -101,3 +101,28 @@ for (const [chapterIndex, sectionIndex] of [[3,1],[3,3],[4,0],[4,2]]) {
 for (const [chapterIndex, sectionIndex] of [[2,1],[2,2],[2,3],[2,4],[3,0],[3,3],[4,1],[4,3]]) {
   physics9[chapterIndex].sections[sectionIndex].animationIds.push('circuit-workbench')
 }
+
+const measurements: Record<string,string> = {
+  '2.1': 'echo-lab',
+  '2.3': 'echo-lab',
+  '4.1': 'pinhole-lab',
+  '7.2': 'spring-lab',
+  '7.3': 'spring-lab',
+  '8.2': 'friction-lab',
+  '8.3': 'friction-lab',
+  '11.1': 'pulley-lab',
+  '12.2': 'pulley-lab',
+  '12.3': 'pulley-lab',
+  '13.2': 'calorimetry-lab',
+  '13.3': 'calorimetry-lab',
+  '18.1': 'joule-lab',
+  '18.4': 'joule-lab',
+  '20.1': 'compass-lab',
+  '20.2': 'compass-lab',
+}
+for (const chapter of [...physics8a,...physics8b,...physics9]) {
+  chapter.sections.forEach((section,index)=>{
+    const id=measurements[chapter.number+'.'+(index+1)]
+    if(id) section.animationIds.push(id)
+  })
+}

@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { models } from '../data/physics/models'
+import { createLab } from '../components/animations/PhysicsBench'
 import { lensResult } from '../components/animations/Lens'
 import { circuitResult } from '../components/animations/Circuit'
 import { Parabola } from '../components/animations/Parabola'
@@ -28,7 +30,7 @@ import { neutralizationState, NeutralizationLab } from '../components/animations
 
 describe('实验模型',()=>{
   it('每个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(30)
+    expect(Object.keys(registry)).toHaveLength(38)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
   })
   it('气体制取实验能识别发生装置与收集方法正误并记录方案', () => {
@@ -375,5 +377,45 @@ describe('实验模型',()=>{
     expect(screen.getByText('两杯的溶质质量').parentElement).toHaveTextContent('12 g')
     fireEvent.click(screen.getByRole('button',{name:'食醋'}))
     expect(screen.getByText('酸性 · 玫红')).toBeVisible()
+  })
+})
+
+describe('物理测量与对照',()=>{
+  it('检验模型中的单位、方向、极限与定量关系',()=>{
+    expect(models['echo-lab'].value(85,340)).toBe(500)
+    expect(models['pinhole-lab'].value(40,20)).toBe(5)
+    expect(models['spring-lab'].value(4,50)).toBe(8)
+    expect(models['friction-lab'].value(10,.3)).toBe(3)
+    expect(models['pulley-lab'].value(40,10)).toBe(80)
+    expect(models['calorimetry-lab'].value(.5,4200)).toBe(4)
+    expect(models['joule-lab'].value(2,20)).toBe(800)
+    expect(models['compass-lab'].value(2,2)).toBeCloseTo(-45)
+    expect(models['compass-lab'].value(-2,2)).toBeCloseTo(45)
+    for(const {x,y,value} of Object.values(models)){
+      for(const a of [x[2],x[3]])for(const b of [y[2],y[3]])expect(Number.isFinite(value(a,b))).toBe(true)
+    }
+  })
+  it('记录后能区分单变量和多变量，保留八组并可清空',()=>{
+    const Bench=createLab('joule-lab')
+    render(<Bench/>)
+    const record=screen.getByRole('button',{name:'记录读数'})
+    const [current,time]=screen.getAllByRole('slider')
+    fireEvent.click(record)
+    expect(record).toBeDisabled()
+    fireEvent.change(current,{target:{value:2}})
+    expect(screen.getByRole('status')).toHaveTextContent('增加 600 J')
+    fireEvent.click(screen.getByText('看变量关系图'))
+    expect(screen.getByText(/同条件记录（1 组）/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'横轴 · 通电时间'}))
+    expect(screen.getByText(/同条件记录（0 组）/)).toBeVisible()
+    fireEvent.change(time,{target:{value:5}})
+    expect(screen.getByRole('status')).toHaveTextContent('两项条件都变了')
+    for(let i=0;i<10;i++){
+      fireEvent.change(current,{target:{value:i/10}})
+      fireEvent.click(record)
+    }
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(9)
+    fireEvent.click(screen.getByText('清空本次记录'))
+    expect(screen.queryByRole('table')).toBeNull()
   })
 })

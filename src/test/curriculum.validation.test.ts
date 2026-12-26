@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { physicsNotes } from '../data/physics/notebook'
+import { challenges } from '../data/physics/challenges'
+import { registry, type AnimationId } from '../components/animations/registry'
+import { catalog } from '../lib/catalog'
 import { books } from '../data/books'
 import { validateCurriculum } from '../lib/validateCurriculum'
 import type { Difficulty, Exercise } from '../types/curriculum'
@@ -550,4 +554,25 @@ describe('教材数据校验', () => {
     expect(errors).toContain('book/math-7a/ch-1 ID')
     expect(errors).toContain('exercise/test-q ID')
   })
+})
+
+it('物理笔记覆盖三册，实验预测和注册表逐个对应',()=>{
+  const rows=catalog.filter(row=>row.book.subject==='physics')
+  expect(Object.keys(physicsNotes)).toEqual(rows.map(row=>row.number))
+  for(const {number,readingText} of rows){
+    const note=physicsNotes[number]
+    expect(note.points.length).toBeGreaterThanOrEqual(3)
+    expect(new Set(note.points.map(([name])=>name)).size).toBe(note.points.length)
+    for(const text of [note.question,note.answer,...note.points.flat()]){
+      expect(text.trim(),number).toBeTruthy()
+      expect(readingText).toContain(text)
+    }
+  }
+  const ids=(Object.keys(registry) as AnimationId[]).filter(id=>registry[id].subject==='physics')
+  expect(new Set(Object.keys(challenges))).toEqual(new Set(ids))
+  for(const id of ids){
+    const item=challenges[id]!
+    expect(new Set(item.options).size).toBe(2)
+    expect(item.options[item.correct]&&item.task&&item.reason,id).toBeTruthy()
+  }
 })

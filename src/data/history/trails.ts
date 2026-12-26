@@ -106,6 +106,14 @@ export const historyTrails: Record<HistorySubject, readonly HistoryTrail[]> = {
       ],
     },
     {
+      id: 'quiet-signals', title: '从细小偏差发现规律', question: '早晚、偏角和方位都在改变，选什么作比较标准？',
+      stops: [
+        ['roemer', '把木卫一出现的预报时刻和观测时刻相减。'],
+        ['oersted', '以断电时的方向为基准，比较两次相反的电流。'],
+        ['foucault', '固定地面标记，比较不同时刻的摆动方向。'],
+      ],
+    },
+    {
       id: 'test-with-controls',
       title: '用对照检验物理猜想',
       question: '一次观测可能有好几种解释，怎样用第二组证据把它们分开？',

@@ -1,9 +1,15 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import { animationTopics } from '../../data/animationTopics'
+import type { ModelId } from '../../data/physics/models'
 import type { SubjectId } from '../../types/curriculum'
 
 export type AnimationId = keyof typeof animationTopics
 interface Entry { subject: SubjectId; Component: LazyExoticComponent<ComponentType> }
+
+function bench(id: ModelId) {
+  return {subject:'physics', Component:lazy(()=>import('./PhysicsBench').then(m=>({default: m.createLab(id)})))} as const
+}
+
 export const registry = {
   'cube-net': {subject:'math', Component:lazy(()=>import('./CubeNet').then(m=>({default:m.CubeNet})))},
   'number-line': {subject:'math', Component:lazy(()=>import('./NumberLine').then(m=>({default:m.NumberLine})))},
@@ -27,6 +33,14 @@ export const registry = {
   'density-lab': {subject:'physics', Component:lazy(()=>import('./DensityLab').then(m=>({default:m.DensityLab})))},
   'pressure-lab': {subject:'physics', Component:lazy(()=>import('./PressureLab').then(m=>({default:m.PressureLab})))},
   'melting-lab': {subject:'physics', Component:lazy(()=>import('./MeltingLab').then(m=>({default:m.MeltingLab})))},
+  'echo-lab': bench('echo-lab'),
+  'pinhole-lab': bench('pinhole-lab'),
+  'spring-lab': bench('spring-lab'),
+  'friction-lab': bench('friction-lab'),
+  'pulley-lab': bench('pulley-lab'),
+  'calorimetry-lab': bench('calorimetry-lab'),
+  'joule-lab': bench('joule-lab'),
+  'compass-lab': bench('compass-lab'),
   atom: {subject:'chemistry', Component:lazy(()=>import('./Atom').then(m=>({default:m.Atom})))},
   conservation: {subject:'chemistry', Component:lazy(()=>import('./Conservation').then(m=>({default:m.Conservation})))},
   'indicator-lab': {subject:'chemistry', Component:lazy(()=>import('./ChemistryExperiments').then(m=>({default:m.IndicatorLab})))},

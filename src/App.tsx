@@ -7,6 +7,7 @@ import { AnimationLab } from './pages/AnimationLab'
 import { Home } from './pages/Home'
 import { Notebook } from './pages/Notebook'
 import { ChemistryExplorePage } from './pages/ChemistryExplore'
+import { PhysicsFun } from './pages/PhysicsFun'
 import { PhysicsLife, PhysicsReference } from './pages/PhysicsResources'
 import { PhysicsHistory } from './pages/ScienceHistory'
 import { ChemistryEquipment, ChemistryEquations, ChemistrySubstances } from './pages/ChemistryReference'
@@ -28,6 +29,7 @@ export function App() {
     <Route path="subject/chemistry/periodic" element={<PeriodicTable/>}/>
     <Route path="subject/chemistry/equipment" element={<ChemistryEquipment/>}/>
     <Route path="subject/physics/history" element={<PhysicsHistory/>}/>
+    <Route path="subject/physics/fun" element={<PhysicsFun/>}/>
     <Route path="subject/physics/life" element={<PhysicsLife/>}/>
     <Route path="subject/physics/reference" element={<PhysicsReference/>}/>
     <Route path="exams" element={<ExamLibrary/>}/>
