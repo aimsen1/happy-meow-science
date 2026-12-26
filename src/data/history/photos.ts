@@ -49,6 +49,9 @@ const archives: Record<string, Omit<LessonPhoto, 'alt' | 'caption'>> = {
   incline: {"source":"https://commons.wikimedia.org/wiki/File:Piano_inclinato%2C_Museo_Galileo%2C_Florence%2C_Inv._104%2C_224108.jpg","author":"Zde","license":"CC BY-SA 4.0","width":1120,"height":745,"file":"history/incline.webp","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0"},
   volta: {"source":"https://commons.wikimedia.org/wiki/File:Voltaic_pile.jpg","author":"Johnnyb11","license":"CC BY-SA 3.0","width":750,"height":1000,"file":"history/volta.webp","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0"},
   mozi: {"file": "history/mozi.webp", "width": 960, "height": 681, "source": "https://commons.wikimedia.org/wiki/File:NCL-06924_%E5%A2%A8%E5%AD%90.pdf#page=2", "author": "《墨子》明嘉靖刊本；国立中央图书馆藏书数字化档案", "license": "公有领域"},
+  soda: { file: 'history/soda.webp', width: 1250, height: 1250, author: 'W.carter', source: 'https://commons.wikimedia.org/wiki/File:Blue_glass_with_carbonated_water.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+  ammonia: { file: 'history/ammonia.webp', width: 1250, height: 1224, author: '佚名 · Chemiker-Zeitung (1910)', source: 'https://commons.wikimedia.org/wiki/File:HaberSetup1910.jpg', license: '公有领域' },
+  nylon: { file: 'history/nylon.webp', width: 800, height: 600, author: 'Superplus · 德语维基百科', source: 'https://commons.wikimedia.org/wiki/File:Nylon.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
   fullerene: chemistryGallery.graphite,
 }
 

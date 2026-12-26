@@ -9,6 +9,18 @@ interface ArchiveView {
 }
 
 const exhibits: Partial<Record<string, readonly ArchiveView[]>> = {
+  ammonia: [{ label: '合成氨装置', points: [
+    { x: 60, y: 61, label: '圆形表盘', description: '顺着刻度找指针。读数要知道单位和分度值，低清照片不能给出可靠的工作压力。' },
+    { x: 41, y: 18, label: '连接管', description: '从高筒上方沿细管向右看。管线说明部件相连，判断气流方向还要查阀门和操作记录。' },
+  ] }],
+  nylon: [{ label: '拉丝演示', points: [
+    { x: 58, y: 39, label: '绕起的丝', description: '透明杯外有多圈细丝，说明可以连续拉出。还需测量才能比较粗细是否均匀。' },
+    { x: 54, y: 69, label: '拉丝处', description: '顺着细丝往下看，找到它和下方容器相接的位置。试着区分现场观察与分子排列模型。' },
+  ] }],
+  soda: [{ label: '气泡水', points: [
+    { x: 29, y: 68, label: '贴壁小泡', description: '沿杯壁找成串的小亮圈。表面的细小凹凸可能成为气泡开始生长的位置。' },
+    { x: 54, y: 49, label: '杯中心', description: '这里也有小泡。肉眼看不到已经溶解的二氧化碳，不能只靠数泡判断含量。' },
+  ] }],
   celadon: [{ label: '莲瓣碗', points: [
     { x: 73, y: 44, label: '口沿', description: '沿着碗口追一圈。高光和阴影随位置变化，一张照片里的亮度不能用来量铁含量。' },
     { x: 43, y: 62, label: '外壁', description: '看看从碗足向上伸展的莲瓣轮廓。表面起伏也会影响反光。' },

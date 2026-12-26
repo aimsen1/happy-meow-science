@@ -53,6 +53,14 @@ export const historyTrails: Record<HistorySubject, readonly HistoryTrail[]> = {
         ['fullerene', '比较质谱提供的信息和确定分子连接方式所需的结构证据。'],
       ],
     },
+    {
+      id: 'from-lab', title: '从实验桌到日用品', question: '一次演示成功后，走向生产还需要哪些证据？',
+      stops: [
+        ['soda', '比较让气体更快进入水中与让水容纳更多气体。'],
+        ['ammonia', '沿管线找压力表，再想想怎样衡量工厂的产量。'],
+        ['nylon', '拉出丝以后，为判断它能否织成布设计一项测试。'],
+      ],
+    },
   ],
   physics: [
     {
