@@ -52,6 +52,9 @@ const archives: Record<string, Omit<LessonPhoto, 'alt' | 'caption'>> = {
   soda: { file: 'history/soda.webp', width: 1250, height: 1250, author: 'W.carter', source: 'https://commons.wikimedia.org/wiki/File:Blue_glass_with_carbonated_water.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' },
   ammonia: { file: 'history/ammonia.webp', width: 1250, height: 1224, author: '佚名 · Chemiker-Zeitung (1910)', source: 'https://commons.wikimedia.org/wiki/File:HaberSetup1910.jpg', license: '公有领域' },
   nylon: { file: 'history/nylon.webp', width: 800, height: 600, author: 'Superplus · 德语维基百科', source: 'https://commons.wikimedia.org/wiki/File:Nylon.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+  roemer: { file:'history/roemer.webp', width:521, height:925, author:'佚名 · 据罗默的研究绘制，1676 年', source:'https://commons.wikimedia.org/wiki/File:R%C3%B8mer_original.jpg', license:'公有领域' },
+  oersted: { file:'history/oersted.webp', width:736, height:452, author:'A. Privat-Deschanel 著，1876 年版教材插图', source:'https://commons.wikimedia.org/wiki/File:Oersted_experiment.png', license:'公有领域' },
+  foucault: { file:'history/foucault.webp', width:1350, height:1013, author:'Rsk6400 · 2006', source:'https://commons.wikimedia.org/wiki/File:Foucault_pendulum_pantheon_paris_2006.jpg', license:'CC BY-SA 3.0', licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/' },
   fullerene: chemistryGallery.graphite,
 }
 

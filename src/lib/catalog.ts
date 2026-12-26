@@ -1,3 +1,4 @@
+import { physicsNotes } from '../data/physics/notebook'
 import { readingFor } from '../data/chemistry/atlas'
 import { books } from '../data/books'
 import { subjects } from '../data/subjects'
@@ -14,7 +15,8 @@ export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => ch
   const subjectName = subjects.find(subject => subject.id === book.subject)!.name
   const label = subjectName + ' · ' + book.title + ' · ' + chapter.title
   const reading = section.chemistryCase && readingFor(chapter.number, section.id)
-  const readingText = reading ? [reading.cue, reading.answer, reading.summary, reading.extend,
+  const physics = book.subject==='physics' && physicsNotes[chapter.number+'.'+(index+1)]
+  const readingText = physics ? [physics.question,physics.answer,...physics.points.flat()].join(' ') : reading ? [reading.cue, reading.answer, reading.summary, reading.extend,
     ...reading.groups.flatMap(g => [g.title, ...g.points.flat()])].join(' ') : ''
   const content = [readingText, section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
     section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',

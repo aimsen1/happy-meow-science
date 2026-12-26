@@ -8,6 +8,7 @@ import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
 import { MathFigure } from './MathFigure'
 import { PhotoFigure } from './PhotoFigure'
+import { PhysicsNotebook } from './PhysicsNotebook'
 import { ChemistryReading } from './ChemistryReading'
 import { ChemistryReasoning } from './ChemistryReasoning'
 import { ConceptDetails, LessonMap } from './LessonMap'
@@ -158,6 +159,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
+        {bookUrl.startsWith('/subject/physics/') && <PhysicsNotebook key={'notes-'+chapter.id+section.id} number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}
         {section.chemistryCase && <nav className="chem-jumps" aria-label="本节学习导航">
           {[
             ['.reading-lesson', '课本逐点读'], ['.lesson-map', '本节重点'], ['.chem-reasoning', '推理练习'],

@@ -1,0 +1,18 @@
+.phys-notes, .physics-task {
+  border:1px solid var(--border); border-radius:16px; background:var(--surface);
+  padding:clamp(.8rem,2vw,1.4rem); margin:1rem 0; line-height:1.8; overflow-wrap:anywhere;
+}
+.phys-notes small,.physics-task small { display:block; color:var(--muted); }
+.phys-notes h2,.phys-notes h3,.physics-task h3 { margin:.4rem 0; line-height:1.5; }
+.phys-notes dl { margin:.8rem 0; }
+.phys-notes dl div { padding:.6rem 0; display:grid; grid-template-columns:7rem 1fr; gap:.6rem; border-top:1px solid var(--border); }
+.phys-notes dt,.phys-notes summary,.physics-task summary { font-weight:700;color:var(--brand); }
+.phys-notes dd { margin:0; }
+.phys-notes summary,.physics-task summary { padding:.6rem 0; cursor:pointer; }
+.phys-solve,.physics-task { background:var(--tint); border-radius:12px; padding:.25rem .9rem; }
+.phys-solve[open] { padding-bottom:.8rem; }
+.phys-links { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; margin:.6rem 0; }
+.phys-notes input { border:1px solid var(--border); border-radius:10px; width:100%; font-size:1rem; padding:.75rem; color:var(--ink); background:var(--bg); }
+.phys-row { display:block; padding:.6rem 0; color:var(--brand); border-bottom:1px solid var(--border); text-decoration:none; }
+.phys-row:hover b { text-decoration:underline; }
+@media(max-width:570px){ .phys-notes dl div { display:block; } }

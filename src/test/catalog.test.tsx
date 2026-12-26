@@ -157,7 +157,7 @@ describe('分册、章节与搜索', () => {
   it('实验目录合并学科、关键词和科学史筛选，返回时恢复筛选', async () => {
     open('/animations')
     const directory = within(screen.getByRole('region', { name: '查找互动实验' }))
-    expect(directory.getAllByRole('link')).toHaveLength(30)
+    expect(directory.getAllByRole('link')).toHaveLength(38)
     fireEvent.click(directory.getByRole('button', { name: '物理' }))
     fireEvent.click(directory.getByRole('checkbox', { name: '有科学史导读' }))
     fireEvent.change(directory.getByRole('searchbox', { name: '搜索互动实验' }), { target: { value: '托里拆利' } })
@@ -171,7 +171,7 @@ describe('分册、章节与搜索', () => {
     fireEvent.click(screen.getByRole('button', { name: '数学' }))
     expect(screen.getByText('当前条件下没有匹配的实验。')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
-    expect(within(screen.getByRole('region', { name: '查找互动实验' })).getAllByRole('link')).toHaveLength(30)
+    expect(within(screen.getByRole('region', { name: '查找互动实验' })).getAllByRole('link')).toHaveLength(38)
   })
 
   it('从实验台直达历史证据，故事可以打开同一个实验', () => {
@@ -283,6 +283,27 @@ describe('分册、章节与搜索', () => {
     expect(first.closest('details')).toHaveTextContent('怎么理解')
     expect(first.closest('details')).toHaveTextContent('举个例子')
     expect(second.closest('details')).not.toHaveAttribute('open')
+  })
+})
+
+describe('物理逐点读与趣味实验',()=>{
+  it('从物理首页筛选笔记，保留课内推理和实验入口',()=>{
+    const view=open('/subject/physics')
+    fireEvent.click(screen.getByText('按章节和知识点找课'))
+    fireEvent.change(screen.getByLabelText('查找物理笔记'),{target:{value:'线圈匝数'}})
+    fireEvent.click(view.container.querySelector('.phys-row')!)
+    fireEvent.click(screen.getByText('想好了吗？看推理过程'))
+    expect(view.container.querySelector('.phys-solve')).toHaveTextContent('线圈电阻')
+    expect(searchSite('线针距离').some(row=>row.path==='/animations/compass-lab')).toBe(true)
+  })
+  it('趣味问题支持改选并重看证据',async()=>{
+    open('/subject/physics/fun')
+    fireEvent.click(screen.getByText('山谷能把喊声藏多久？'))
+    fireEvent.click(await screen.findByRole('button',{name:'更晚'}))
+    expect(screen.getByText('再看看两次的条件。')).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'更早'}))
+    expect(screen.getByText('预测正确。')).toBeVisible()
+    expect(await screen.findByRole('slider',{name:'声速'})).toBeVisible()
   })
 })
 

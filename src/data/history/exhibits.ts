@@ -9,6 +9,18 @@ interface ArchiveView {
 }
 
 const exhibits: Partial<Record<string, readonly ArchiveView[]>> = {
+  roemer: [{ label:'木卫食原图', points:[
+    {x:51,y:16,label:'木星 B',description:'小圆上方的 C 和 D 标示木卫一进入与离开阴影的位置。比较多次观测应选同类事件。'},
+    {x:49,y:70,label:'太阳 A',description:'沿大圆找 H 和 E。地球在轨道上的位置不同，接收来自木星附近的光所需的时间也不同。'},
+  ] }],
+  oersted: [{ label:'教学装置', points:[
+    {x:39,y:12,label:'导线',description:'上方横线连接两端支柱，箭头指示电流。设想只把箭头方向反过来。'},
+    {x:59,y:26,label:'磁针',description:'下方磁针可以绕中心转动。插图没有给出电流大小，不能从图中推出固定偏角。'},
+  ] }],
+  foucault: [{ label:'展陈实拍', points:[
+    {x:63,y:49,label:'摆球',description:'在画面中央偏右找金色的小球。一次拍摄只能记录它当时的位置。'},
+    {x:35,y:55,label:'地面标记',description:'沿地面圆环寻找标记。比较相隔一段时间的摆动方向，需要固定在地面上的参照。'},
+  ] }],
   ammonia: [{ label: '合成氨装置', points: [
     { x: 60, y: 61, label: '圆形表盘', description: '顺着刻度找指针。读数要知道单位和分度值，低清照片不能给出可靠的工作压力。' },
     { x: 41, y: 18, label: '连接管', description: '从高筒上方沿细管向右看。管线说明部件相连，判断气流方向还要查阀门和操作记录。' },

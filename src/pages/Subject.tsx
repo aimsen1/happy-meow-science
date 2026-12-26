@@ -9,6 +9,7 @@ import { useStudy } from '../hooks/useStudy'
 import { SubjectSketch } from '../components/SubjectSketch'
 import { FormulaText } from '../components/FormulaText'
 import { BookTree } from '../components/BookTree'
+import { PhysicsIndex } from '../components/PhysicsNotebook'
 import { ReadingIndex } from '../components/ChemistryReading'
 import { TextbookReader } from '../components/TextbookReader'
 import type { Book } from '../types/curriculum'
@@ -58,7 +59,7 @@ export function Subject() {
         </Link>}
       </div>}
     </div>
-  </section>{subject.id==='physics'&&!bookId&&<PhysicsResourceLinks/>}
+  </section>{subject.id==='physics'&&!bookId&&<><PhysicsIndex/><PhysicsResourceLinks/></>}
     {subject.id==='chemistry'&&!bookId&&<><ReadingIndex/><ChemistryResourceLinks/></>}
     {subject.id==='math'&&!bookId&&<MathVisualLinks/>}<section className="library" aria-labelledby="subject-books"><h2 id="subject-books" tabIndex={-1}>教材与章节</h2>
     {volumes.map(book => {
