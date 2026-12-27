@@ -86,6 +86,7 @@ math8b[1].sections[0].animationIds.push('pythagoras')
 addLessons(math8b[1], pythagorasLessons)
 addLessons(math9a[1], quadraticLessons)
 math9a[1].sections[0].animationIds.push('parabola')
+math9a[1].sections[1].animationIds.push('parabola')
 
 math7a[0].sections[1].exercises.push(...absoluteExercises)
 math7a[0].sections[1].examPoints.push({ title: '由绝对值求原数', frequency: 4, method: '先列出数轴上两个候选位置，再利用正负条件筛选。' })
