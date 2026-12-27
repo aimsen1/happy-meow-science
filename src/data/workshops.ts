@@ -137,4 +137,3 @@ export const workshops: Record<string, Workshop> = {
     feedback:['单凭气泡无法鉴别气体。','气泡表明出现气相，判断气体成分还需要其他证据。','气体从液体中逸出也能形成气泡。'],
   },
 }
-

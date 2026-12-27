@@ -1,0 +1,14 @@
+.recall { border:1px solid var(--border); border-radius:14px; margin:.75rem 0 1rem; background:var(--surface); }
+.recall summary { cursor:pointer; padding:.7rem 1rem; color:var(--brand); font-weight:700; }
+.recall summary span { font-size:.85rem; display:inline-block; background:var(--tint); padding:.2rem .6rem; border-radius:1rem; margin-left:.35rem; }
+.recall-body { padding:0 1rem 1rem; display:grid; gap:.8rem; grid-template-columns:minmax(0,1fr); justify-items:start; line-height:1.7; }
+.recall-body h3 { scroll-margin-top:7rem; font-size:1.08rem; font-weight:700; }
+.recall-body small,.recall-body label,.recall-meta { display:block; color:var(--muted); font-size:.88rem; font-weight:400; }
+.recall-body label { width:100%; }
+.recall-body textarea { color:var(--ink); background:var(--bg); border:1px solid var(--border); border-radius:.65rem; resize:vertical; padding:.5rem; width:100%; display:block; font-size:1rem; margin-top:.4rem; }
+.recall-body textarea:focus-visible { outline:2px solid var(--brand); }
+.recall-actions,.recall-meta { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; width:100%; }
+.recall-meta progress { flex:1; min-width:2rem; width:4rem; accent-color:var(--brand); }
+.recall-answer { background:var(--tint); border-radius:.65rem; padding:.8rem; width:100%; }
+.recall-answer p+p { margin-top:.5rem; }
+.recall ul { list-style:disc; padding-left:1.3rem; }

@@ -1,3 +1,4 @@
+import { Recall } from './Recall'
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Chapter, KnowledgePoint, Section, WorkedExample } from '../types/curriculum'
@@ -160,6 +161,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
+        <Recall section={section} onPractice={()=>goTo('practice')}/>
         {bookUrl.startsWith('/subject/math/') && <MathReading number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}
         {bookUrl.startsWith('/subject/physics/') && <PhysicsNotebook key={'notes-'+chapter.id+section.id} number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}
         {section.chemistryCase && <nav className="chem-jumps" aria-label="本节学习导航">
