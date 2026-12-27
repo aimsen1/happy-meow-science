@@ -21,6 +21,7 @@ export function Home() {
         <p>按课时学知识，动手做实验，再用中考真题检验掌握情况。</p>
         <div className="hero-actions">
           <button className="primary" onClick={() => document.getElementById('subjects')?.focus()}><Compass size={17}/>开始学习</button>
+          <Link className="btn-outline" to="/projects"><BookOpen size={17}/>生活探究</Link>
           <Link className="btn-outline" to="/exams"><FileText size={17}/>查中考真题</Link>
         </div>
       </div><StudyIllustration/>
