@@ -13,6 +13,7 @@ import { PhysicsNotebook } from './PhysicsNotebook'
 import { ChemistryReading } from './ChemistryReading'
 import { ChemistryReasoning } from './ChemistryReasoning'
 import { ConceptDetails, LessonMap } from './LessonMap'
+import { TransferPanel } from './TransferPanel'
 import { ConceptComparisons } from './ConceptComparisons'
 import { ExerciseEvidenceView } from './ExerciseEvidenceView'
 import { animationTopics } from '../data/animationTopics'
@@ -183,6 +184,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
           <button className="btn-fill" onClick={()=>goTo('animations')}>动手试一试 · {section.animationIds.filter(isAnimation).map(id=>animationTopics[id]).join('、')}</button>
         </div>}
         {section.reference&&<p className="lesson-reference"><Link className="text-link" to={section.reference}>查本节的公式与单位</Link></p>}
+        <TransferPanel path={bookUrl+'/chapter/'+chapter.id+'?section='+section.id}/>
         {section.conceptComparisons&&<ConceptComparisons comparisons={section.conceptComparisons}/>}
         {section.conceptNote&&<aside className="chem-study-aid">
           <h3>联系实验与资料</h3>
