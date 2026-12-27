@@ -95,3 +95,6 @@
   .measurement-layout,.measurement-dual-scene { grid-template-columns:minmax(0,1fr); }
   .measurement-dual-scene .melting-vessel { width:min(100%,290px); margin-inline:auto; }
 }
+[data-experiment="gas-prep-lab"] .measurement-readings > div:first-child { grid-column:1 / -1; }
+[data-experiment="gas-prep-lab"] .measurement-readings .formula-inline { display:inline-block; max-width:100%; overflow-x:auto; padding:.2rem; vertical-align:middle; }
+[data-experiment="gas-prep-lab"] .measurement-readings .katex { white-space:normal; }
