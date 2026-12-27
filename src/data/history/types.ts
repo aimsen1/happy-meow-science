@@ -1,8 +1,9 @@
-export const historySubjects = ['chemistry', 'physics'] as const
+export const historySubjects = ['chemistry', 'physics', 'math'] as const
 export type HistorySubject = typeof historySubjects[number]
-export type HistoryTopic = 'materials' | 'matter' | 'methods' | 'life' | 'motion' | 'light' | 'energy' | 'electricity'
+export type HistoryTopic = 'materials' | 'matter' | 'methods' | 'life' | 'motion' | 'light' | 'energy' | 'electricity' | 'proof' | 'measure' | 'pattern'
 
 export const historyTopics: Record<HistoryTopic, string> = {
+  proof:'几何证明',measure:'测量与估算',pattern:'数与规律',
   materials: '材料与技术', matter: '物质与微粒', methods: '实验与测量', life: '化学与健康',
   motion: '运动与力', light: '光与观测', energy: '热与能量', electricity: '电与磁',
 }

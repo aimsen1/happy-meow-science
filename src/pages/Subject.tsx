@@ -9,6 +9,7 @@ import { useStudy } from '../hooks/useStudy'
 import { SubjectSketch } from '../components/SubjectSketch'
 import { FormulaText } from '../components/FormulaText'
 import { BookTree } from '../components/BookTree'
+import { MathIndex } from '../components/MathReading'
 import { PhysicsIndex } from '../components/PhysicsNotebook'
 import { ReadingIndex } from '../components/ChemistryReading'
 import { TextbookReader } from '../components/TextbookReader'
@@ -47,7 +48,7 @@ export function Subject() {
   }, [bookId])
   const { completed, history } = useStudy()
   if (!subject || (bookId && !volumes.some(b => b.id === bookId))) return <NotFound/>
-  const historySubject = subject.id === 'chemistry' || subject.id === 'physics' ? subject.id : undefined
+  const historySubject = subject.id
   const historyPosition = historySubject && history?.recentBySubject[historySubject]
   return <><section className={'destination subject-card ' + subject.id}>
     <div className="card-top"><h1>{subject.name}</h1><p>{subject.grades} · {volumes.length} 册教材</p><SubjectSketch subject={subject.id}/>
@@ -55,13 +56,13 @@ export function Subject() {
         <button className="btn-fill" onClick={()=>document.getElementById('subject-books')?.focus()}><BookOpen size={16}/>翻教材目录</button>
         <Link className="btn-outline" to={'/exams?subject='+subject.id}><FileText size={16}/>查{subject.name}真题</Link>
         {historySubject && historyPosition && <Link className="btn-outline" to={historyEventPath(historySubject, historyPosition.storyId, historyPosition.trailId)}>
-          <BookOpen size={16} aria-hidden="true"/>继续读{subject.name}科学史
+          <BookOpen size={16} aria-hidden="true"/>继续读{subject.name}{subject.id==='math'?'史':'科学史'}
         </Link>}
       </div>}
     </div>
   </section>{subject.id==='physics'&&!bookId&&<><PhysicsIndex/><PhysicsResourceLinks/></>}
     {subject.id==='chemistry'&&!bookId&&<><ReadingIndex/><ChemistryResourceLinks/></>}
-    {subject.id==='math'&&!bookId&&<MathVisualLinks/>}<section className="library" aria-labelledby="subject-books"><h2 id="subject-books" tabIndex={-1}>教材与章节</h2>
+    {subject.id==='math'&&!bookId&&<><MathIndex/><MathVisualLinks/></>}<section className="library" aria-labelledby="subject-books"><h2 id="subject-books" tabIndex={-1}>教材与章节</h2>
     {volumes.map(book => {
       const rows = catalog.filter(row => row.book === book)
       const expanded = bookId === book.id

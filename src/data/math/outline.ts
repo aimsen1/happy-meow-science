@@ -123,6 +123,36 @@ addMathVisualLessons(
   {...guide7a,...guide7b,...guide8a,...guide8b,...guide9a,...guide9b},
   {...visual7a,...visual7b,...visual8a,...visual8b,...visual9a,...visual9b},
 )
+const studioLinks: Record<string,string> = {
+  '9.1':'line-region',
+  '9.2':'line-region',
+  '9.3':'line-region',
+  '13.1':'mirror-path',
+  '13.4':'mirror-path',
+  '11.3':'polygon-bounds',
+  '24.3':'polygon-bounds',
+  '24.4':'polygon-bounds',
+  '14.2':'pascal-array',
+  '25.2':'pascal-array',
+  '27.2':'survey-height',
+  '28.2':'survey-height',
+  '10.1':'mean-balance',
+  '20.1':'mean-balance',
+  '20.2':'mean-balance',
+  '17.1':'circle-line',
+  '24.2':'circle-line',
+  '4.1':'block-views',
+  '29.1':'block-views',
+  '29.2':'block-views',
+  '29.3':'block-views',
+}
+for (const chapter of [...math7a,...math7b,...math8a,...math8b,...math9a,...math9b]) {
+  chapter.sections.forEach((section,i)=>{
+    const studio=studioLinks[chapter.number+'.'+(i+1)]
+    if(studio)section.animationIds.push(studio)
+  })
+}
+
 addTextbookLessons([...math7a,...math7b,...math8a,...math8b,...math9a,...math9b])
 addMathReview([...math7a,...math7b,...math8a,...math8b,...math9a,...math9b])
 addMathDeepening([...math7a,...math7b,...math8a,...math8b,...math9a,...math9b])

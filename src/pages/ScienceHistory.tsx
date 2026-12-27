@@ -23,6 +23,13 @@ export function PhysicsHistory() {
   </section>
 }
 
+export function MathHistory(){
+  return <section className="physics-resources science-history-page">
+    <Link className="text-link" to="/subject/math">返回数学教材</Link>
+    <h1>数学史</h1><HistoryTimeline subject="math"/>
+  </section>
+}
+
 export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   const collection = scienceHistories[subject]
   const other = subject === 'chemistry' ? 'physics' : 'chemistry'

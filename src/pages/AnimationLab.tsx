@@ -5,6 +5,7 @@ import { ExperimentCards, experimentIds } from '../components/ExperimentPreviews
 import { FormulaText } from '../components/FormulaText'
 import { Experiment } from '../components/animations/Experiment'
 import { isAnimation, registry, type AnimationId } from '../components/animations/registry'
+import { puzzles } from '../data/math/puzzles'
 import { challenges } from '../data/physics/challenges'
 import { animationGuides } from '../data/animationGuides'
 import { animationTopics } from '../data/animationTopics'
@@ -17,7 +18,7 @@ const experiments = experimentIds.map(id => {
   const subject = subjects.find(item => item.id === registry[id].subject)!
   const histories = historyForExperiment(id)
   const { summary, aliases = [] } = animationGuides[id]
-  const terms = normalizeSearch([animationTopics[id], subject.name, summary, challenges[id]?.title ?? '', ...aliases,
+  const terms = normalizeSearch([animationTopics[id], subject.name, summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', puzzles[id]?.question ?? '', ...aliases,
     ...histories.map(({ event }) => event.title)].join(' '))
   return { id, subject: subject.id, histories, terms }
 })

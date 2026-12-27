@@ -8,6 +8,17 @@ export interface HistoryTrail {
 }
 
 export const historyTrails: Record<HistorySubject, readonly HistoryTrail[]> = {
+  math: [
+    {id:'drawing-proof',title:'画得像，怎样证',question:'图上的相等能不能推出数学上的相等？',stops:[
+      ['euclid','用半径证明等边。'],['zhao','比较两种面积算法。'],['xu','区分条件和结论。'],
+    ]},
+    {id:'measuring-far',title:'量不到的长度',question:'怎样用能测的量推算未知量？',stops:[
+      ['bounds','用两条周长夹住圆周。'],['survey','用杆距消去山脚距离。'],['geometry','把距离关系写成方程。'],
+    ]},
+    {id:'patterns-to-symbols',title:'图形里的代数',question:'怎样从图形得到式子？',stops:[
+      ['zhao','先写出四块面积。'],['yang','看两个相邻系数怎样合并。'],['geometry','寻找方程的几何意义。'],
+    ]},
+  ],
   chemistry: [
     {
       id: 'chinese-materials', title: '从器物到元素名称', question: '看颜色、查成分、读旧名，各能告诉我们什么？',

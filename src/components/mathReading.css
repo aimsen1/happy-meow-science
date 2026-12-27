@@ -1,0 +1,8 @@
+.math-reading .phys-solve { margin-top:.4rem; }
+.math-reading .phys-solve + .phys-solve { background:var(--bg); }
+.math-filter { display:flex; flex-wrap:wrap; gap:.5rem; }
+.math-filter select { background:var(--bg); color:var(--ink); border:1px solid var(--border); border-radius:.6rem; padding:.7rem; font-size:1rem; }
+.math-filter input { flex:1 1 16rem; min-width:0; }
+.math-index details[open] { max-height:70dvh; overflow:auto; }
+.math-index summary { background:var(--surface); position:sticky; top:0; }
+.math-index .phys-row { scroll-margin-top:4rem; }
