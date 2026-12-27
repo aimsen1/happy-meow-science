@@ -1,3 +1,4 @@
+import WorkshopFigure from '../components/WorkshopFigure'
 import { expect, it } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Workshop } from '../components/Workshop'
@@ -33,10 +34,10 @@ it('逐点核对面积、路程增量和质量守恒',()=>{
   }
 })
 
-it('读数去重、保留最近四组，重置或切换故事时清除回答',()=>{
+it('读数去重、保留最近四组，重置或切换故事时清除回答',async()=>{
   const {rerender}=render(<Workshop story="archimedes"/>)
   fireEvent.click(screen.getByText(/用一半的力/))
-  const slider=screen.getByRole('slider')
+  const slider=await screen.findByRole('slider')
   for(const value of [2,3,5,6,4]){
     fireEvent.change(slider,{target:{value}})
     fireEvent.click(screen.getByText('记录这组'))
@@ -54,4 +55,21 @@ it('读数去重、保留最近四组，重置或切换故事时清除回答',()
   fireEvent.click(screen.getByText('15 牛'))
   rerender(<Workshop story="soda"/>)
   expect(screen.queryByText('答对了。')).toBeNull()
+})
+
+
+it('各探究在两端和目标档均能绘制带文字说明的动态图',()=>{
+  for(const [id,task] of Object.entries(workshops)){
+    const [min,max]=task.range
+    const {container,rerender,unmount}=render(<WorkshopFigure story={id} x={min}/>)
+    const initial=container.innerHTML
+    for(let x=min;x<=max;x++){
+      if(x!==max && !task.meets(x)) continue
+      rerender(<WorkshopFigure story={id} x={x}/>)
+      expect(screen.getByRole('img')).toHaveAccessibleName()
+      expect(container.innerHTML).not.toMatch(/NaN|Infinity/)
+    }
+    expect(container.innerHTML).not.toEqual(initial)
+    unmount()
+  }
 })

@@ -21,3 +21,9 @@
 .bench legend { font-weight:650; }
 .bench fieldset button { padding:.5rem .75rem; margin:.4rem .45rem 0 0; border:1px solid var(--border); border-radius:.6rem; text-align:left; }
 .bench fieldset button[aria-pressed=true] { background:var(--brand); color:var(--surface); }
+.workshop-figure { --work-blue:#2867ac; --copper:#ba6334; display:block; width:min(100%,510px); margin:auto; background:var(--bg); border-radius:.9rem; }
+.dark .workshop-figure { --work-blue:#619de5; --copper:#ed965f; }
+.workshop-figure text { font-size:14px; fill:var(--ink); }
+.workshop-figure .guide { stroke:var(--muted); opacity:.48; }
+.workshop-figure .first,.workshop-figure .second { stroke:var(--brand); stroke-width:3; fill:none; }
+.workshop-figure .second { stroke:var(--work-blue); }

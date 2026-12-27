@@ -8,6 +8,7 @@ export interface Workshop {
   model: (x:number) => [number, number]
   goal: string
   meets: (x:number) => boolean
+  hint: string
   reasoning: string
   transfer: string
   choices: [string, string, string]
@@ -21,6 +22,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'沿用笛卡尔故事中的现代例子，把 $2x+y=6$ 写成 $y=6-2x$。再画一条 $y=x$。同一个横坐标能给出两个不同的高度吗？',
     variable:'横坐标 x',range:[0,6,0],unit:'',outputs:['第一条线的高度','第二条线的高度'],
     model:x=>[6-2*x,x],goal:'让两条线在同一个点相遇。',meets:x=>x===2,
+    hint:'先比较两栏谁大，再向右移动。若大小顺序颠倒，试试退回一格。',
     reasoning:'交点要同时满足两式。令 $6-2x=x$，得 $x=2$，代回求得 $y=2$。超过这里，第一条线继续下降，第二条继续上升。',
     transfer:'把第二条线整体上移 3 格，新的交点在哪里？',
     choices:['(2，5)','(1，4)','(3，0)'],correct:1,
@@ -31,6 +33,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'把四个全等直角三角形按赵爽弦图拼成大正方形。两直角边长为 $a$ 和 6，中央空隙边长是两边之差的绝对值。',
     variable:'直角边 a',range:[1,10,3],unit:'平方单位',outputs:['四块三角形总面积','中央空隙面积'],
     model:a=>[12*a,(6-a)**2],goal:'让四块三角形恰好铺满大正方形。',meets:a=>a===6,
+    hint:'观察中间白色正方形。它的边长由两条直角边的差决定。',
     reasoning:'两直角边相等时，空隙面积为 0。一般地，大正方形面积为 $12a+(6-a)^2=a^2+36$，也等于斜边的平方。',
     transfer:'若 a 改成 8，大正方形的边长是多少？',
     choices:['2','100','10'],correct:2,
@@ -41,6 +44,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'在平地上，同一时刻竖直的 2 米标杆影长 3 米。树也竖直，两者的影长都从底端量到影尖。比较相似三角形法与直接把影长当高度的猜想。',
     variable:'树影长（米）',range:[3,18,6],unit:'米',outputs:['按比例求树高','直接照抄影长'],
     model:x=>[2*x/3,x],goal:'找到树高 8 米时对应的影长。',meets:x=>x===12,
+    hint:'把树和标杆画在同一条水平线上。树高是标杆的几倍？树影也应放大相同的倍数。',
     reasoning:'相同太阳高度角保证两个直角三角形相似，故树高与树影长之比也是 $2:3$。这是相似测量的现代例子，刘徽的海岛问题另用了两次观测。',
     transfer:'下午标杆影长变为 4 米，这棵 8 米高的树影长应是多少？',
     choices:['16 米','12 米','4 米'],correct:0,
@@ -51,6 +55,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'顶端的 1 记作第 0 行。下一行两端填 1，中间每个数是上方相邻两数之和。试着追踪上一行的每个数被用了几次。',
     variable:'行号 n',range:[1,10,2],unit:'',outputs:['上一行各数之和','本行各数之和'],
     model:n=>[2**(n-1),2**n],goal:'找到各数之和第一次达到 128 的行。',meets:n=>n===7,
+    hint:'从第 0 行的 1 开始，连续乘 2，数一数需要乘几次。',
     reasoning:'上一行每个数分别贡献给左下和右下两处。两端以外看作 0，所以行和每次翻倍。第 0 行和为 1，第 n 行和为 $2^n$。',
     transfer:'第 5 行的数从左往右是 1、5、10、10、5、1。第 6 行正中间是多少？',
     choices:['10','20','64'],correct:1,
@@ -61,6 +66,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'物高 6 厘米，物到小孔的距离为 12 厘米。物与屏都垂直于主光轴，孔很小。用穿孔的两条直线构造相似三角形。',
     variable:'孔到屏的距离（厘米）',range:[3,24,6],unit:'厘米',outputs:['物高','倒像高度'],
     model:x=>[6,x/2],goal:'让像和物体等高。',meets:x=>x===12,
+    hint:'以小孔为公共顶点，找出光路左右两侧的相似三角形。像高等于物高时，相似比是多少？',
     reasoning:'像高与物高的比等于屏距与物距的比。两段距离相等时，大小相等。光线仍然在孔处交叉，所以像依然倒立。',
     transfer:'固定屏距 12 厘米，把物距增至 24 厘米，像会怎样？',
     choices:['变成正立','高 12 厘米','高 3 厘米，仍倒立'],correct:2,
@@ -71,6 +77,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'水平轻杆的支点两侧分别悬挂 20 牛和 10 牛的重物。左侧力臂为 2 分米，右侧力臂可调。比较两边力与力臂的乘积。',
     variable:'右侧力臂（分米）',range:[1,8,2],unit:'牛·分米',outputs:['左侧乘积','右侧乘积'],
     model:x=>[40,10*x],goal:'让杆在水平位置平衡。',meets:x=>x===4,
+    hint:'先算左侧的力与力臂的乘积。右侧力只有左侧一半，力臂该怎么变？',
     reasoning:'两力使杆转动的方向相反。平衡要求 $20×2=10×4$。力臂量到力的作用线，斜拉时不能直接用杆长。',
     transfer:'右侧力臂保持 4 分米，左侧力臂改为 3 分米。右侧应挂多重？',
     choices:['15 牛','10 牛','30 牛'],correct:0,
@@ -81,6 +88,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'小球从静止开始沿直斜面匀加速运动。教学模型给出前 t 秒总路程 $s=5t^2$ 厘米。把累计值与最后一秒的增量分开看。',
     variable:'计时终点（秒）',range:[1,6,1],unit:'厘米',outputs:['前 t 秒总路程','第 t 秒路程'],
     model:t=>[5*t*t,5*(2*t-1)],goal:'让最后一秒的路程为 25 厘米。',meets:t=>t===3,
+    hint:'蓝色线段是本秒新增的路程。用本秒末的累计值减去上一秒末的累计值。',
     reasoning:'前 3 秒共走 45 厘米，前 2 秒共走 20 厘米。相减才是第 3 秒走的 25 厘米。最初三秒内每秒的路程比为 $1:3:5$。',
     transfer:'从第 1 秒末到第 3 秒末的平均速度是多少？',
     choices:['15 厘米/秒','20 厘米/秒','25 厘米/秒'],correct:1,
@@ -91,6 +99,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'只做计算模拟。取水的密度为 1000 千克/立方米，重力与质量的比值 g 取 10 牛/千克，忽略柱顶气压。让水柱产生的压强与外界气压比较。',
     variable:'竖直水柱高度（米）',range:[1,12,5],unit:'千帕',outputs:['外界气压','水柱压强'],
     model:h=>[100,10*h],goal:'让水柱压强与 100 千帕的外界气压平衡。',meets:h=>h===10,
+    hint:'先统一单位。1 千帕等于 1000 帕，每增加 1 米水柱，压强增加多少千帕？',
     reasoning:'用 $p=ρgh$，每米水柱对应 10000 帕。100 千帕对应 10 米。这里采用便于计算的近似值，实际读数还受柱顶蒸气压等影响。',
     transfer:'改用密度为水的 2 倍的理想液体，其他条件不变，需要多高？',
     choices:['20 米','10 米','5 米'],correct:2,
@@ -101,6 +110,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'密闭容器里有 32 克铜和 10 克氧气，忽略容器质量。按铜和氧的相对原子质量 64、16 计算，铜逐渐生成氧化铜。假定无其他反应。',
     variable:'消耗的氧气（克）',range:[0,8,0],unit:'克',outputs:['全部固体','剩余氧气'],
     model:x=>[32+x,10-x],goal:'让剩余氧气恰好为 4 克，再把两栏相加。',meets:x=>x===6,
+    hint:'从最初的氧气质量里减去目标剩余量。增加的固体质量来自哪里？',
     reasoning:'消耗 6 克氧气，固体从 32 克增至 38 克。余下 4 克氧气，总质量仍是 42 克。固体包含未反应的铜和生成的氧化铜。',
     transfer:'32 克铜全部变成氧化铜后，还剩多少氧气？',
     choices:['0 克','2 克','8 克'],correct:1,
@@ -111,6 +121,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'比较一氧化碳和二氧化碳的组成，固定两份样品中的碳质量。碳、氧的相对原子质量分别取 12、16。',
     variable:'每份样品中碳的质量（克）',range:[3,24,3],unit:'克',outputs:['一氧化碳中的氧','二氧化碳中的氧'],
     model:x=>[x*4/3,x*8/3],goal:'让两份样品中的氧质量相差 16 克。',meets:x=>x===12,
+    hint:'同样多的碳，二氧化碳中氧的质量是一氧化碳中的两倍。两栏之差恰好等于哪一栏？',
     reasoning:'每 12 克碳分别对应 16 克和 32 克氧。固定碳质量时，氧质量的比始终是 1∶2，这与两种分子里氧原子数之比相符。',
     transfer:'28 克一氧化碳和 44 克二氧化碳含碳质量之比是多少？',
     choices:['1∶1','7∶11','1∶2'],correct:0,
@@ -121,6 +132,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'在粒子模型中，每组有两个氢分子和一个氧分子，恰好重组为两个水分子。每个分子都算一个整体。',
     variable:'粒子组数',range:[1,8,1],unit:'个',outputs:['重组前分子数','重组后分子数'],
     model:n=>[3*n,2*n],goal:'让重组后的水分子数为 10。',meets:n=>n===5,
+    hint:'一组产生两个水分子。先求组数，再检查每组的氢原子数和氧原子数。',
     reasoning:'五组共含 20 个氢原子和 10 个氧原子，重组前后都是 30 个原子。分子从 15 个变为 10 个，变化的是组合方式。',
     transfer:'若同温同压下水蒸气与氢气的体积相同，按理想气体模型，哪项相同？',
     choices:['总质量','原子总数','分子总数'],correct:2,
@@ -131,6 +143,7 @@ export const workshops: Record<string, Workshop> = {
     setup:'用 12 份二氧化碳模拟汽水开盖后的变化。只追踪最初溶在水里的这批二氧化碳，忽略化学转化。滑块表示已逸出的份数，不能用来推算时间。',
     variable:'已逸出的份数',range:[0,12,0],unit:'份',outputs:['水中剩余','进入空气'],
     model:n=>[12-n,n],goal:'让水中剩余量为已逸出量的两倍。',meets:n=>n===4,
+    hint:'把逸出的量看作一份，水里还留着两份。总共应该平均分成几份？',
     reasoning:'12 份分成 3 等份，水中占其中两等份，共 8 份，空气中占一等份，共 4 份。实际逸出多少还取决于温度和液面上方二氧化碳的分压。',
     transfer:'只观察到开盖后出现气泡，能直接得出哪项结论？',
     choices:['一定是氧气','出现了气相','一定发生了化学反应'],correct:1,
