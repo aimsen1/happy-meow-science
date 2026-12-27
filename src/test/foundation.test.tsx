@@ -5,7 +5,7 @@ import { App } from '../App'
 import { FormulaText } from '../components/FormulaText'
 
 function mount(path = '/') {
-  return render(<MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App/></MemoryRouter>)
+  return render(<MemoryRouter initialEntries={[path]}><App/></MemoryRouter>)
 }
 describe('应用基础', () => {
   it.each(['数学', '物理', '化学'])('打开%s学科', name => {

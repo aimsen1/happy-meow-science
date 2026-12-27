@@ -11,6 +11,6 @@ import './components/animations/problemLabs.css'
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></HashRouter>
+    <HashRouter><App /></HashRouter>
   </React.StrictMode>,
 )
