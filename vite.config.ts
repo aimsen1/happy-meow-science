@@ -12,6 +12,7 @@ export default defineConfig({
           if (/\/node_modules\/(?:react|react-dom|react-router(?:-dom)?|scheduler|@remix-run\/router)\//.test(id)) return 'react-vendor'
           if (id.includes('/node_modules/katex/')) return 'formulas'
           if (/\/src\/data\/physics\/(notebook|challenges)/.test(id)) return 'physics-notes'
+          if (id.includes('/src/data/history/pairs')) return 'history-pairs'
           if (id.includes('/src/data/workshops')) return 'workshops'
           if (id.includes('/src/data/physics/inquiry')) return 'physics-inquiry'
           if (id.includes('/src/data/chemistry/atlas')) return 'chemistry-atlas'

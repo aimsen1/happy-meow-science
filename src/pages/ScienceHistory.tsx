@@ -1,3 +1,4 @@
+import { HistoryPairs } from '../components/HistoryPair'
 import { Workshop } from '../components/Workshop'
 import { useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, FlaskConical } from 'lucide-react'
@@ -242,6 +243,7 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
             <HistoryArchive event={event}/>
           </div>
           <Workshop story={event.id}/>
+          <HistoryPairs story={event.id}/>
           {inquiry && <HistoryInquiryPanel inquiry={inquiry} storyId={event.id} passedTasks={history.passedTasks} onPass={passTask}/>}
           <details className="guided-example">
             <summary><FormulaText>{event.check[0]}</FormulaText></summary>
