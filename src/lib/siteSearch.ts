@@ -1,3 +1,4 @@
+import { puzzles } from '../data/math/puzzles'
 import { challenges } from '../data/physics/challenges'
 import { registry, type AnimationId } from '../components/animations/registry'
 import { animationTopics } from '../data/animationTopics'
@@ -57,7 +58,7 @@ const entries: SearchEntry[] = [
   ...(Object.keys(animationTopics) as AnimationId[]).map(id => ({
     title: animationTopics[id], path: '/animations/' + id,
     label: subjectName(registry[id].subject) + ' · 互动实验',
-    terms: [subjectName(registry[id].subject), '互动动画', animationGuides[id].summary, challenges[id]?.title ?? '', challenges[id]?.question ?? ''],
+    terms: [subjectName(registry[id].subject), '互动动画', animationGuides[id].summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', challenges[id]?.question ?? puzzles[id]?.question ?? ''],
     aliases: [...(animationGuides[id].aliases ?? [])],
   })),
   ...chemistryLifeCases.map(item=>({
@@ -72,6 +73,7 @@ const entries: SearchEntry[] = [
     title: name, path: chemistryResourcePath('substances') + '?q=' + encodeURIComponent(name),
     label: '化学 · 常见物质 · ' + formula, terms: ['化学', category, formula], aliases: [formula],
   })),
+  {title:'趣味数学',path:'/subject/math/fun',label:'数学 · 预测与验证',terms:['数学实验','数学生活']},
   { title:'趣味物理', path:'/subject/physics/fun', label:'物理 · 预测与验证', terms:['物理实验','趣味物理'] },
   ...formulas.map(([, , title]) => ({
     title, path: '/subject/physics/reference?q=' + encodeURIComponent(title),

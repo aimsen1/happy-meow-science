@@ -15,6 +15,7 @@ export default defineConfig({
           if (id.includes('/src/data/physics/inquiry')) return 'physics-inquiry'
           if (id.includes('/src/data/chemistry/atlas')) return 'chemistry-atlas'
           if (id.includes('/src/data/chemistry/reasoning')) return 'chemistry-reasoning'
+          if (/\/src\/data\/math\/(notes|puzzles)/.test(id)) return 'math-notes'
           if (id.includes('/src/data/math/review')) return 'math-review'
           const subject = id.match(/\/src\/data\/(math|physics|chemistry)\//)?.[1]
           if (subject) return subject + '-curriculum'

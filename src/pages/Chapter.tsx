@@ -45,8 +45,8 @@ export function ChapterPage() {
         <div className="section-tabs" aria-label="本章小节">{chapter.sections.map(s => <Link key={s.id} to={sectionPath(book,chapter,s)} aria-current={s === section ? 'page' : undefined}>{s.title}</Link>)}</div>
         <h2>{section.title}</h2>
         <ChapterModules key={path} section={section} chapter={chapter} study={study} bookUrl={bookPath(book)}/>
-        {histories.length > 0 && <nav className="chapter-history-links" aria-label="相关科学史">
-          <h3>相关科学史</h3>
+        {histories.length > 0 && <nav className="chapter-history-links" aria-label={book.subject==='math'?'相关数学史':'相关科学史'}>
+          <h3>{book.subject==='math'?'相关数学史':'相关科学史'}</h3>
           <ul>{histories.map(story => <li key={story.id}>
             <Link className="text-link" to={story.path}><FormulaText>{story.title}</FormulaText></Link>
           </li>)}</ul>

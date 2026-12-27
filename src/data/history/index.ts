@@ -1,15 +1,16 @@
+import { mathHistory } from './math'
 import { chemistryHistory } from './chemistry'
 import { physicsHistory } from './physics'
 import { historyInquiries } from './inquiries'
 import { historySubjects, type HistoryCollection, type HistorySubject } from './types'
 
 export const scienceHistories: Record<HistorySubject, HistoryCollection> = {
-  chemistry: chemistryHistory, physics: physicsHistory,
+  chemistry: chemistryHistory, physics: physicsHistory, math: mathHistory,
 }
 
 export const historyPath = (subject: HistorySubject) => subject === 'chemistry'
   ? '/subject/chemistry/explore/history'
-  : '/subject/physics/history'
+  : '/subject/'+subject+'/history'
 
 export function historyEventPath(subject: HistorySubject, storyId: string, trailId?: string) {
   const params = new URLSearchParams({ event: storyId })
@@ -22,7 +23,7 @@ export function historyInquiryPath(subject: HistorySubject, storyId: string) {
 }
 
 export function historyForLesson(bookId: string, chapterNumber: number, sectionNumber: number) {
-  const subject = bookId.startsWith('chemistry-') ? 'chemistry' : bookId.startsWith('physics-') ? 'physics' : undefined
+  const subject = bookId.startsWith('chemistry-') ? 'chemistry' : bookId.startsWith('physics-') ? 'physics' : bookId.startsWith('math-') ? 'math' : undefined
   if (!subject) return []
   return scienceHistories[subject].events
     .filter(({ lesson: [book, chapter, section] }) => book === bookId && chapter === chapterNumber && section === sectionNumber)

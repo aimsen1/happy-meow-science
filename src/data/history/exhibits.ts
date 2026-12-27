@@ -9,6 +9,34 @@ interface ArchiveView {
 }
 
 const exhibits: Partial<Record<string, readonly ArchiveView[]>> = {
+  euclid: [{label:'图像资料',points:[
+    {x:88,y:31,label:'页边图',description:'右侧几幅图纵向排列，形状接近并不能代替对相等关系的论证。'},
+    {x:26,y:48,label:'正文',description:'用文字寻找已知条件和推理依据，留意哪些是画出来的，哪些需要证明。'},
+  ]}],
+  bounds: [{label:'图像资料',points:[
+    {x:39,y:71,label:'圆与方形',description:'先找圆内外的直线边界。图上读长度有误差，证明要用几何关系。'},
+    {x:70,y:58,label:'三角形',description:'右侧细长三角形的底和高可以用来讨论面积。'},
+  ]}],
+  zhao: [{label:'教学重绘',points:[
+    {x:46,y:50,label:'中心',description:'比较两条直角边的差，想一想小方形边长怎样改变。'},
+    {x:66,y:33,label:'外框斜边',description:'倾斜的边既是直角三角形的斜边，也是外围正方形的一条边。'},
+  ]}],
+  survey: [{label:'图像资料',points:[
+    {x:23,y:22,label:'山顶',description:'两条视线应当对准同一个目标，比较它们经过的杆顶。'},
+    {x:76,y:66,label:'后杆',description:'两根杆的高度要相等。画出经过杆顶的水平线，找两组相似三角形。'},
+  ]}],
+  yang: [{label:'图像资料',points:[
+    {x:51,y:20,label:'起点',description:'从顶上的一开始逐行向下读，两侧的数一直是一。'},
+    {x:43,y:78,label:'待核数字',description:'从最下方一排圆圈左起数第四个位置，与右起第四个对读，再用上一行验算。'},
+  ]}],
+  xu: [{label:'图像资料',points:[
+    {x:70,y:23,label:'书名',description:'从右向左按列看，在右侧找出几何原本四字。'},
+    {x:27,y:73,label:'落款',description:'区分文字作者与照片拍摄者，照片日期不是原著刊行年代。'},
+  ]}],
+  geometry: [{label:'图像资料',points:[
+    {x:52,y:24,label:'式子',description:'在段落里找重复的字母，观察代数符号如何嵌入文字。'},
+    {x:37,y:47,label:'推演',description:'对照相邻行的式子。现代坐标例题是教学转写，不是这一页的逐字翻译。'},
+  ]}],
   roemer: [{ label:'木卫食原图', points:[
     {x:51,y:16,label:'木星 B',description:'小圆上方的 C 和 D 标示木卫一进入与离开阴影的位置。比较多次观测应选同类事件。'},
     {x:49,y:70,label:'太阳 A',description:'沿大圆找 H 和 E。地球在轨道上的位置不同，接收来自木星附近的光所需的时间也不同。'},

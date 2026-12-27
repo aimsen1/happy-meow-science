@@ -1,3 +1,5 @@
+import { mathNotes } from '../data/math/notes'
+import { puzzles } from '../data/math/puzzles'
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -254,11 +256,11 @@ describe('教材数据校验', () => {
     expect(Object.keys(animationGuides)).toEqual(Object.keys(animationTopics))
     expect(Object.values(animationGuides).every(guide => guide.summary.trim())).toBe(true)
   })
-  it('两科科学史的史料、来源、课时和互动链接均有效', () => {
+  it('三科科学史的史料、来源、课时和互动链接均有效', () => {
     const ids = new Set<string>()
     const files = new Set<string>()
     for (const [subject, history] of Object.entries(scienceHistories)) {
-      expect(history.events.length).toBeGreaterThanOrEqual(17)
+      expect(history.events.length).toBeGreaterThanOrEqual(subject==='math'?7:20)
       expect(new Set(history.events.map(event=>event.era))).toEqual(new Set(Object.keys(history.eras)))
       for (const event of history.events) {
         expect(ids.has(event.id), event.id).toBe(false)
@@ -321,14 +323,14 @@ describe('教材数据校验', () => {
         }
       }
     }
-    expect(Object.values(historyInquiries).flatMap(inquiry => inquiry?.tasks ?? [])).toHaveLength(29)
+    expect(Object.values(historyInquiries).flatMap(inquiry => inquiry?.tasks ?? [])).toHaveLength(43)
     expect(jupiterObservations.map(record => record.offsets?.length ?? null)).toEqual([3, 4, 4, null, 2])
     expect(jupiterObservations[0].offsets).toEqual([-1.5, 2, 12])
     expect(fullereneMass.observed / fullereneMass.carbon12).toBe(60)
     expect(gw150914.map(([time]) => time)).toEqual(Array.from({length:121}, (_, index) => index+325))
     expect(gw150914.every(([,h1,l1]) => [h1,l1].every(sample => Number.isFinite(sample) && Math.abs(sample) <= 1.2))).toBe(true)
   })
-  it('两科的专题导读依时代顺序连接同学科故事，证据任务标识可用于保存进度', () => {
+  it('三科的专题导读依时代顺序连接同学科故事，证据任务标识可用于保存进度', () => {
     for (const subject of historySubjects) {
       const routes = historyTrails[subject]
       expect(routes.length).toBeGreaterThanOrEqual(3)
@@ -574,5 +576,27 @@ it('物理笔记覆盖三册，实验预测和注册表逐个对应',()=>{
     const item=challenges[id]!
     expect(new Set(item.options).size).toBe(2)
     expect(item.options[item.correct]&&item.task&&item.reason,id).toBeTruthy()
+  }
+})
+
+it('逐点读覆盖数学全部课时，挑战与数学实验一一对应',()=>{
+  const rows=catalog.filter(row=>row.book.subject==='math')
+  expect(rows).toHaveLength(89)
+  expect(Object.keys(mathNotes).sort()).toEqual(rows.map(row=>row.number).sort())
+  for (const row of rows){
+    const {question,hint,answer,points}=mathNotes[row.number]
+    expect(points.length).toBeGreaterThanOrEqual(2)
+    expect(new Set(points.map(([key])=>key)).size).toBe(points.length)
+    for(const text of [question,hint,answer,...points.flat()]){
+      expect(text.trim()).toBeTruthy()
+      expect(row.readingText).toContain(text)
+    }
+  }
+  const ids=(Object.keys(registry) as AnimationId[]).filter(id=>registry[id].subject==='math')
+  expect(Object.keys(puzzles).sort()).toEqual(ids.sort())
+  for(const id of ids){
+    const {options,correct,reason,task}=puzzles[id]!
+    expect(new Set(options).size).toBe(2)
+    expect(options[correct] && reason && task).toBeTruthy()
   }
 })

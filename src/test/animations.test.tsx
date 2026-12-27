@@ -1,3 +1,4 @@
+import { bounds, chord, intervalIntegers, mirrorDistance, pascal, studio, views } from '../components/animations/MathStudio'
 import { describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { models } from '../data/physics/models'
@@ -30,7 +31,7 @@ import { neutralizationState, NeutralizationLab } from '../components/animations
 
 describe('实验模型',()=>{
   it('每个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(38)
+    expect(Object.keys(registry)).toHaveLength(46)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
   })
   it('气体制取实验能识别发生装置与收集方法正误并记录方案', () => {
@@ -417,5 +418,48 @@ describe('物理测量与对照',()=>{
     expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(9)
     fireEvent.click(screen.getByText('清空本次记录'))
     expect(screen.queryByRole('table')).toBeNull()
+  })
+})
+
+describe('数学探究',()=>{
+  it('端点重合、反向区间、相切和相离',()=>{
+    expect(intervalIntegers(1,1,true,true)).toEqual([1])
+    expect(intervalIntegers(1,1,false,true)).toEqual([])
+    expect(intervalIntegers(3,1,true,true)).toEqual([])
+    expect(chord(5,3)).toBe(8)
+    expect(chord(5,5)).toBe(0)
+    expect(chord(5,6)).toBeNull()
+  })
+  it('镜像最短路与逐步缩小的圆周率区间',()=>{
+    for(const a of [1,2,3,4]){
+      const {best,min}=mirrorDistance(a,0)
+      expect(mirrorDistance(a,best).length).toBeCloseTo(min,10)
+      expect(mirrorDistance(a,best+1).length).toBeGreaterThan(min)
+    }
+    let width=1
+    for(const n of [6,12,24,48,96]){
+      const [lo,hi]=bounds(n)
+      expect(lo).toBeLessThan(Math.PI)
+      expect(hi).toBeGreaterThan(Math.PI)
+      expect(hi-lo).toBeLessThan(width)
+      width=hi-lo
+    }
+  })
+  it('杨辉三角边界与视图遮挡',()=>{
+    expect(pascal(8,4)).toBe(70)
+    expect(pascal(3,-1)).toBe(0)
+    expect(views([0,1,3,2])).toEqual({front:[3,2],side:[3,1],total:6})
+  })
+  it('只记录变化后的读数，支持清空',()=>{
+    const Demo=studio('circle-line')
+    render(<Demo/>)
+    const save=screen.getByText('记录这一组')
+    fireEvent.click(save)
+    expect(save).toBeDisabled()
+    fireEvent.change(screen.getByLabelText('圆半径'),{target:{value:'7'}})
+    fireEvent.click(save)
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    fireEvent.click(screen.getByText('清空记录'))
+    expect(screen.queryByRole('listitem')).toBeNull()
   })
 })

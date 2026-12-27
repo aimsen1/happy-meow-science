@@ -1,0 +1,11 @@
+.math-board { width:100%; min-width:0; text-align:left; line-height:1.65 }
+.math-tools { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1rem; align-items:center }
+.math-tools svg { display:block; width:100%; max-width:510px; margin:auto; background:#f6fcfc; border-radius:14px; font:14px system-ui,sans-serif }
+.math-meter { margin:.65rem 0; font-weight:650; overflow-wrap:anywhere }
+.math-adjust label { display:block; margin-bottom:.3rem }
+.math-adjust input[type=range] { display:block; width:100%; height:42px; accent-color:#0d9488 }
+.math-board button { min-height:42px; white-space:normal }
+.math-board .phys-links { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 }
+.math-log { list-style:decimal; padding-left:1.6rem; font-variant-numeric:tabular-nums }
+.math-board summary { cursor:pointer; padding:.6rem 0; font-weight:bold }
+@media(max-width:760px){ .math-tools { grid-template-columns:minmax(0,1fr); gap:.4rem } }
