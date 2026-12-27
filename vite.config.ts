@@ -13,6 +13,7 @@ export default defineConfig({
           if (id.includes('/node_modules/katex/')) return 'formulas'
           if (/\/src\/data\/physics\/(notebook|challenges)/.test(id)) return 'physics-notes'
           if (id.includes('/src/data/physics/inquiry')) return 'physics-inquiry'
+          if (/\/src\/data\/history\/(math|physics|chemistry)\.ts$/.test(id)) return 'history-stories'
           if (id.includes('/src/data/projects')) return 'projects'
           if (id.includes('/src/data/chemistry/atlas')) return 'chemistry-atlas'
           if (id.includes('/src/data/chemistry/reasoning')) return 'chemistry-reasoning'
