@@ -281,7 +281,7 @@ export function GasPrepLab() {
       ['装置判定', result.feedback],
       ['验满 / 检验要点', result.verifyText],
     ]} />
-    <LabLog caption="最近 8 组制气装置对照记录" headers={['制气反应', '发生装置', '收集方法', '判定']} rows={log} />
+    <LabLog id="gas-prep-lab" caption="最近 8 组制气装置对照记录" headers={['制气反应', '发生装置', '收集方法', '判定']} rows={log} />
     <p className="problem-lab-note"><FormulaText>{'发生装置取决于「反应物状态 + 反应条件」；收集方法取决于气体的「水溶性 + 密度与空气比较」。排空气法导管应伸至集气瓶底附近以排尽空气。'}</FormulaText></p>
   </div>
 }

@@ -145,7 +145,7 @@ export function InverseProportionLab() {
       ['矩形 OMPN 面积 |k|', fmt(metrics.rectArea)],
       ['直角三角形 OPM 面积 ½|k|', fmt(metrics.triArea)],
     ]} />
-    <LabLog caption="最近 8 组双曲线动点面积对照" headers={['k', 'x', 'y', '矩形面积 |xy|', '三角形面积']} rows={log} />
+    <LabLog id="inverse-proportion-lab" caption="最近 8 组双曲线动点面积对照" headers={['k', 'x', 'y', '矩形面积 |xy|', '三角形面积']} rows={log} />
     <p className="problem-lab-note"><FormulaText>{'拖动坐标平面上的动点 $P$ 或切换系数 $k$ 的正负号：无论 $P$ 移到分支的哪个位置，矩形 $OMPN$ 的面积恒等于 $|x|\\cdot|y|=|k|$，直角三角形 $OPM$ 的面积恒等于 $\\frac{1}{2}|k|$。'}</FormulaText></p>
   </div>
 }

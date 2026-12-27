@@ -197,7 +197,7 @@ export function NeutralizationLab() {
       ['酚酞显色', state.colorLabel],
       ['烧杯中溶质成分', state.soluteText],
     ]} />
-    <LabLog caption="最近 8 组酸碱中和 pH 记录" headers={['加稀 HCl', 'pH', '酚酞现象', '溶液中溶质']} rows={log} />
+    <LabLog id="neutralization-lab" caption="最近 8 组酸碱中和 pH 记录" headers={['加稀 HCl', 'pH', '酚酞现象', '溶液中溶质']} rows={log} />
     <p className="problem-lab-note"><FormulaText>{'中和反应实质是 $\\ce{H+ + OH- = H2O}$。加入 $10\\text{ mL}$ 稀盐酸时恰好完全反应（$\\text{pH}=7$），红色刚好褪去；继续滴加稀盐酸后溶液呈酸性，酚酞仍保持无色。'}</FormulaText></p>
   </div>
 }

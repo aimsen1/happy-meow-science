@@ -120,7 +120,7 @@ export function SolubilityLab() {
   }
 
   function record() {
-    const row = [spec.formula, temp + ' ℃', fmt(safeAdded) + ' g', fmt(metrics.solubility) + ' g', metrics.status, fmt(metrics.massPercent) + '%']
+    const row = [spec.formula, temp + ' ℃', fmt(safeAdded) + ' g', fmt(metrics.solubility) + ' g', fmt(metrics.dissolved) + ' g', fmt(metrics.undissolved) + ' g', metrics.status, fmt(metrics.massPercent) + '%']
     if (log.some(item => item[0] === row[0] && item[1] === row[1] && item[2] === row[2])) {
       setNotice('当前条件已记录，可改变温度或加料量再比较。')
       return
@@ -216,7 +216,7 @@ export function SolubilityLab() {
       ['溶液状态', metrics.status],
       ['溶质质量分数', fmt(metrics.massPercent) + '%（已溶 ' + fmt(metrics.dissolved) + ' g）'],
     ]} />
-    <LabLog caption="最近 8 组溶解度与析晶对照" headers={['溶质', '温度', '加入量', '溶解度', '状态', '质量分数']} rows={log} />
+    <LabLog id="solubility-lab" caption="最近 8 组溶解度与析晶对照" headers={['溶质', '温度', '加入量', '溶解度', '已溶质量', '未溶质量', '状态', '质量分数']} rows={log} />
     <p className="problem-lab-note"><FormulaText>{'状态点位于曲线上方时溶液饱和且底部有未溶晶体（或降温析晶），计算溶质质量分数时只计入实际溶解的溶质质量 $m$：$w=\\frac{m}{100+m}\\times 100\\%$。'}</FormulaText></p>
   </div>
 }

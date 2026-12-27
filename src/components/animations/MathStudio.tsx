@@ -1,3 +1,4 @@
+import { LabNotes } from './LabNotes'
 import { useState, type ReactNode } from 'react'
 import './mathStudio.css'
 
@@ -19,14 +20,17 @@ function slide(title:string,n:number,min:number,max:number,set:(x:number)=>void,
   </label>
 }
 interface Scene {
+  id:keyof typeof studios
+  headers:string[]
+  row:string[]
   title:string
   diagram:ReactNode
   controls:ReactNode
   reading:string
   explanation:string
 }
-function Board({title,diagram,controls,reading,explanation}:Scene){
-  const [log,save]=useState<string[]>([])
+function Board({id,headers,row,title,diagram,controls,reading,explanation}:Scene){
+  const [log,save]=useState<{reading:string;row:string[]}[]>([])
   return <div className="math-board">
     <div className="math-tools">
       <div>
@@ -34,12 +38,13 @@ function Board({title,diagram,controls,reading,explanation}:Scene){
         <p className="math-meter" role="status">{reading}</p>
       </div>
       <div className="math-adjust">{controls}
-        <button className="btn-outline" disabled={log[0]===reading} onClick={()=>save([reading,...log].slice(0,6))}>记录这一组</button>
+        <button className="btn-outline" disabled={log[0]?.reading===reading} onClick={()=>save([{reading,row},...log].slice(0,6))}>记录这一组</button>
       </div>
     </div>
     <details className="phys-solve"><summary>为什么会这样？</summary>{explanation}</details>
     {log.length>0&&<section className="math-log"><b>本次最近 6 组 · 最新在前</b>
-      <ol>{log.map((r,i)=><li key={i}>{r}</li>)}</ol>
+      <ol>{log.map((r,i)=><li key={i}>{r.reading}</li>)}</ol>
+      <LabNotes id={id} headers={headers} rows={log.map(item=>item.row)}/>
       <button className="text-link" onClick={()=>save([])}>清空记录</button>
     </section>}
   </div>
@@ -53,7 +58,8 @@ function Interval(){
   const X=(v:number)=>175+27*v
   const nums=intervalIntegers(a,b,left,right)
   const first='x '+(left?'≥ ':'> ')+a,second='x '+(right?'≤ ':'< ')+b
-  return <Board title="数轴上的两个条件和重叠部分"
+  return <Board id="line-region" headers={['下界条件','上界条件','整数解个数']} row={[first,second,String(nums.length)]}
+    title="数轴上的两个条件和重叠部分"
     controls={<>{slide('下界',a,-5,5,A)}{slide('上界',b,-5,5,B)}
       <div className="phys-links">{['包含下界','包含上界'].map((name,i)=>
         <button key={name} className={(i?right:left)?'btn-fill':'btn-outline'} aria-pressed={i?right:left} onClick={()=>i?R(!right):L(!left)}>{name}</button>)}</div></>}
@@ -79,7 +85,8 @@ function Mirror(){
   const [a,A]=useState(3),[p,P]=useState(2),[show,S]=useState(false)
   const {best,length,min}=mirrorDistance(a,p)
   const x=65+22*p,y=119-22*a
-  return <Board title="岸上两点与取水点组成的折线" diagram={<>
+  return <Board id="mirror-path" headers={['第一点岸距','取水点横坐标','总路程','最短路程']} row={[a,p,fmt(length),fmt(min)].map(String)}
+    title="岸上两点与取水点组成的折线" diagram={<>
     <rect x="0" y="119" width="350" height="119" fill="#c0e5f2"/>
     {line(0,119,350,119,teal)}{label(30,143,'河岸')}
     {range(11).map(i=><g key={i}>{line(65+i*22,119,65+i*22,125)}{label(65+i*22,143,i)}</g>)}
@@ -109,7 +116,8 @@ function Polygon(){
       return (175+r*Math.cos(t))+','+(111+r*Math.sin(t))
     }).join(' ')
   }
-  return <Board title="内接与外切正多边形" diagram={<>
+  return <Board id="polygon-bounds" headers={['边数','下界','上界']} row={[n,Math.floor(lower*1e5+1e-9)/1e5,Math.ceil(upper*1e5)/1e5].map(String)}
+    title="内接与外切正多边形" diagram={<>
     <polygon points={poly(true)} stroke={amber} strokeWidth="2" fill="#f6d6ae"/>
     <circle cx="175" cy="111" r="86" fill="white" stroke={dark} strokeWidth="2"/>
     <polygon points={poly(false)} stroke={teal} fill="#abe0d8" strokeWidth="2"/>
@@ -129,7 +137,8 @@ export function pascal(n:number,k:number):number{
 function Pascal(){
   const [n,N]=useState(4),[k,K]=useState(2)
   const a=pascal(n-1,k-1),b=pascal(n-1,k)
-  return <Board title="杨辉三角，橙色格来自上层绿色格" diagram={<>
+  return <Board id="pascal-array" headers={['层数','位置','路径数']} row={[n,k,a+b].map(String)}
+    title="杨辉三角，橙色格来自上层绿色格" diagram={<>
     {range(9).map(i=>range(i+1).map(j=>{
       const x=175+(j-i/2)*37,y=17+i*25
       const selected=n===i&&j===k,source=i===n-1&&(j===k||j===k-1)
@@ -154,7 +163,8 @@ function Shadow(){
       {label(x,y-8,fmt(height)+' m')}{label((x+u)/2,218,len+' m',amber)}
     </g>
   }
-  return <Board title="同一时刻的杆影和树影" diagram={<>
+  return <Board id="survey-height" headers={['杆影长','树影长','树高']} row={[a+' m',b+' m',fmt(h)+' m']}
+    title="同一时刻的杆影和树影" diagram={<>
     <rect y="193" width="350" height="45" fill="#c8e2cf"/>
     <circle cx="45" cy="40" r="19" fill="#efb840"/>
     {object(38,2,a,false)}{object(172,h,b,true)}
@@ -167,7 +177,8 @@ function Mean(){
   const [x,X]=useState(8),[y,Y]=useState(2)
   const data=[y,4,5,6,x],avg=data.reduce((sum,n)=>sum+n,0)/data.length
   const height=(n:number)=>198-n*9
-  return <Board title="五项数据和两条统计线" diagram={<>
+  return <Board id="mean-balance" headers={['最小值','最大值','均值','中位数']} row={[y,x,fmt(avg),5].map(String)}
+    title="五项数据和两条统计线" diagram={<>
     {data.map((n,i)=><g key={i}>
       <rect x={26+i*46} y={height(n)} width="30" height={n*9} fill="#78b9b6" rx="4"/>
       {label(41+i*46,237,n)}{label(41+i*46,216,'第'+(i+1)+'项')}
@@ -187,7 +198,8 @@ export function chord(r:number,d:number){
 function Tangent(){
   const [r,R]=useState(5),[d,D]=useState(3)
   const length=chord(r,d),y=109+d*14,half=(length??0)*7
-  return <Board title="直线与圆的位置及弦长" diagram={<>
+  return <Board id="circle-line" headers={['半径','圆心距','交点数','弦长']} row={[String(r),String(d),length===null?'0':length===0?'1':'2',length===null?'无':String(fmt(length))]}
+    title="直线与圆的位置及弦长" diagram={<>
     <circle cx="175" cy="109" r={14*r} fill="#c1e2e1" stroke={teal} strokeWidth="2"/>
     {line(14,y,336,y,amber)}{line(175,109,175,y,dark,true)}
     {d>0&&<path d={'M175 '+(y-8)+'h8v8'} stroke={dark} fill="none"/>}
@@ -210,7 +222,8 @@ function Blocks(){
     return <g><rect x={x} y="46" width="38" height="57" fill="#e4edef"/>{data.map((n,i)=>range(n).map(j=><rect key={i+'-'+j} x={x+i*19} y={84-j*19} width="19" height="19" fill={teal} stroke="white"/>))}
       {label(x+19,122,name)}</g>
   }
-  return <Board title="立体积木、主视、左视及带层数的俯视图" diagram={<>
+  return <Board id="block-views" headers={['前左','前右','后左','后右','主视高度','左视高度','总块数']} row={[...h.map(String),front.join('、'),side.join('、'),String(total)]}
+    title="立体积木、主视、左视及带层数的俯视图" diagram={<>
     <path d="M89 128l78 38-78 38-78-38Z" fill="#d1e2e5"/>
     {[2,3,0,1].map(i=>range(h[i]).map(j=>{
       const c=i%2,row=i<2?1:0

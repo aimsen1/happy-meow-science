@@ -399,7 +399,7 @@ export function TriangleCongruenceLab() {
         ? ['高 h = AB·sin A', fmt(scene.altitude) + ' cm（对比 BC = ' + fmt(side2) + ' cm）']
         : ['判定结论', scene.verdict],
     ]} />
-    <LabLog caption="最近 8 组全等条件对照" headers={['模式', '参数条件', '个数', '结论']} rows={log} />
+    <LabLog id="triangle-congruence-lab" caption="最近 8 组全等条件对照" headers={['模式', '参数条件', '个数', '结论']} rows={log} />
     <p className="problem-lab-note"><FormulaText>{'在 SSA 模式下，点击“摆动对边 BC”可观察以点 $B$ 为圆心、$BC$ 为半径摆动时与底边射线的交点。当 $h = AB\\sin A < BC < AB$ 时产生两个交点 $C_1, C_2$，可用“只看 $\\triangle ABC_1$ / 只看 $\\triangle ABC_2$”切换对比两个不全等三角形。'}</FormulaText></p>
   </div>
 }
