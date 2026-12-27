@@ -166,3 +166,4 @@ for (const section of math9a[4].sections) section.animationIds.push('frequency-l
 for (const section of [math8a[1].sections[0], math8a[1].sections[1]]) section.animationIds.push('triangle-congruence-lab')
 math9a[3].sections[0].animationIds.push('circle-angle-lab')
 for (const section of math9b[0].sections) section.animationIds.push('inverse-proportion-lab')
+for (const section of math9a[2].sections) section.animationIds.push('rotation-lab')

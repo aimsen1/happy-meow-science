@@ -97,4 +97,10 @@ export const puzzles: Partial<Record<AnimationId,Challenge>> = {
     task:'沿同一支移动点，比较长宽乘积。',
     reason:'横纵坐标乘积为 k。边长取绝对值，面积始终是 k 的绝对值。',
   },
+  'rotation-lab': {
+    title:'旋转半周就把坐标变号吗？',question:'把 B(4，1) 绕 (2，0) 旋转 180°，B′ 在哪里？',
+    options:['(−4，−1)','(0，−1)'],correct:1,
+    task:'先绕原点旋转半周，记下坐标。再选择中心 (2，0)，比较两次的 B′。',
+    reason:'转半周后中心是对应点连线的中点。B 与 (0，−1) 的中点恰为 (2，0)。',
+  },
 }

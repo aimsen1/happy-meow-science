@@ -45,4 +45,7 @@ export const animationTopics = {
   'gas-prep-lab': '气体制取与收集装置台',
   'solubility-lab': '溶解度曲线与析晶实验台',
   'neutralization-lab': '酸碱中和与 pH 曲线实验台',
+  'rotation-lab': '旋转中心与坐标轨迹',
+  'induction-lab': '磁生电与滑动导体棒',
+  'balance-lab': '化学方程式配平挑战',
 } as const
