@@ -74,3 +74,4 @@ for (const i of [1,2]) chemistry9b[1].sections[i].animationIds.push('solubility-
 for (const i of [1,2,3]) chemistry9b[2].sections[i].animationIds.push('neutralization-lab')
 for (const i of [0,1,3]) chemistry9b[2].sections[i].animationIds.push('indicator-lab')
 for (const i of [2,3]) chemistry9b[1].sections[i].animationIds.push('dilution-lab')
+for (const section of chemistry9a[4].sections) section.animationIds.push('balance-lab')

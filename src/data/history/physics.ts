@@ -186,7 +186,8 @@ export const physicsHistory = {
       ],
       photo: ['1922 年技术期刊中的法拉第铁环实物照片', '找一找卷在铁环两侧的线圈和各自引出的线。两组线圈并未直接连在一起。'],
       check: ['磁铁静止在线圈外，线圈也静止。只要磁场够强就一定有感应电流吗？', '磁通量若保持不变，就不会持续产生感应电流。移动磁铁或改变磁场才可能让检测表偏转。'],
-      lesson: ['physics-9', 20, 5],
+      lesson: ['physics-9', 20, 5], animation:'induction-lab',
+      labCue:'在滑动导体棒模型中比较运动和静止时的读数，再回看铁环实验中通电瞬间和稳定阶段的区别。',
       source: ['英国皇家研究院 · 法拉第铁环与线圈实物', 'https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus'],
     },
     {
