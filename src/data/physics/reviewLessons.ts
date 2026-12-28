@@ -1,3 +1,5 @@
+import { additionalPairs } from './additionalPairs'
+import { completePairs } from '../lessonPairs'
 import type { Chapter, ConceptComparison, Exercise, ExerciseEvidence } from '../../types/curriculum'
 import { review8a } from './review8a'
 import { review8b } from './review8b'
@@ -29,4 +31,5 @@ export function addPhysicsReview(chapters: Chapter[]) {
       }
     }
   }
+  completePairs(chapters,additionalPairs)
 }

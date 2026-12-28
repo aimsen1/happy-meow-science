@@ -1,3 +1,5 @@
+import { additionalPairs } from './additionalPairs'
+import { completePairs } from '../lessonPairs'
 import type { Chapter } from '../../types/curriculum'
 import type { MathReview } from './reviewHelpers'
 import { review7 } from './review7'
@@ -23,4 +25,5 @@ export function addMathReview(chapters: Chapter[]) {
       }
     }
   }
+  completePairs(chapters,additionalPairs)
 }
