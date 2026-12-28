@@ -14,7 +14,7 @@ const gradeName=(n:number)=>['七','八','九'][n-7]+'年级'
 function Directory(){
   const [params,setParams]=useSearchParams()
   const grade=grades.find(g=>g===params.get('grade'))??''
-  const list=projects.filter(p=>!grade||String(p.grade)===grade)
+  const list=projects.filter(p=>!grade||String(p.grade)===grade).sort((a,b)=>a.grade-b.grade)
   return <section className="projects">
     <h1>生活里的数理化</h1>
     <p>先读表，再计算，最后改一个条件，看看结论还成立吗？</p>

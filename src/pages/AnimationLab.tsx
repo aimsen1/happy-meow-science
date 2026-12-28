@@ -1,3 +1,4 @@
+import { ProjectLinks } from '../components/ProjectLinks'
 import { Workshop } from '../components/Workshop'
 import { useState } from 'react'
 import { Archive, ArrowLeft, BookOpen, Search } from 'lucide-react'
@@ -101,6 +102,7 @@ function ExperimentDetail({ id }: { id: AnimationId }) {
     </section>}
     <LabReview lessons={lessons}/>
     <Experiment id={id}/>
+    <ProjectLinks lab={id}/>
     {histories.map(({event}) => <Workshop key={event.id} story={event.id}/>)}
     {lessons.length > 1 && <details className="book-volume lab-lesson-links">
       <summary>关联教材课时（{lessons.length}）</summary>
