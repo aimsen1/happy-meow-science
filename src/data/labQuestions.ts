@@ -32,3 +32,7 @@ export const labQuestions = {
 } as const satisfies Partial<Record<AnimationId,readonly [number,string]>>
 
 export type NoteId = keyof typeof labQuestions
+
+export function labQuestion(id:AnimationId) {
+  return Object.hasOwn(labQuestions,id) ? labQuestions[id as NoteId][1] : undefined
+}

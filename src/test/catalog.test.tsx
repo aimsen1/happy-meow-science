@@ -156,6 +156,19 @@ describe('分册、章节与搜索', () => {
     expect(screen.getByTitle('数学 · 七年级上册 PDF')).toHaveAttribute('src', import.meta.env.BASE_URL + 'textbooks/test.pdf')
     expect(screen.getByRole('link', { name:'人教社阅读本册' })).toBeVisible()
   })
+  it('只列出有实验报告的项目，能按探究问题定位并查看记录提示',()=>{
+    open('/animations?report=1')
+    const directory=within(screen.getByRole('region',{name:'查找互动实验'}))
+    expect(directory.getAllByRole('link')).toHaveLength(27)
+    fireEvent.change(directory.getByRole('searchbox'),{target:{value:'前三秒末'}})
+    fireEvent.click(directory.getByRole('link',{name:/斜面小球/}))
+    fireEvent.click(screen.getByText('实验报告 · 先想想要记录什么'))
+    expect(screen.getByText(/固定计时段/)).toBeVisible()
+    fireEvent.click(screen.getByRole('link',{name:'返回实验列表'}))
+    expect(screen.getByRole('checkbox',{name:'可写实验报告'})).toBeChecked()
+    expect(screen.getByRole('searchbox',{name:'搜索互动实验'})).toHaveValue('前三秒末')
+  })
+
   it('实验目录合并学科、关键词和科学史筛选，返回时恢复筛选', async () => {
     open('/animations')
     const directory = within(screen.getByRole('region', { name: '查找互动实验' }))

@@ -1,3 +1,4 @@
+import { labQuestion } from '../data/labQuestions'
 import { ProjectLinks } from '../components/ProjectLinks'
 import { Workshop } from '../components/Workshop'
 import { useState } from 'react'
@@ -23,24 +24,27 @@ const experiments = experimentIds.map(id => {
   const histories = historyForExperiment(id)
   const { summary, aliases = [] } = animationGuides[id]
   const lessons = lessonsForLab(id)
-  const terms = normalizeSearch([animationTopics[id], subject.name, summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', puzzles[id]?.question ?? '', ...aliases,
+  const question=labQuestion(id)
+  const terms = normalizeSearch([animationTopics[id], question ? '实验报告 '+question : '', subject.name, summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', puzzles[id]?.question ?? '', ...aliases,
     ...lessons.flatMap(({section})=>[section.title,...section.knowledge.map(point=>point.title)]),
     ...histories.map(({ event }) => event.title)].join(' '))
-  return { id, subject: subject.id, histories, lessons, terms }
+  return { id, subject: subject.id, histories, lessons, terms, question }
 })
 
 function ExperimentDirectory() {
   const [params, setParams] = useSearchParams()
   const subject = subjects.find(item => item.id === params.get('subject'))
   const query = params.get('q') ?? ''
+  const onlyReports = params.get('report') === '1'
   const onlyHistory = params.get('history') === '1'
   const tokens = normalizeSearch(query).trim().split(/\s+/).filter(Boolean)
   const results = experiments.filter(experiment =>
     (!subject || experiment.subject === subject.id)
+    && (!onlyReports || experiment.question)
     && (!onlyHistory || experiment.histories.length > 0)
     && tokens.every(token => experiment.terms.includes(token)))
 
-  function setFilter(name: 'subject' | 'q' | 'history', value: string) {
+  function setFilter(name: 'subject' | 'q' | 'history' | 'report', value: string) {
     const next = new URLSearchParams(params)
     if (value) next.set(name, value)
     else next.delete(name)
@@ -59,10 +63,16 @@ function ExperimentDirectory() {
         <input type="search" value={query} placeholder="搜索实验、课时、知识点或人物"
           onChange={event => setFilter('q', event.currentTarget.value)}/>
       </label>
-      <label className="lab-history-filter">
-        <input type="checkbox" checked={onlyHistory} onChange={event => setFilter('history', event.currentTarget.checked ? '1' : '')}/>
-        有科学史导读
-      </label>
+      <div className="flex flex-wrap gap-3">
+        <label className="lab-history-filter">
+          <input type="checkbox" checked={onlyHistory} onChange={event => setFilter('history', event.currentTarget.checked ? '1' : '')}/>
+          有科学史导读
+        </label>
+        <label className="lab-history-filter">
+          <input type="checkbox" checked={onlyReports} onChange={event => setFilter('report', event.currentTarget.checked ? '1' : '')}/>
+          可写实验报告
+        </label>
+      </div>
       <p className="lab-result-count" role="status">找到 {results.length} / {experiments.length} 项实验</p>
     </div>
     {results.length > 0
@@ -77,7 +87,7 @@ function ExperimentDirectory() {
 function ExperimentDetail({ id }: { id: AnimationId }) {
   const [params] = useSearchParams()
   const [showGuide, setShowGuide] = useState(false)
-  const { histories, lessons } = experiments.find(experiment => experiment.id === id)!
+  const { histories, lessons, question } = experiments.find(experiment => experiment.id === id)!
   const firstLesson = lessons[0]
 
   return <>
@@ -101,6 +111,11 @@ function ExperimentDetail({ id }: { id: AnimationId }) {
       </li>)}</ul>
     </section>}
     <LabReview lessons={lessons}/>
+    {question && <details className="book-volume lab-lesson-links">
+      <summary>实验报告 · 先想想要记录什么</summary>
+      <p>{question}</p>
+      <p>在实验中记录第一组数据，再调整条件并记录第二组。展开记录表下的「比较两组数据 · 写实验报告」，完成后可下载 TXT 文件。</p>
+    </details>}
     <Experiment id={id}/>
     <ProjectLinks lab={id}/>
     {histories.map(({event}) => <Workshop key={event.id} story={event.id}/>)}
