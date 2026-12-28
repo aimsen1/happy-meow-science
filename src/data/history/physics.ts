@@ -79,6 +79,7 @@ export const physicsHistory = {
       source: ['伽利略博物馆 · 伽利略望远镜馆藏', 'https://catalogue.museogalileo.it/object/GalileosTelescope.html'],
     },
     {
+      extraLab:['incline-timing','比较从静止释放与带初速度出发，找出累计路程满足平方关系的前提。'],
       id: 'incline', era: 'optics', date: '1638 年', title: '伽利略怎样把下落的时间拉长', topic: 'motion',
       question: '物体自由下落实在太快，怎样得到便于比较的距离和时间？',
       story: [

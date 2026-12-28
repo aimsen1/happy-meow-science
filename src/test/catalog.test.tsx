@@ -159,7 +159,7 @@ describe('分册、章节与搜索', () => {
   it('实验目录合并学科、关键词和科学史筛选，返回时恢复筛选', async () => {
     open('/animations')
     const directory = within(screen.getByRole('region', { name: '查找互动实验' }))
-    expect(directory.getAllByRole('link')).toHaveLength(49)
+    expect(directory.getAllByRole('link')).toHaveLength(52)
     fireEvent.click(directory.getByRole('button', { name: '物理' }))
     fireEvent.click(directory.getByRole('checkbox', { name: '有科学史导读' }))
     fireEvent.change(directory.getByRole('searchbox', { name: '搜索互动实验' }), { target: { value: '托里拆利' } })
@@ -173,7 +173,7 @@ describe('分册、章节与搜索', () => {
     fireEvent.click(screen.getByRole('button', { name: '数学' }))
     expect(screen.getByText('当前条件下没有匹配的实验。')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
-    expect(within(screen.getByRole('region', { name: '查找互动实验' })).getAllByRole('link')).toHaveLength(49)
+    expect(within(screen.getByRole('region', { name: '查找互动实验' })).getAllByRole('link')).toHaveLength(52)
   })
 
   it('从实验台直达历史证据，故事可以打开同一个实验', () => {

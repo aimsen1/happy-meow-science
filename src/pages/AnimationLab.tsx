@@ -90,9 +90,9 @@ function ExperimentDetail({ id }: { id: AnimationId }) {
     </nav>
     {histories.length > 0 && <section id="lab-history-guide" className="book-volume lab-history-guide"
       aria-labelledby="lab-history-toggle" hidden={!showGuide}>
-      <ul>{histories.map(({ event, path, inquiryPath }) => <li key={event.id}>
+      <ul>{histories.map(({ event, path, inquiryPath, cue }) => <li key={event.id}>
         <h3><FormulaText>{event.title}</FormulaText></h3>
-        <p><FormulaText>{event.labCue ?? ''}</FormulaText></p>
+        <p><FormulaText>{cue ?? ''}</FormulaText></p>
         <div className="volume-actions">
           <Link className="btn-outline" to={path} aria-label={'读故事与史料：' + event.title}>读故事与史料</Link>
           {inquiryPath && <Link className="btn-outline" to={inquiryPath} aria-label={'做证据练习：' + event.title}>做证据练习</Link>}

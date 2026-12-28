@@ -257,6 +257,7 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
             </button>
             {book && chapter && section && <Link className="btn-outline" to={sectionPath(book, chapter, section)}><BookOpen size={16} aria-hidden="true"/>{section.title}</Link>}
             {event.animation && <Link className="btn-outline" to={'/animations/' + event.animation}><FlaskConical size={16} aria-hidden="true"/>打开互动实验</Link>}
+            {event.extraLab && <Link className="btn-outline" to={"/animations/" + event.extraLab[0]}><FlaskConical size={16} aria-hidden="true"/>打开对照实验</Link>}
           </div>
           {related && relatedStory && <p className="history-related">对照阅读 <Link className="text-link" to={historyPath(related[0])+'?event='+relatedStory.id}>
             <FormulaText>{relatedStory.title}</FormulaText>

@@ -60,5 +60,8 @@ export const registry = {
   'rotation-lab': {subject:'math',Component:lazy(()=>import('./RotationLab'))},
   'induction-lab': {subject:'physics',Component:lazy(()=>import('./InductionLab'))},
   'balance-lab': {subject:'chemistry',Component:lazy(()=>import('./BalanceLab'))},
+  'compass-geometry': {subject:'math',Component:lazy(()=>import('./CompassGeometry'))},
+  'incline-timing': {subject:'physics',Component:lazy(()=>import('./InclineTiming'))},
+  'mass-ratios': {subject:'chemistry',Component:lazy(()=>import('./MassRatios'))},
 } satisfies Record<AnimationId,Entry>
 export function isAnimation(id:string):id is AnimationId {return Object.hasOwn(registry,id)}

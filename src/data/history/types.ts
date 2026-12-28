@@ -22,6 +22,7 @@ export interface HistoryEvent {
   source: readonly [label: string, url: string]
   animation?: string
   labCue?: string
+  extraLab?: readonly [id: keyof typeof import('../animationTopics').animationTopics, cue: string]
   related?: readonly [subject: HistorySubject, eventId: string]
 }
 

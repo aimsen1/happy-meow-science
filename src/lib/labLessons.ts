@@ -3,6 +3,7 @@ import type { AnimationId } from '../components/animations/registry'
 
 // 多课共用的实验按教学目标选主课，其余课仍按教材顺序展示。
 export const focusLessons:Record<string,string>={
+  'mass-ratios':'化学式与化合价',
   'number-line':'有理数',
   'area-product':'乘法公式',
   'linear-graphs':'一次函数',
