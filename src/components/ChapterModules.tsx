@@ -6,6 +6,7 @@ import { Experiment } from './animations/Experiment'
 import { isAnimation } from './animations/registry'
 import { FormulaText } from './FormulaText'
 import { DifficultyFilter, ExerciseCard } from './ExerciseCard'
+import { DiagnosisPanel } from './Diagnosis'
 import { MathFigure } from './MathFigure'
 import { PhotoFigure } from './PhotoFigure'
 import { MathReading } from './MathReading'
@@ -224,7 +225,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
       {tab.id === 'exams' && (section.examPoints.length ? section.examPoints.map(point => <div className="reading tip" key={point.title}>
         <h3>{point.title}</h3><small aria-label={'考频参考 '+point.frequency+' 星'}>考频参考 {'★'.repeat(point.frequency)}{'☆'.repeat(5-point.frequency)}</small>
         <p><strong>解题方法</strong>　<FormulaText>{point.method}</FormulaText></p></div>) : <p className="module-empty">本节暂未收录高频考点。</p>)}
-      {tab.id === 'pitfalls' && <>{section.conceptComparisons&&<ConceptComparisons comparisons={section.conceptComparisons}/>}
+      {tab.id === 'pitfalls' && <><DiagnosisPanel chapter={chapter}/>{section.conceptComparisons&&<ConceptComparisons comparisons={section.conceptComparisons}/>}
         {section.pitfalls.length ? section.pitfalls.map(p => <dl className="pitfall" key={p.cause}>
         <dt>常见错因</dt><dd><FormulaText>{p.cause}</FormulaText></dd><dt>避坑指南</dt><dd><FormulaText>{p.guide}</FormulaText></dd>
         <dt>典型例题</dt><dd><FormulaText>{p.example}</FormulaText></dd></dl>) : !section.conceptComparisons&&<p className="module-empty">本节暂未收录易错题型。</p>}</>}

@@ -14,6 +14,7 @@ import { historySubjects, historyTopics } from '../data/history/types'
 import { formulas, units } from '../data/physics/reference'
 import { subjects } from '../data/subjects'
 import type { SubjectId } from '../types/curriculum'
+import { diagnosisLessons } from './diagnosis'
 import { normalizeSearch, searchCatalog } from './catalog'
 
 interface SearchHit {
@@ -30,6 +31,10 @@ interface SearchEntry extends SearchHit {
 
 const subjectName = (id: SubjectId) => subjects.find(subject => subject.id === id)!.name
 const entries: SearchEntry[] = [
+  ...diagnosisLessons.map(({book,chapter,task,path})=>({
+    title:task.title, path, label:subjectName(book.subject)+' · 错因诊断 · '+chapter.title,
+    terms:[subjectName(book.subject), '错因诊断', chapter.title, task.prompt, task.check],
+  })),
   ...historySubjects.flatMap(subject => {
     const collection = scienceHistories[subject]
     const path = historyPath(subject)

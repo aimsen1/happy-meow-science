@@ -1,3 +1,4 @@
+import { DiagnosisIndex } from '../components/Diagnosis'
 import { useEffect, useState } from 'react'
 import { BarChart3, BookOpen, Box, FileText, LineChart, ListTree, MoveHorizontal } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
@@ -70,6 +71,7 @@ export function Subject() {
         <p>{book.chapters.length} 章 · {rows.length} 节 · 已学完 {rows.filter(r => completed.includes(r.path)).length} 节</p></div>
         <div className="volume-actions"><button className="btn-outline" onClick={() => setReader(book)}><BookOpen size={16}/>查看电子课本</button>
           <Link className="btn-fill" to={expanded ? '/subject/' + subject.id : bookPath(book)} aria-expanded={expanded}><ListTree size={16}/>{expanded ? '收起章节目录' : '进入章节学习'}</Link></div></div>
+        <DiagnosisIndex book={book}/>
         {expanded && <BookTree book={book} completed={completed}/>}</article>
     })}</section>
     {subject.id === 'chemistry' && <ChemistryExploreLinks/>}
