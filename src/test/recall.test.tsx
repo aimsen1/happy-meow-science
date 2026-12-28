@@ -39,3 +39,18 @@ it('先作答再自评，只重练选中的卡，完整重开后可去练习',as
   expect(screen.getByRole('progressbar')).toHaveAttribute('max',String(cards.length))
   expect(localStorage.length).toBe(0)
 })
+
+it('提问代替泄露结论的标题，讲解附上课内实例',async()=>{
+  const {recallQuestions}=await import('../data/recallQuestions')
+  const all=catalog.flatMap(({section})=>makeDeck(section))
+  const prompts=new Set(all.map(c=>c.prompt))
+  for(const [original,question] of Object.entries(recallQuestions)){
+    expect(prompts.has(question),original).toBe(true)
+    expect(prompts.has(original),original).toBe(false)
+    expect(question).toMatch(/[？。]$/)
+  }
+  const expected=catalog.flatMap(({section})=>section.knowledge.filter(k=>k.core&&k.details?.[1]))
+  const shown=new Set(all.map(c=>c.example))
+  for(const k of expected) expect(shown.has(k.details?.[1])).toBe(true)
+  expect(all.filter(c=>c.example).length).toBeGreaterThanOrEqual(507)
+})

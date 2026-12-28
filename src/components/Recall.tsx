@@ -1,3 +1,4 @@
+import { recallQuestions } from '../data/recallQuestions'
 import { useRef, useState } from 'react'
 import type { Section } from '../types/curriculum'
 import { FormulaText } from './FormulaText'
@@ -8,15 +9,17 @@ interface Card {
   prompt: string
   answer: string
   detail?: string
+  example?: string
 }
 
 export function makeDeck(section:Section):Card[] {
   const core = section.knowledge.filter(point=>point.core)
   const concepts = core.length ? core : section.knowledge.filter(point=>!point.inquiry)
   const cards:Card[] = concepts.map(point=>({
-    kind:'用自己的话解释，再举一个例子',
-    prompt:point.title,
+    kind:recallQuestions[point.title]?'先回答，再说明理由':'用自己的话解释，再举一个例子',
+    prompt:recallQuestions[point.title] ?? point.title,
     answer:point.explanation,
+    example:point.details?.[1],
     detail:point.details?.[0] || point.tip,
   }))
   for (const item of section.conceptComparisons ?? []) {
@@ -75,6 +78,7 @@ export function Recall({section,onPractice}:{section:Section;onPractice:()=>void
             <div role="status" tabIndex={-1} ref={node=>node?.focus()} className="recall-answer">
               <p><FormulaText>{card.answer}</FormulaText></p>
               {card.detail && <p><FormulaText>{card.detail}</FormulaText></p>}
+              {card.example && <p><b>举个例子　</b><FormulaText>{card.example}</FormulaText></p>}
             </div>
             <div className="recall-actions">
               <button className="btn-outline" onClick={()=>rate(true)}>还要再练</button>

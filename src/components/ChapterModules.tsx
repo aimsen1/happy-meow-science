@@ -1,5 +1,4 @@
-import { Recall } from './Recall'
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Chapter, KnowledgePoint, Section, WorkedExample } from '../types/curriculum'
 import type { Study } from '../lib/study'
@@ -17,6 +16,8 @@ import { ConceptDetails, LessonMap } from './LessonMap'
 import { ConceptComparisons } from './ConceptComparisons'
 import { ExerciseEvidenceView } from './ExerciseEvidenceView'
 import { animationTopics } from '../data/animationTopics'
+
+const Recall=lazy(()=>import('./Recall').then(module=>({default:module.Recall})))
 
 const tabs = [
   { id: 'knowledge', name: '核心知识点' }, { id: 'exams', name: '高频考点' }, { id: 'pitfalls', name: '易错题型' },
@@ -161,7 +162,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
-        <Recall section={section} onPractice={()=>goTo('practice')}/>
+        <Suspense fallback={<p>正在加载自测卡…</p>}><Recall section={section} onPractice={()=>goTo('practice')}/></Suspense>
         {bookUrl.startsWith('/subject/math/') && <MathReading number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}
         {bookUrl.startsWith('/subject/physics/') && <PhysicsNotebook key={'notes-'+chapter.id+section.id} number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}
         {section.chemistryCase && <nav className="chem-jumps" aria-label="本节学习导航">
