@@ -1,3 +1,4 @@
+import { ProjectLinks } from '../components/ProjectLinks'
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Chapter, KnowledgePoint, Section, WorkedExample } from '../types/curriculum'
@@ -189,6 +190,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
         </div>}
         {section.reference&&<p className="lesson-reference"><Link className="text-link" to={section.reference}>查本节的公式与单位</Link></p>}
         <TransferPanel path={bookUrl+'/chapter/'+chapter.id+'?section='+section.id}/>
+        <ProjectLinks lesson={bookUrl+'/chapter/'+chapter.id+'?section='+section.id}/>
         {section.conceptComparisons&&<ConceptComparisons comparisons={section.conceptComparisons}/>}
         {section.conceptNote&&<aside className="chem-study-aid">
           <h3>联系实验与资料</h3>
