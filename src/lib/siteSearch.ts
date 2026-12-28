@@ -11,6 +11,7 @@ import { historyEventPath, historyInquiryPath, historyPath, scienceHistories } f
 import { historyInquiries } from '../data/history/inquiries'
 import { historyTrails } from '../data/history/trails'
 import { historySubjects, historyTopics } from '../data/history/types'
+import { projects } from '../data/projects'
 import { formulas, units } from '../data/physics/reference'
 import { subjects } from '../data/subjects'
 import type { SubjectId } from '../types/curriculum'
@@ -73,6 +74,10 @@ const entries: SearchEntry[] = [
     label: subjectName(registry[id].subject) + ' · 互动实验',
     terms: [subjectName(registry[id].subject), '互动动画', animationGuides[id].summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', challenges[id]?.question ?? puzzles[id]?.question ?? ''],
     aliases: [...(animationGuides[id].aliases ?? [])],
+  })),
+  ...projects.map(item=>({
+    title:item.title, path:'/projects/'+item.id, label:'生活探究 · '+item.topic,
+    terms:['生活探究',item.topic,item.intro,item.problem,...item.lessons.map(([id])=>subjectName(id))],
   })),
   ...chemistryLifeCases.map(item=>({
     title: item.title, path: '/subject/chemistry/explore/life?case='+item.id,

@@ -15,6 +15,8 @@ export default defineConfig({
           if (id.includes('/src/data/history/pairs')) return 'history-pairs'
           if (id.includes('/src/data/workshops')) return 'workshops'
           if (id.includes('/src/data/physics/inquiry')) return 'physics-inquiry'
+          if (/\/src\/data\/history\/(math|physics|chemistry)\.ts$/.test(id)) return 'history-stories'
+          if (id.includes('/src/data/projects')) return 'projects'
           if (id.includes('/src/data/chemistry/atlas')) return 'chemistry-atlas'
           if (id.includes('/src/data/chemistry/reasoning')) return 'chemistry-reasoning'
           if (/\/src\/data\/math\/(notes|puzzles)/.test(id)) return 'math-notes'

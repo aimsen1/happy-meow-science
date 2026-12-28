@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Subject } from './pages/Subject'
@@ -17,6 +18,8 @@ import { ChemistryVideos } from './pages/ChemistryVideos'
 import { PeriodicTable } from './pages/PeriodicTable'
 import { ExamLibrary } from './pages/ExamLibrary'
 
+const Projects=lazy(()=>import('./pages/Projects'))
+
 export function App() {
   return <Routes><Route element={<Layout/>}>
     <Route index element={<Home/>}/><Route path="subject/:subjectId" element={<Subject/>}/>
@@ -35,6 +38,7 @@ export function App() {
     <Route path="subject/physics/fun" element={<PhysicsFun/>}/>
     <Route path="subject/physics/life" element={<PhysicsLife/>}/>
     <Route path="subject/physics/reference" element={<PhysicsReference/>}/>
+    <Route path="projects/:projectId?" element={<Suspense fallback={<p>正在加载探究…</p>}><Projects/></Suspense>}/>
     <Route path="exams" element={<ExamLibrary/>}/>
     <Route path="animations" element={<AnimationLab/>}/><Route path="mistakes" element={<Notebook/>}/>
     <Route path="animations/:animationId" element={<AnimationLab/>}/>
