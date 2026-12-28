@@ -1,3 +1,4 @@
+import { LabNotes } from './LabNotes'
 import { useState } from 'react'
 import { models, round, type ModelId } from '../../data/physics/models'
 import './measurement.css'
@@ -167,6 +168,9 @@ export function createLab(id:ModelId){
           <thead><tr>{[a,b,model.output].map(([title,u])=><th key={title}>{title}<br/>{u}</th>)}</tr></thead>
           <tbody>{rows.map((row,i)=><tr key={i}>{row.map((v,j)=><td key={j}>{round(v)}</td>)}</tr>)}</tbody>
         </table>
+        <LabNotes id={id} headers={[a[0],b[0],name]} rows={rows.map(([x,y,z])=>[
+          (x+' '+a[1]).trim(), (y+' '+b[1]).trim(), (round(z)+' '+unit).trim(),
+        ])}/>
         <button className="text-link" onClick={()=>setRows([])}>清空本次记录</button>
       </>}
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { fmt, Slider } from './Controls'
+import { Slider } from './Controls'
 import { LabLog, LabReadings } from './MeasurementLab'
 import { FormulaText } from '../FormulaText'
 
@@ -61,11 +61,12 @@ export interface SolutionMetrics {
 
 export function solutionState(solute: SoluteId, tempC: number, addedG: number): SolutionMetrics {
   const s = solubilityAt(solute, tempC)
-  const eps = solute === 'caoh2' ? 0.005 : 0.2
-  const dissolved = Math.min(addedG, s)
-  const undissolved = Math.max(0, Number((addedG - s).toFixed(solute === 'caoh2' ? 3 : 1)))
+  const digits = solute === 'caoh2' ? 3 : 1
+  const added = Number(addedG.toFixed(digits))
+  const dissolved = Math.min(added, s)
+  const undissolved = Math.max(0, Number((added - s).toFixed(digits)))
   const status: SolutionMetrics['status'] =
-    Math.abs(addedG - s) <= eps ? '恰好饱和' : addedG < s ? '不饱和溶液' : '饱和溶液（有未溶晶体）'
+    added === s ? '恰好饱和' : added < s ? '不饱和溶液' : '饱和溶液（有未溶晶体）'
   const massPercent = Number(((dissolved / (100 + dissolved)) * 100).toFixed(solute === 'caoh2' ? 3 : 1))
   return { solubility: s, dissolved: Number(dissolved.toFixed(solute === 'caoh2' ? 3 : 1)), undissolved, status, massPercent }
 }
@@ -91,7 +92,9 @@ export function SolubilityLab() {
 
   const spec = curves[solute]
   const maxS = solute === 'caoh2' ? 0.24 : 180
-  const maxAdded = solute === 'caoh2' ? 0.24 : 160
+  const maxAdded = solute === 'caoh2' ? 0.24 : 180
+  const digits = solute === 'caoh2' ? 3 : 1
+  const fmt = (value:number) => value.toFixed(digits)
   const safeAdded = Math.min(added, maxAdded)
   const metrics = solutionState(solute, temp, safeAdded)
 
@@ -106,6 +109,7 @@ export function SolubilityLab() {
   const crystalHeight = metrics.undissolved > 0 ? Math.min(34, Math.max(6, (metrics.undissolved / maxS) * 44)) : 0
 
   function switchSolute(next: SoluteId) {
+    setNotice('')
     setSolute(next)
     if (next === 'caoh2') {
       setTemp(20)
@@ -120,7 +124,7 @@ export function SolubilityLab() {
   }
 
   function record() {
-    const row = [spec.formula, temp + ' ℃', fmt(safeAdded) + ' g', fmt(metrics.solubility) + ' g', metrics.status, fmt(metrics.massPercent) + '%']
+    const row = [spec.formula, temp + ' ℃', fmt(safeAdded) + ' g', fmt(metrics.solubility) + ' g', fmt(metrics.dissolved) + ' g', fmt(metrics.undissolved) + ' g', metrics.status, fmt(metrics.massPercent) + '%']
     if (log.some(item => item[0] === row[0] && item[1] === row[1] && item[2] === row[2])) {
       setNotice('当前条件已记录，可改变温度或加料量再比较。')
       return
@@ -191,19 +195,21 @@ export function SolubilityLab() {
         <label className="measurement-label">选择溶质 <select value={solute} onChange={e => switchSolute(e.target.value as SoluteId)}>
           {Object.values(curves).map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
         </select></label>
-        <Slider label="溶液温度" value={temp} min={0} max={80} step={2} unit="℃" change={setTemp} />
+        <Slider label="溶液温度" value={temp} min={0} max={80} step={2} unit="℃" change={v=>{setTemp(v);setNotice('')}} />
         <Slider
           label="加入溶质（100 g 水中）"
           value={safeAdded}
           min={0}
           max={maxAdded}
-          step={solute === 'caoh2' ? 0.01 : 2}
+          step={solute === 'caoh2' ? 0.001 : 0.1}
+          digits={digits}
           unit="g"
-          change={setAdded}
+          change={v=>{setAdded(v);setNotice('')}}
         />
         <div className="volume-actions measurement-toolbar">
-          <button className="btn-outline" onClick={() => setTemp(20)}>降温至 20 ℃</button>
-          <button className="btn-outline" onClick={() => setTemp(60)}>升温至 60 ℃</button>
+          <button className="btn-outline" onClick={()=>{setTemp(20);setNotice('')}}>降温至 20 ℃</button>
+          <button className="btn-outline" onClick={()=>{setTemp(60);setNotice('')}}>升温至 60 ℃</button>
+          <button className="btn-outline" onClick={()=>{setAdded(metrics.solubility);setNotice('')}}>调至恰好饱和</button>
           <button className="btn-fill" onClick={record}>记录一组读数</button>
           <button className="btn-outline" disabled={!log.length} onClick={() => { setLog([]); setNotice('已清空记录。') }}>清空记录</button>
         </div>
@@ -216,7 +222,8 @@ export function SolubilityLab() {
       ['溶液状态', metrics.status],
       ['溶质质量分数', fmt(metrics.massPercent) + '%（已溶 ' + fmt(metrics.dissolved) + ' g）'],
     ]} />
-    <LabLog caption="最近 8 组溶解度与析晶对照" headers={['溶质', '温度', '加入量', '溶解度', '状态', '质量分数']} rows={log} />
-    <p className="problem-lab-note"><FormulaText>{'状态点位于曲线上方时溶液饱和且底部有未溶晶体（或降温析晶），计算溶质质量分数时只计入实际溶解的溶质质量 $m$：$w=\\frac{m}{100+m}\\times 100\\%$。'}</FormulaText></p>
+    <LabLog id="solubility-lab" caption="最近 8 组溶解度与析晶对照" headers={['溶质', '温度', '加入量', '溶解度', '已溶质量', '未溶质量', '状态', '质量分数']} rows={log} />
+    <p className="problem-lab-note">先调至恰好饱和，保持加入量不变，再分别升温、降温。比较硝酸钾和熟石灰，哪一种升温后会析出固体？</p>
+    <p className="problem-lab-note"><FormulaText>{'曲线按样点线性插值，数值按显示精度判断。橙点表示加入量，蓝线表示溶解度。橙点在蓝线上方时，达到平衡后仍有固体剩余。计算溶质质量分数时只计入实际溶解的溶质质量 $m$：$w=\\frac{m}{100+m}\\times 100\\%$。'}</FormulaText></p>
   </div>
 }

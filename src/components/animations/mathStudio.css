@@ -9,3 +9,9 @@
 .math-log { list-style:decimal; padding-left:1.6rem; font-variant-numeric:tabular-nums }
 .math-board summary { cursor:pointer; padding:.6rem 0; font-weight:bold }
 @media(max-width:760px){ .math-tools { grid-template-columns:minmax(0,1fr); gap:.4rem } }
+.block-puzzle { padding:.8rem 1rem; margin:.75rem 0; border:1px solid var(--border); border-radius:.8rem; line-height:1.7; }
+.block-puzzle summary { color:var(--brand); font-weight:700; cursor:pointer; }
+.block-puzzle p { margin:.65rem 0; }
+.block-puzzle .phys-links { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; margin:.6rem 0; }
+.block-puzzle input[inputmode] { width:4.5rem; padding:.4rem; border:1px solid var(--border); border-radius:.5rem; background:var(--bg); color:var(--ink); }
+.block-puzzle input[type=checkbox] { accent-color:var(--brand); }

@@ -5,7 +5,7 @@ import { FormulaText } from '../FormulaText'
 
 export interface CircleAngleMetrics {
   centralDeg: number
-  inscribedDeg: number
+  inscribedDeg: number | null
   onMajorArc: boolean
   isDiameter: boolean
 }
@@ -19,9 +19,9 @@ export function circleAngles(centralDeg: number, pointDeg: number): CircleAngleM
   const aDeg = normDeg(90 - half)
   const bDeg = normDeg(90 + half)
   const p = normDeg(pointDeg)
-  const inMinor = p > aDeg + 0.5 && p < bDeg - 0.5
+  const inMinor = p > aDeg && p < bDeg
   const isDiameter = Math.abs(centralDeg - 180) < 0.5
-  const inscribedDeg = isDiameter ? 90 : inMinor ? 180 - centralDeg / 2 : centralDeg / 2
+  const inscribedDeg = p===aDeg || p===bDeg ? null : isDiameter ? 90 : inMinor ? 180 - centralDeg / 2 : centralDeg / 2
   return { centralDeg, inscribedDeg, onMajorArc: !inMinor, isDiameter }
 }
 
@@ -56,14 +56,15 @@ export function CircleAngleLab() {
   function dragPoint(event: PointerEvent<SVGSVGElement>) {
     const pt = pointerPosition(event)
     const raw = (Math.atan2(pt.y - cy, pt.x - cx) * 180) / Math.PI
-    const deg = Math.round(normDeg(raw))
-    if (Math.abs(deg - normDeg(aDeg)) < 6 || Math.abs(deg - normDeg(bDeg)) < 6) return
+    const deg = normDeg(Math.round(raw))
+
     setPointDeg(deg)
   }
 
   function record() {
+    if (metrics.inscribedDeg===null) return
     const arcLabel = metrics.isDiameter ? '半圆（直径）' : metrics.onMajorArc ? '优弧 AB 上' : '劣弧 AB 上'
-    const row = [centralDeg + '°', arcLabel, fmt(metrics.inscribedDeg) + '°', metrics.onMajorArc ? '1 : 2' : '互补']
+    const row = [centralDeg + '°', pointDeg+'° · '+arcLabel, fmt(metrics.inscribedDeg) + '°', metrics.isDiameter ? '直角' : metrics.onMajorArc ? '圆心角的一半' : '180° 减圆心角的一半']
     if (log.some(item => item[0] === row[0] && item[1] === row[1] && item[2] === row[2])) {
       setNotice('当前角度关系已记录，可拖动点 P 或调节圆心角后再记录。')
       return
@@ -94,11 +95,11 @@ export function CircleAngleLab() {
         <circle cx={B.x} cy={B.y} r="4.5" fill="var(--instrument-blue)" />
         <circle cx={P.x} cy={P.y} r="7" fill="var(--instrument-hot)" stroke="#fff" strokeWidth="2" style={{ cursor: 'grab' }} />
         <text className="scale-label" x={cx + 8} y={cy - 8}>O</text>
-        <text className="scale-label" x={A.x + 8} y={A.y + 14}>A</text>
-        <text className="scale-label" x={B.x - 18} y={B.y + 14}>B</text>
-        <text className="scale-label" x={P.x + (P.x >= cx ? 10 : -20)} y={P.y + (P.y >= cy ? 18 : -10)}>P</text>
+        <text className="scale-label" x={A.x + 8} y={A.y + 14}>{pointDeg===aDeg?'A=P':'A'}</text>
+        <text className="scale-label" x={B.x - 18} y={B.y + 14}>{pointDeg===bDeg?'B=P':'B'}</text>
+        {metrics.inscribedDeg!==null && <text className="scale-label" x={P.x + (P.x >= cx ? 10 : -20)} y={P.y + (P.y >= cy ? 18 : -10)}>P</text>}
         <text className="instrument-label" x="215" y="250">
-          {metrics.isDiameter ? '直径所对圆周角恒为 90°' : metrics.onMajorArc ? '同弧所对：∠APB = ½ ∠AOB' : '点 P 在劣弧上：与优弧圆周角互补'}
+          {metrics.inscribedDeg===null ? 'P 与端点重合，圆周角无定义' : metrics.isDiameter ? '直径所对圆周角恒为 90°' : metrics.onMajorArc ? '同弧所对：∠APB = ½ ∠AOB' : '点 P 在劣弧上：∠APB = 180° − ½ ∠AOB'}
         </text>
       </svg>
       <div className="measurement-controls">
@@ -106,18 +107,18 @@ export function CircleAngleLab() {
         <Slider label="点 P 位置角" value={pointDeg} min={0} max={359} step={1} unit="°" change={setPointDeg} />
         <div className="volume-actions measurement-toolbar">
           <button className="btn-outline" onClick={() => setCentralDeg(180)}>设为直径（180°）</button>
-          <button className="btn-fill" onClick={record}>记录一组读数</button>
+          <button className="btn-fill" disabled={metrics.inscribedDeg===null} onClick={record}>记录一组读数</button>
           <button className="btn-outline" disabled={!log.length} onClick={() => { setLog([]); setNotice('已清空记录。') }}>清空记录</button>
         </div>
-        <p className="measurement-status" role="status">{notice}</p>
+        <p className="measurement-status" role="status">{metrics.inscribedDeg===null?'请把 P 移离 A、B 两个端点。':notice}</p>
       </div>
     </div>
     <LabReadings entries={[
       ['圆心角 ∠AOB', centralDeg + '°'],
-      ['圆周角 ∠APB', fmt(metrics.inscribedDeg) + '°'],
-      ['点 P 所在位置', metrics.isDiameter ? '半圆上（直角）' : metrics.onMajorArc ? '优弧 AB 上（∠APB = ½∠AOB）' : '劣弧 AB 上（互补角）'],
+      ['圆周角 ∠APB', metrics.inscribedDeg===null?'无定义':fmt(metrics.inscribedDeg) + '°'],
+      ['点 P 所在位置', metrics.inscribedDeg===null?'与端点重合':metrics.isDiameter ? '半圆上（直角）' : metrics.onMajorArc ? '优弧 AB 上（∠APB = ½∠AOB）' : '劣弧 AB 上（互补角）'],
     ]} />
-    <LabLog caption="最近 8 组圆周角与圆心角对照" headers={['圆心角 ∠AOB', '点 P 位置', '圆周角 ∠APB', '关系']} rows={log} />
-    <p className="problem-lab-note"><FormulaText>{'直接拖动圆周上的橙色点 $P$ 或使用滑块：当 $P$ 在优弧 $AB$ 上任意移动时，圆周角 $\\angle APB$ 始终保持为圆心角 $\\angle AOB$ 的一半；移入劣弧 $AB$ 时，与优弧所对圆周角互补（和为 $180^\\circ$）。'}</FormulaText></p>
+    <LabLog id="circle-angle-lab" caption="最近 8 组圆周角与圆心角对照" headers={['圆心角 ∠AOB', '点 P 位置', '圆周角 ∠APB', '关系']} rows={log} />
+    <p className="problem-lab-note"><FormulaText>{'直接拖动圆周上的橙色点 $P$ 或使用滑块：当 $P$ 在优弧 $AB$ 上任意移动时，圆周角 $\\angle APB$ 始终保持为圆心角 $\\angle AOB$ 的一半；移入劣弧 $AB$ 时，与顶点在优弧上的圆周角互补（和为 $180^\\circ$）。'}</FormulaText></p>
   </div>
 }

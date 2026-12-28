@@ -91,7 +91,7 @@ export function PressureLab() {
     <LabReadings entries={[
       ['探头深度',depth+' cm'], ['两柱液面高度差',fmt(difference)+' cm'], ['液体产生的压强',pressure+' Pa'],
     ]}/>
-    <LabLog caption="最近 8 组对照读数" headers={['液体','深度','朝向','高度差','压强']} rows={log}/>
+    <LabLog id="pressure-lab" caption="最近 8 组对照读数" headers={['液体','深度','朝向','高度差','压强']} rows={log}/>
     <p className="problem-lab-note"><FormulaText>{'拖动探头或使用滑块，每次只改一个条件。示意装置用水作为压强计液体，取 $g=10$ N/kg，显示的是液体对同一位置额外产生的压强。'}</FormulaText></p>
   </div>
 }

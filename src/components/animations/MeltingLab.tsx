@@ -93,7 +93,7 @@ export function MeltingLab() {
       <button className="btn-outline" disabled={minute<=0} onClick={()=>setReference({material,power,minute})}>保存虚线对照</button>
       <button className="btn-outline" disabled={!log.length&&!reference} onClick={()=>{setLog([]);setReference(undefined)}}>清除对照和记录</button>
     </div>
-    <LabLog caption="最近 8 次温度记录" headers={['样品','功率','时间','温度','状态']} rows={log}/>
+    <LabLog id="melting-lab" caption="最近 8 次温度记录" headers={['样品','功率','时间','温度','状态']} rows={log}/>
     <p className="problem-lab-note"><FormulaText>{'晶体模型中，温度在 $0\\,{}^\\circ\\mathrm C$ 附近保持不变时，冰仍在吸热并减少。保存完整曲线，再换另一个样品使用相同功率，比较软化阶段的图像。曲线和功率为教学模型。'}</FormulaText></p>
   </div>
 }
