@@ -4,6 +4,12 @@
 
 [学习首页](https://aimsen1.github.io/happy-meow-science/) · [物理](https://aimsen1.github.io/happy-meow-science/#/subject/physics) · [化学](https://aimsen1.github.io/happy-meow-science/#/subject/chemistry) · [互动实验室](https://aimsen1.github.io/happy-meow-science/#/animations) · [错题本](https://aimsen1.github.io/happy-meow-science/#/mistakes)
 
+## 概念学习路径
+
+在学科页打开“概念学习路径”，也可全站搜索“概念图谱”。每条路径包含三个课时、一则判断、一项拓展、实验和学科史。年级筛选按路径中包含的课时匹配。课时进度沿用原有已学完标记，答题不会自动标记课时。
+
+维护时在 pathIndex.ts 配置路径和关联资源，在 pathActivities.ts 中编写教学内容。运行 npm run validate:data 校验课时、实验、故事和搜索入口。
+
 ## 本地启动
 
 使用 Node.js 24（与 CI 一致）及 npm。在项目根目录执行：
@@ -31,12 +37,6 @@ npm run preview
 3. `.github/workflows/deploy.yml` 会执行 `npm ci`、数据校验、测试和构建，然后上传 `dist/`。在部署任务的环境链接查看发布地址。
 
 Vite 使用相对资源基址 `./`。章节链接以 `#/subject/…` 开头，仓库名变化或用户直接刷新章节页时，服务器都只需返回静态入口。
-
-## 概念学习路径
-
-在学科页打开“概念学习路径”，也可全站搜索“概念图谱”。每条路径包含三个课时、一则判断、一项拓展、实验和学科史。年级筛选按路径中包含的课时匹配。课时进度沿用原有已学完标记，答题不会自动标记课时。
-
-维护时在 pathIndex.ts 配置路径和关联资源，在 pathActivities.ts 中编写教学内容。运行 npm run validate:data 校验课时、实验、故事和搜索入口。
 
 ## 电子课本
 
