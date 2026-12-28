@@ -40,7 +40,7 @@ Vite 使用相对资源基址 `./`。章节链接以 `#/subject/…` 开头，�
 
 ## 生活探究
 
-从首页「生活探究」或全站搜索进入 `#/projects`。七、八、九年级各 4 个案例，每题有教学数据表、读表判断、数值核对、变式讨论和关联课时与实验。数据与答案维护在 `src/data/projects.ts`，独立于分层题库。链接支持按年级筛选或分享单个题目。页面草稿不写入学习备份。
+从首页「生活探究」或全站搜索进入 `#/projects`。七、八、九年级各 6 个案例，每题有教学数据表、读表判断、数值核对、变式讨论和关联课时与实验。数据与答案维护在 `src/data/projects.ts`，独立于分层题库。链接支持按年级筛选或分享单个题目。页面草稿不写入学习备份。
 
 ## 电子课本
 
@@ -120,6 +120,8 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 ## 实验数据对照与报告
 
+双圆作图、斜面小球计时和碳的两种氧化物三个实验可从欧几里得、伽利略和道尔顿的故事进入，也可通过教材课时或实验室打开。新增的三组模拟值按教学条件计算。
+
 在支持报告的实验里记录一组数据，展开“比较两组数据 · 写实验报告”。记录第二组不同数据后可以切换甲乙组，检查哪些条件发生了变化。手动选组或写结论时会保留对照组，选择“改用最近两组”恢复自动对照。报告按显示精度计算差值，百分数之差以百分点表示。
 
 清空或离开实验前请下载 TXT。读数和草稿仅在当前实验内保留，不写入学习记录或 JSON 备份。新增对照时在 labQuestions 中定义条件列数和探究问题，并将条件列放在结果列之前。
@@ -132,27 +134,27 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 | 学科 | 教材 | 已收录课时 | 互动实验 | 题库 |
 | --- | --- | --- | --- | --- |
-| 数学 | 6 册，29 章 | 89 节 | 20 个 | 636 题 |
-| 物理 | 3 册，22 章 | 85 节 | 20 个 | 640 题 |
-| 化学 | 2 册，12 单元 | 34 个课题及 8 个实验活动 | 9 个 | 289 题 |
+| 数学 | 6 册，29 章 | 89 节 | 21 个 | 636 题 |
+| 物理 | 3 册，22 章 | 85 节 | 21 个 | 640 题 |
+| 化学 | 2 册，12 单元 | 34 个课题及 8 个实验活动 | 10 个 | 289 题 |
 
 题库共 1565 题，每课时至少 4 题。全科综合复习题有 138 道，数量关系的变式练习有 123 道。考点星级是本站编写者的复习参考。
 
 三科各有 4 个重点课时提供「本节重点图 → 跟做图解例题 → 改变条件的图表练习」。例题和练习分别展开解析。课时数据在各科的 `visualTeaching.ts`，插图登记在 `src/components/TeachingFigures.tsx`。内容按现有目录组织，例题与图解对照学段要求编写。[教育部义务教育课程标准](https://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/kcjc/kcjc_js/jcjs_kcbz/)
 
-数学首页支持按册筛选、检索 190 条逐点笔记，每节可分步展开提示和推理。内容见 `src/data/math/notes.ts`。趣味数学提供 20 道实验预测题，其中新增的 8 个实验可临时保留最近 6 组读数，离开实验后清空。数学史收录 7 则故事，可沿专题读图、对照证据，进度纳入学习备份。
+数学首页支持按册筛选、检索 190 条逐点笔记，每节可分步展开提示和推理。内容见 `src/data/math/notes.ts`。趣味数学提供 21 道实验预测题，其中新增的 8 个实验可临时保留最近 6 组读数，离开实验后清空。数学史收录 7 则故事，可沿专题读图、对照证据，进度纳入学习备份。
 
-数学六册 29 章、89 节按本站现用的人教版 2011 课标体系组织。每节有重点图解、教材知识精讲和两道跟做例题。核心概念和首道例题按章号、小节 ID 维护在 `src/data/math/textbook*.ts`，第二道例题在 `extend*.ts`，补充讲解见 `guide*.ts`，第四章折叠专题见 `geometryBasics.ts`。读图题按分册维护在 `visual*.ts`。各章另配两节易混概念对照和一道证据推理题，共 58 组对照、29 道原创题，维护在 `src/data/math/review7.ts`、`review8.ts` 和 `review9.ts`。每节教材知识精讲追加一项带具体例子的拓展，各章新增一道进阶应用题，涉及数据分析、条件分类、几何证明与生活建模。在分层习题可搜索「进阶应用」。数据在 `src/data/math/deepening7.ts`、`deepening8.ts` 和 `deepening9.ts`。课时链接加上 `&tab=practice&view=visual` 可直接打开图表题筛选。
+数学六册 29 章、89 节按本站现用的人教版 2011 课标体系组织。每节有重点图解、教材知识精讲和两道跟做例题。核心概念和首道例题按章号、小节 ID 维护在 `src/data/math/textbook*.ts`，第二道例题在 `extend*.ts`，补充讲解见 `guide*.ts`，第四章折叠专题见 `geometryBasics.ts`。读图题按分册维护在 `visual*.ts`。每节配有易混概念对照，每章有一道证据推理题，共 89 组对照、29 道原创题，维护在 `src/data/math/review7.ts`、`review8.ts`、`review9.ts` 和 `additionalPairs.ts`。每节教材知识精讲追加一项带具体例子的拓展，各章新增一道进阶应用题，涉及数据分析、条件分类、几何证明与生活建模。在分层习题可搜索「进阶应用」。数据在 `src/data/math/deepening7.ts`、`deepening8.ts` 和 `deepening9.ts`。课时链接加上 `&tab=practice&view=visual` 可直接打开图表题筛选。
 
 人民教育出版社教材目录：[七年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258405.shtml) · [七年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250721.shtml) · [八年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258417.shtml) · [八年级下册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258443.shtml) · [九年级上册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258416.shtml) · [九年级下册](https://www.pep.com.cn/products/jc/czjks/201602/t20160228_1258442.shtml)
 
-物理逐点读覆盖 85 节，按单元和课序维护在 `src/data/physics/notebook.ts`。20 个趣味物理问题按实验 ID 收录在 `challenges.ts`，通过实验室、课时和全站搜索访问。新增的回声、小孔成像、弹簧、摩擦、动滑轮、等热量升温、焦耳热和奥斯特实验使用 `models.ts` 中的教学模型，最多保存当前页面最近 8 组读数，刷新后清空。用电内容可参考[应急管理部家庭用电安全基本知识](https://www.mem.gov.cn/kp/shaq/201904/t20190403_365937.shtml)。
+物理逐点读覆盖 85 节，按单元和课序维护在 `src/data/physics/notebook.ts`。21 个趣味物理问题按实验 ID 收录在 `challenges.ts`，通过实验室、课时和全站搜索访问。新增的回声、小孔成像、弹簧、摩擦、动滑轮、等热量升温、焦耳热和奥斯特实验使用 `models.ts` 中的教学模型，最多保存当前页面最近 8 组读数，刷新后清空。用电内容可参考[应急管理部家庭用电安全基本知识](https://www.mem.gov.cn/kp/shaq/201904/t20190403_365937.shtml)。
 
 物理 85 节均含概念精讲、自检及原创图表题。章、节顺序参照现有的人教版 2011 课标体系。每节新增“理解与应用”讲解和配套原创题，共 85 题，其中 34 题带数据表、示意图或曲线图。题目按章号、小节 ID 收录在 `src/data/physics/inquiry*.ts`，图表数据为教学示例。分层习题可组合筛选探究与应用题、图表题、题型与难度。[八年级上册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250823.shtml) · [八年级下册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250712.shtml) · [九年级全一册](https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250822.shtml) · [人教社教材编写说明](https://www.pep.com.cn/xw/zt/hd/12/xjcjs/cz/202409/t20240925_1995627.html)
 
 物理精讲和自检位于 `src/data/physics/guide*.ts`。图表题位于同目录的 `visual*.ts`，使用 `figure` 引用图解，或在 `evidence` 中保存表格、坐标图或刻度尺数据。原生 SVG 图解登记在 `src/components/PhysicsExerciseFigures.tsx`。生活案例、照片署名和许可保存在 `life.ts`，本地照片放在 `public/physics/photos/`。公式与单位条目在 `reference.ts`。[生活中的物理](https://aimsen1.github.io/happy-meow-science/#/subject/physics/life) · [公式与单位](https://aimsen1.github.io/happy-meow-science/#/subject/physics/reference)
 
-物理各章新增两节概念对照和一道证据推理题，共 44 组对照、22 道带实验数据或示意图的原创题。对照及配套习题在 `src/data/physics/review8a.ts`、`review8b.ts` 和 `review9.ts`。可在分层习题里搜索「证据推理」并结合难度筛选。实验任务对照课标中的测量与探究要求。[义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html)
+物理每节配有概念对照，每章有一道证据推理题，共 85 组对照、22 道带实验数据或示意图的原创题。对照及配套习题在 `src/data/physics/review8a.ts`、`review8b.ts`、`review9.ts` 和 `additionalPairs.ts`。可在分层习题里搜索「证据推理」并结合难度筛选。实验任务对照课标中的测量与探究要求。[义务教育物理课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html)
 
 物理、化学的 `map*.ts` 按章号和节 ID 定义本节重点、两到三项对照或步骤，以及可选的专用图解。编写时先确定学生容易卡住的判断，再用简短的条件和例子说明。专用图解位于 `src/components/PhysicsLessonFigures.tsx` 和 `src/components/chemistryFigures/LessonMaps.tsx`。
 
@@ -188,7 +190,7 @@ const explanation = String.raw`水分解时按分子数记账：$\ce{2H2O -> 2H2
 
 ### 从史料到模型
 
-数学、物理、化学各 4 则故事配有「动手拓展」。从全站搜索输入「动手拓展」可直达并展开，也能在对应教材课时和有关联的实验下方找到。滑块和两栏读数共用刻度，可比较最近 4 组不同条件，展开推理后再做变式。模型数据为现代教学题设，未作为原始史料使用。记录和作答只保留在当前组件内。
+数学、物理、化学各 5 则故事配有「动手拓展」。从全站搜索输入「动手拓展」可直达并展开，也能在对应教材课时和有关联的实验下方找到。滑块和两栏读数共用刻度，可比较最近 4 组不同条件，展开推理后再做变式。模型数据为现代教学题设，未作为原始史料使用。记录和作答只保留在当前组件内。
 
 模型按故事 ID 保存在 `src/data/workshops.ts`。修改时核对每个整数档位的读数、量纲、目标和反馈，确认没有把模拟值当作史料实测值。
 
