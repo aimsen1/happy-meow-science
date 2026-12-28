@@ -47,7 +47,7 @@ export const animationGuides: Record<keyof typeof animationTopics, Guide> = {
   'chromatography-lab': { summary: '用模拟纸层析展开墨水，比较留下的色带。' },
   'dilution-lab': { summary: '改变盐水用量和加水量，比较稀释前后的质量分数。' },
   'gas-prep-lab': { summary: '根据反应与气体性质，搭配发生装置和收集方法。', aliases: ['制氧气模拟', '制二氧化碳模拟'] },
-  'solubility-lab': { summary: '改变温度和用水量，从曲线读取溶解与析晶结果。' },
+  'solubility-lab': { summary: '固定 100 g 水，改变温度和溶质加入量，比较溶解与析晶结果。' },
   'neutralization-lab': { summary: '逐步改变滴加量，观察酸碱中和时 pH 如何变化。' },
   'rotation-lab': {summary:'更换旋转中心，沿圆弧追踪对应点，比较半周和整周的坐标。',aliases:['中心对称','旋转角']},
   'induction-lab': {summary:'控制导体棒来回滑动，比较开关、运动和磁场方向对电流的影响。',aliases:['电磁感应','法拉第','发电机原理']},

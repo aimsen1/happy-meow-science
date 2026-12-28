@@ -12,16 +12,20 @@ import { animationGuides } from '../data/animationGuides'
 import { animationTopics } from '../data/animationTopics'
 import { historyForExperiment } from '../data/history'
 import { subjects } from '../data/subjects'
-import { catalog, normalizeSearch } from '../lib/catalog'
+import { lessonsForLab } from '../lib/labLessons'
+import { LabReview } from '../components/LabReview'
+import { normalizeSearch } from '../lib/catalog'
 import { NotFound } from './NotFound'
 
 const experiments = experimentIds.map(id => {
   const subject = subjects.find(item => item.id === registry[id].subject)!
   const histories = historyForExperiment(id)
   const { summary, aliases = [] } = animationGuides[id]
+  const lessons = lessonsForLab(id)
   const terms = normalizeSearch([animationTopics[id], subject.name, summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', puzzles[id]?.question ?? '', ...aliases,
+    ...lessons.flatMap(({section})=>[section.title,...section.knowledge.map(point=>point.title)]),
     ...histories.map(({ event }) => event.title)].join(' '))
-  return { id, subject: subject.id, histories, terms }
+  return { id, subject: subject.id, histories, lessons, terms }
 })
 
 function ExperimentDirectory() {
@@ -51,7 +55,7 @@ function ExperimentDirectory() {
       </div>
       <label className="lab-filter-search"><Search size={17} aria-hidden="true"/>
         <span className="sr-only">搜索互动实验</span>
-        <input type="search" value={query} placeholder="搜索实验名称、知识点或人物"
+        <input type="search" value={query} placeholder="搜索实验、课时、知识点或人物"
           onChange={event => setFilter('q', event.currentTarget.value)}/>
       </label>
       <label className="lab-history-filter">
@@ -72,14 +76,13 @@ function ExperimentDirectory() {
 function ExperimentDetail({ id }: { id: AnimationId }) {
   const [params] = useSearchParams()
   const [showGuide, setShowGuide] = useState(false)
-  const histories = experiments.find(experiment => experiment.id === id)!.histories
-  const lessons = catalog.filter(row => row.section.animationIds.includes(id))
+  const { histories, lessons } = experiments.find(experiment => experiment.id === id)!
   const firstLesson = lessons[0]
 
   return <>
     <nav className="lab-links" aria-label="实验学习入口">
       <Link to={{ pathname: '/animations', search: params.toString() }}><ArrowLeft size={16} aria-hidden="true"/>返回实验列表</Link>
-      {firstLesson && <Link to={firstLesson.path + '&tab=animations'}><BookOpen size={16} aria-hidden="true"/>{firstLesson.section.title} · 教材课时</Link>}
+      {firstLesson && <Link to={firstLesson.path}><BookOpen size={16} aria-hidden="true"/>{firstLesson.section.title} · 教材课时</Link>}
       {histories.length > 0 && <button id="lab-history-toggle" className="text-link" type="button"
         aria-controls="lab-history-guide" aria-expanded={showGuide} onClick={() => setShowGuide(current => !current)}>
         <Archive size={16} aria-hidden="true"/>科学史导读
@@ -96,6 +99,7 @@ function ExperimentDetail({ id }: { id: AnimationId }) {
         </div>
       </li>)}</ul>
     </section>}
+    <LabReview lessons={lessons}/>
     <Experiment id={id}/>
     {histories.map(({event}) => <Workshop key={event.id} story={event.id}/>)}
     {lessons.length > 1 && <details className="book-volume lab-lesson-links">
