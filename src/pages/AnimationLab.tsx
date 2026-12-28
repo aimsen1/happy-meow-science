@@ -1,3 +1,4 @@
+import { Workshop } from '../components/Workshop'
 import { useState } from 'react'
 import { Archive, ArrowLeft, BookOpen, Search } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -96,6 +97,7 @@ function ExperimentDetail({ id }: { id: AnimationId }) {
       </li>)}</ul>
     </section>}
     <Experiment id={id}/>
+    {histories.map(({event}) => <Workshop key={event.id} story={event.id}/>)}
     {lessons.length > 1 && <details className="book-volume lab-lesson-links">
       <summary>关联教材课时（{lessons.length}）</summary>
       <ul>{lessons.map(row => <li key={row.path}>

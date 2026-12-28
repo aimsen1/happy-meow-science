@@ -1,0 +1,29 @@
+.workshop { scroll-margin-top:6rem; margin:1rem 0; border:1px solid var(--border); background:var(--surface); border-radius:1rem; overflow-wrap:anywhere; }
+.workshop summary { cursor:pointer; color:var(--brand); font-weight:700; }
+.workshop > summary { padding:1rem; }
+.workshop > summary span { display:inline-block; background:var(--tint); border-radius:.45rem; padding:.12rem .45rem; margin-right:.6rem; font-size:.85rem; }
+.bench { padding:0 1rem 1rem; display:grid; gap:.85rem; grid-template-columns:minmax(0,1fr); line-height:1.75; }
+.bench .bench-note,.bench caption { font-size:.86rem; color:var(--muted); text-align:left; }
+.bench label,.bench-bars { display:grid; gap:.55rem; }
+.bench label { grid-template-columns:1fr auto; }
+.bench input { grid-column:1/-1; width:100%; accent-color:var(--brand); min-height:32px; }
+.bench-bars b { float:right; font-variant-numeric:tabular-nums; }
+.bench-track { position:relative; height:12px; background:var(--bg); clear:both; border-radius:4px; }
+.bench-track i,.bench-track span { position:absolute; height:100%; border-radius:4px; background:var(--brand); }
+.bench-bars > div + div i { background:#4383c0; }
+.bench-track span { width:2px; background:var(--ink); }
+.bench-tools { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
+.bench button:disabled { opacity:.65; }
+.bench table { table-layout:fixed; width:100%; font-size:.9rem; }
+.bench th,.bench td { padding:.35rem; text-align:center; border:1px solid var(--border); }
+.bench [role=status] { padding:.65rem .8rem; background:var(--tint); border-radius:.6rem; }
+.bench fieldset { min-width:0; }
+.bench legend { font-weight:650; }
+.bench fieldset button { padding:.5rem .75rem; margin:.4rem .45rem 0 0; border:1px solid var(--border); border-radius:.6rem; text-align:left; }
+.bench fieldset button[aria-pressed=true] { background:var(--brand); color:var(--surface); }
+.workshop-figure { --work-blue:#2867ac; --copper:#ba6334; display:block; width:min(100%,510px); margin:auto; background:var(--bg); border-radius:.9rem; }
+.dark .workshop-figure { --work-blue:#619de5; --copper:#ed965f; }
+.workshop-figure text { font-size:14px; fill:var(--ink); }
+.workshop-figure .guide { stroke:var(--muted); opacity:.48; }
+.workshop-figure .first,.workshop-figure .second { stroke:var(--brand); stroke-width:3; fill:none; }
+.workshop-figure .second { stroke:var(--work-blue); }

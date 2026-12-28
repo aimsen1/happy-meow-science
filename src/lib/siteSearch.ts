@@ -1,3 +1,4 @@
+import { workshops } from '../data/workshops'
 import { puzzles } from '../data/math/puzzles'
 import { challenges } from '../data/physics/challenges'
 import { registry, type AnimationId } from '../components/animations/registry'
@@ -46,8 +47,15 @@ const entries: SearchEntry[] = [
           terms: [subjectName(subject), '科学史', historyTopics[event.topic], event.question, event.date],
         }
         const inquiry = historyInquiries[event.id]
-        if (!inquiry) return [story]
-        return [story, {
+        const task = workshops[event.id]
+        const hits = [story]
+        if (task) hits.push({
+          title: task.title, path: story.path + '&view=workshop',
+          label: subjectName(subject) + ' · 动手拓展',
+          terms: [subjectName(subject), '动手拓展', event.title, task.setup, task.goal, task.transfer],
+        })
+        if (!inquiry) return hits
+        return [...hits, {
           title: inquiry.title, path: historyInquiryPath(subject, event.id),
           label: subjectName(subject) + ' · 证据练习',
           terms: [subjectName(subject), '证据练习', event.title, ...inquiry.tasks.map(task => task.label)],

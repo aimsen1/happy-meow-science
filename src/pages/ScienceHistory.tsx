@@ -1,3 +1,5 @@
+import { HistoryPairs } from '../components/HistoryPair'
+import { Workshop } from '../components/Workshop'
 import { useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, FlaskConical } from 'lucide-react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
@@ -83,6 +85,15 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
   }, [subject, event.id, requestedId, trail?.id])
 
   useEffect(() => {
+    if (params.get('view') === 'workshop' && requestedId === event.id) {
+      const panel = document.querySelector<HTMLDetailsElement>('.history-story .workshop')
+      if (panel) {
+        panel.open = true
+        panel.querySelector('summary')?.focus({ preventScroll:true })
+        panel.scrollIntoView?.({ block:'start' })
+        return
+      }
+    }
     if (!evidenceView || !inquiry) {
       // A shared URL or a search result can open below the entire mobile timeline.
       if (requestedId === event.id && !params.has('topic') && !params.has('practice')) focusStory()
@@ -231,6 +242,8 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
             </div>
             <HistoryArchive event={event}/>
           </div>
+          <Workshop story={event.id}/>
+          <HistoryPairs story={event.id}/>
           {inquiry && <HistoryInquiryPanel inquiry={inquiry} storyId={event.id} passedTasks={history.passedTasks} onPass={passTask}/>}
           <details className="guided-example">
             <summary><FormulaText>{event.check[0]}</FormulaText></summary>
