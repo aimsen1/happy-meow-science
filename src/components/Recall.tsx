@@ -1,10 +1,12 @@
+import { Link } from 'react-router-dom'
 import { recallQuestions } from '../data/recallQuestions'
 import { useRef, useState } from 'react'
 import type { Section } from '../types/curriculum'
 import { FormulaText } from './FormulaText'
 import './recall.css'
 
-interface Card {
+export interface Card {
+  source?: {path:string;title:string}
   kind: string
   prompt: string
   answer: string
@@ -34,6 +36,14 @@ export function makeDeck(section:Section):Card[] {
 export function Recall({section,onPractice}:{section:Section;onPractice:()=>void}) {
   const [started,start] = useState(false)
   const [deck] = useState(()=>makeDeck(section))
+  if (!deck.length) return null
+  return <details className="recall" onToggle={e=>{if(e.currentTarget.open) start(true)}}>
+    <summary>合上课本，试着回忆 <span>{deck.length} 张自测卡</span></summary>
+    {started && <RecallRound deck={deck} onPractice={onPractice}/>}
+  </details>
+}
+
+export function RecallRound({deck,onPractice,next}:{deck:Card[];onPractice?:()=>void;next?:string}) {
   const [round,setRound] = useState(deck)
   const [retry,setRetry] = useState<Card[]>([])
   const [index,setIndex] = useState(0)
@@ -58,10 +68,7 @@ export function Recall({section,onPractice}:{section:Section;onPractice:()=>void
     setIndex(0)
     resetCard()
   }
-  if (!deck.length) return null
-  return <details className="recall" onToggle={e=>{if(e.currentTarget.open) start(true)}}>
-    <summary>合上课本，试着回忆 <span>{deck.length} 张自测卡</span></summary>
-    {started && <div className="recall-body">
+  return <div className="recall-body">
       <div className="recall-meta">
         <span>{card ? '本轮第 '+(index+1)+' / '+round.length+' 张' : '本轮完成'}</span>
         <progress value={index} max={round.length} aria-label="本轮已自评卡片"/>
@@ -79,6 +86,7 @@ export function Recall({section,onPractice}:{section:Section;onPractice:()=>void
               <p><FormulaText>{card.answer}</FormulaText></p>
               {card.detail && <p><FormulaText>{card.detail}</FormulaText></p>}
               {card.example && <p><b>举个例子　</b><FormulaText>{card.example}</FormulaText></p>}
+              {card.source && <Link className="text-link" to={card.source.path}>回看课时 · {card.source.title}</Link>}
             </div>
             <div className="recall-actions">
               <button className="btn-outline" onClick={()=>rate(true)}>还要再练</button>
@@ -89,11 +97,11 @@ export function Recall({section,onPractice}:{section:Section;onPractice:()=>void
         {retry.length>0 && <ul>{retry.map((item,i)=><li key={i}><FormulaText>{item.prompt}</FormulaText></li>)}</ul>}
         <div className="recall-actions">
           {retry.length>0 && <button className="btn-fill" onClick={()=>restart(retry)}>只重练这 {retry.length} 张</button>}
-          <button className="btn-outline" onClick={()=>restart(deck)}>重练本节全部</button>
-          <button className="text-link" onClick={onPractice}>去做分层习题</button>
+          <button className="btn-outline" onClick={()=>restart(deck)}>{next?'重练本章全部':'重练本节全部'}</button>
+          {onPractice && <button className="text-link" onClick={onPractice}>去做分层习题</button>}
+          {next && <Link className="btn-fill" to={next}>换一章</Link>}
         </div>
       </>}
-      <small>自评只在当前知识点页面有效，不改变错题本和课时进度。</small>
-    </div>}
-  </details>
+      <small>自评只在当前练习中有效，不改变错题本和课时进度。</small>
+    </div>
 }
