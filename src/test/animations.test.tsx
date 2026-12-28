@@ -31,7 +31,7 @@ import { neutralizationState, NeutralizationLab } from '../components/animations
 
 describe('实验模型',()=>{
   it('每个注册实验均有章节入口',()=>{
-    expect(Object.keys(registry)).toHaveLength(49)
+    expect(Object.keys(registry)).toHaveLength(52)
     for(const id of Object.keys(registry))expect(catalog.some(r=>r.section.animationIds.includes(id))).toBe(true)
   })
   it('气体制取实验能识别发生装置与收集方法正误并记录方案', () => {

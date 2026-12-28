@@ -91,6 +91,7 @@ export const chemistryHistory = {
       source: ['科学史研究所 · 1789 年《化学纲要》数字化原件', 'https://digital.sciencehistory.org/works/v979v4270'],
     },
     {
+      extraLab:['mass-ratios','试着让两份样品的氧一样多。此时碳一样多吗？再统一碳的质量作比较。'],
       id: 'dalton', era: 'weighing', date: '1803—1808 年', title: '道尔顿用原子解释整数比', topic: 'matter',
       question: '两种相同元素组成不同化合物时，质量之间为什么常出现简单整数比？',
       story: [

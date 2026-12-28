@@ -103,4 +103,10 @@ export const puzzles: Partial<Record<AnimationId,Challenge>> = {
     task:'先绕原点旋转半周，记下坐标。再选择中心 (2，0)，比较两次的 B′。',
     reason:'转半周后中心是对应点连线的中点。B 与 (0，−1) 的中点恰为 (2，0)。',
   },
+  'compass-geometry': {
+    title:'半径之和够大就行吗？',question:'AB＝4，以 A、B 为圆心分别画半径为 7 和 2 的圆，能找到公共点吗？',
+    options:['能，半径之和大于 4','不能，小圆藏在大圆内'],correct:1,
+    task:'先把 AB 调到 4，设定两条半径，再把 AB 依次调到 5、6。观察交点数。',
+    reason:'从 A 到小圆上任意一点的距离最多是 4＋2＝6，小于 7。要围成三角形，底边还必须大于两半径之差的绝对值。',
+  },
 }

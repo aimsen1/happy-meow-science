@@ -19,7 +19,8 @@ export const mathHistory = {
       ],
       photo:['1482 年拉特多尔特印行的《几何原本》书页','页边的图与正文相邻，留意读者怎样在文字和图之间往返。'],
       check:['只保证两个圆半径相等就够吗？','还需要半径等于圆心距 AB。否则只保证 AC＝BC，未必三边相等。'],
-      lesson:['math-8a',13,3],
+      lesson:['math-8a',13,3], animation:'compass-geometry',
+      labCue:'先保持两条半径相等，再把它们都调到 AB 长。哪两个等式能说明三边相等？',
       source:['圣安德鲁斯大学数学史档案 · 欧几里得','https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/'],
     },
     {

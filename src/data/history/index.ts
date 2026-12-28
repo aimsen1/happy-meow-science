@@ -32,9 +32,10 @@ export function historyForLesson(bookId: string, chapterNumber: number, sectionN
 
 export function historyForExperiment(animationId: string) {
   return historySubjects.flatMap(subject => scienceHistories[subject].events
-    .filter(event => event.animation === animationId)
+    .filter(event => event.animation === animationId || event.extraLab?.[0] === animationId)
     .map(event => ({
       event,
+      cue: event.extraLab?.[0] === animationId ? event.extraLab[1] : event.labCue,
       path: historyEventPath(subject, event.id),
       inquiryPath: historyInquiries[event.id] ? historyInquiryPath(subject, event.id) : undefined,
     })))

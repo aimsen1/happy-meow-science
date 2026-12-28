@@ -26,6 +26,9 @@ export const labQuestions = {
   'mean-balance':[2,'只把最大的数增大 5，均值和中位数各变了多少？用数据总和的变化解释。'],
   'circle-line':[2,'固定半径，让圆心到直线的距离从小于半径变为等于半径。弦长和交点个数各怎样变化？'],
   'block-views':[4,'只改变一摞积木的高度。能否让方块总数变化、主视图和左视图却都不变？'],
+  'compass-geometry': [3,'固定 AB 为 6，两条半径同时从 4 改到 6。哪一步让等腰三角形成为等边三角形？'],
+  'incline-timing': [2,'固定计时段，只改变初速度。前三秒末的累计路程之比还会是 1∶4∶9 吗？'],
+  'mass-ratios': [2,'固定二氧化碳的分子数，把一氧化碳分子数加倍。折算前后的氧质量比分别怎样变？'],
 } as const satisfies Partial<Record<AnimationId,readonly [number,string]>>
 
 export type NoteId = keyof typeof labQuestions

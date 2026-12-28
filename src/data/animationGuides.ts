@@ -52,4 +52,7 @@ export const animationGuides: Record<keyof typeof animationTopics, Guide> = {
   'rotation-lab': {summary:'更换旋转中心，沿圆弧追踪对应点，比较半周和整周的坐标。',aliases:['中心对称','旋转角']},
   'induction-lab': {summary:'控制导体棒来回滑动，比较开关、运动和磁场方向对电流的影响。',aliases:['电磁感应','法拉第','发电机原理']},
   'balance-lab': {summary:'调节五组反应的系数，逐项核对左右两侧原子数，再化成最简整数比。',aliases:['配平','原子守恒']},
+  'compass-geometry': {summary:'改变底边和两条半径，找出圆弧能围成三角形的条件。',aliases:['欧几里得','尺规作图']},
+  'incline-timing': {summary:'回放小球运动，分清每秒走过的路程与累计路程。',aliases:['伽利略','平均速度']},
+  'mass-ratios': {summary:'数一数分子中的原子，再把两份样品折算到相同的碳质量。',aliases:['道尔顿','倍比定律']},
 }

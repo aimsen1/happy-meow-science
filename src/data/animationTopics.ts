@@ -48,4 +48,7 @@ export const animationTopics = {
   'rotation-lab': '旋转中心与坐标轨迹',
   'induction-lab': '磁生电与滑动导体棒',
   'balance-lab': '化学方程式配平挑战',
+  'compass-geometry': '双圆作图与三角形三边',
+  'incline-timing': '斜面小球分段计时',
+  'mass-ratios': '碳的两种氧化物与质量比',
 } as const
