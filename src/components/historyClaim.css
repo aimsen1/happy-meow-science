@@ -1,0 +1,7 @@
+.history-claim { border:1px solid var(--border); border-radius:1rem; padding:.9rem 1rem; margin:1rem 0; background:var(--surface); overflow-wrap:anywhere; }
+.history-claim summary { cursor:pointer; color:var(--brand); font-weight:700; }
+.history-claim p { margin:.65rem 0; line-height:1.85; }
+.history-claim small { color:var(--muted); }
+.history-claim [role=group] { display:flex; gap:.6rem; flex-wrap:wrap; }
+.history-claim [role=status] p { background:var(--tint); padding:.75rem; border-radius:.65rem; }
+.history-claim strong { display:block; color:var(--brand); }

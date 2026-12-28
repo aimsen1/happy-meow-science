@@ -1,6 +1,7 @@
 import { HistoryPairs } from '../components/HistoryPair'
 import { Workshop } from '../components/Workshop'
 import { useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react'
+import { HistoryClaim } from '../components/HistoryClaim'
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, FlaskConical } from 'lucide-react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { FormulaText } from '../components/FormulaText'
@@ -249,6 +250,7 @@ export function HistoryTimeline({ subject }: { subject: HistorySubject }) {
             <summary><FormulaText>{event.check[0]}</FormulaText></summary>
             <p><FormulaText>{event.check[1]}</FormulaText></p>
           </details>
+          <HistoryClaim id={event.id}/>
           <div className="volume-actions">
             <button type="button" className="btn-outline history-mark-read" aria-pressed={read.has(event.id)} onClick={toggleRead}>
               {read.has(event.id) && <Check size={16} aria-hidden="true"/>}标记已读
