@@ -19,6 +19,24 @@ it('每项拓展都能从故事和搜索打开，且范围内恰有一个目标�
   }
 })
 
+it('同位角、重力做功和铜锡质量都满足模型约束',()=>{
+  for(let angle=70;angle<=110;angle++){
+    const [top,bottom]=workshops.xu.model(angle)
+    expect(workshops.xu.meets(angle)).toBe(top===bottom)
+  }
+  for(let n=1;n<=10;n++){
+    const [work,water]=workshops.joule.model(n)
+    expect(work-water).toBe(10*n)
+    expect(workshops.joule.meets(n)).toBe(water===200)
+  }
+  for(let p=5;p<=20;p++){
+    const [copper,tin]=workshops.bronze.model(p)
+    expect(copper+tin).toBe(200)
+    expect(tin/200).toBeCloseTo(p/100)
+    expect(workshops.bronze.meets(p)).toBe(tin===24)
+  }
+})
+
 it('逐点核对面积、路程增量和质量守恒',()=>{
   for(let n=1;n<=10;n++){
     const [triangles,space]=workshops.zhao.model(n)

@@ -196,8 +196,54 @@ function Soda({n}:{n:number}){
   </Frame>
 }
 
+function CorrespondingAngles({angle}:{angle:number}){
+  return <Frame label={'同位角分别为 80 度和 '+angle+' 度'}>
+    <path d="M156 5 V187" stroke="currentColor" strokeWidth="2"/>
+    {[80,angle].map((degrees,i)=>{
+      const rad=(degrees-90)*Math.PI/180
+      const dx=Math.cos(rad), dy=Math.sin(rad)
+      const style=i?'second':'first'
+      return <g key={i} transform={'translate(156 '+(49+90*i)+')'}>
+        <line className={style} x1={-124*dx} y1={-124*dy} x2={124*dx} y2={124*dy}/>
+        <path className={style} d={`M0 -25 A25 25 0 0 1 ${25*dx} ${25*dy}`}/>
+        <text x="30" y="-26">{degrees}°</text>
+      </g>
+    })}
+  </Frame>
+}
+
+function EnergyLedger({n}:{n:number}){
+  return <Frame label={n+' 次下降，水获得 '+40*n+' 焦，容器和环境获得 '+10*n+' 焦'}>
+    <text x="21" y="26">每行一次 · 每格 10 J</text>
+    {Array.from({length:n},(_,i)=><g key={i}>
+      {[0,1,2,3,4].map(j=><rect key={j} x={22+29*j} y={38+i*14} width="26" height="11" rx="2"
+        fill={j===4?'var(--copper)':'var(--work-blue)'}/>)}
+    </g>)}
+    <rect x="191" y="58" width="15" height="15" fill="var(--work-blue)"/>
+    <text x="214" y="71">水 · {40*n} J</text>
+    <rect x="191" y="97" width="15" height="15" fill="var(--copper)"/>
+    <text x="214" y="110">容器和环境</text>
+    <text x="214" y="132">{10*n} J</text>
+  </Frame>
+}
+
+function Alloy({tin}:{tin:number}){
+  return <Frame label={'按质量分成 100 格，其中锡占 '+tin+' 格，铜占 '+(100-tin)+' 格'}>
+    {Array.from({length:100},(_,i)=><rect key={i} rx="2" x={17+i%10*16} y={17+Math.floor(i/10)*16}
+      width="14" height="14" fill={i<tin?'var(--work-blue)':'var(--copper)'}/>)}
+    <text x="202" y="49">每格代表 2 g</text>
+    <rect x="202" y="76" width="14" height="14" fill="var(--work-blue)"/>
+    <text x="225" y="89">锡 · {tin} 格</text>
+    <rect x="202" y="116" width="14" height="14" fill="var(--copper)"/>
+    <text x="225" y="129">铜 · {100-tin} 格</text>
+  </Frame>
+}
+
 export default function WorkshopFigure({story,x}:{story:string;x:number}){
   switch(story){
+    case 'xu': return <CorrespondingAngles angle={x}/>
+    case 'joule': return <EnergyLedger n={x}/>
+    case 'bronze': return <Alloy tin={x}/>
     case 'geometry': return <Lines x={x}/>
     case 'zhao': return <Tile a={x}/>
     case 'survey': return <Shadows x={x}/>
