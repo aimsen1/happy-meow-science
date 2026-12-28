@@ -36,10 +36,10 @@ export function useTimeline(duration=4000) {
   }
   return {progress,playing,seek,toggle}
 }
-export function Playback({time,label='演示进度'}:{time:ReturnType<typeof useTimeline>;label?:string}) {
+export function Playback({time,label='演示进度',step=1}:{time:ReturnType<typeof useTimeline>;label?:string;step?:number}) {
   return <div className="playback"><button className="btn-fill" onClick={()=>time.toggle()}>{time.playing?<Pause size={16}/>:<Play size={16}/>}
     {time.playing?'暂停':time.progress>=1?'重新播放':'播放演示'}</button><button className="btn-outline" onClick={()=>time.seek(0)}><RotateCcw size={15}/>复位</button>
-    <Slider label={label} value={Math.round(time.progress*100)} min={0} max={100} unit="%" change={v=>time.seek(v/100)}/></div>
+    <Slider label={label} value={Math.round(time.progress*100/step)*step} min={0} max={100} step={step} unit="%" change={v=>time.seek(v/100)}/></div>
 }
 export function pointerPosition(e:PointerEvent<SVGElement>) {
   const svg=e.currentTarget.ownerSVGElement!
