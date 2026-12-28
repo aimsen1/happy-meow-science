@@ -11,6 +11,20 @@ it('63 章的辨析卡覆盖全部课时，入口可检索',()=>{
   expect(searchSite('易混概念复习').filter(r=>r.path.startsWith('/compare?'))).toHaveLength(3)
 })
 
+it('独立练习不引用卡片外的前例，保留定量判断条件',()=>{
+  const cards=reviewChapters.flatMap(c=>c.deck)
+  for(const c of cards) expect(c.prompt).not.toMatch(/前例|上述动滑轮|这个全等式|按这套规则/)
+  for(const [topic,values] of [
+    ['向 50 g 水加入 20 g',['30 g']],
+    ['向 50 g 水加入 30 g',['36 g']],
+    ['空心铝球质量',['54 克','30 立方厘米','2.7 克']],
+    ['甲方案每月',['20 元','1 元','3 元']],
+  ] as const){
+    const question=cards.find(c=>c.prompt.includes(topic))?.prompt
+    for(const value of values) expect(question).toContain(value)
+  }
+})
+
 it('切换章节和科目时重置草稿并更新参考课时',()=>{
   render(<MemoryRouter initialEntries={['/compare?subject=physics&chapter=1']}><CompareReview/></MemoryRouter>)
   const input=screen.getByRole('textbox')
