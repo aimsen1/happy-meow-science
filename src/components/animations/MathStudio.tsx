@@ -1,3 +1,6 @@
+import { BlockPuzzle } from './BlockPuzzle'
+import { views } from '../../lib/blockViews'
+export { views } from '../../lib/blockViews'
 import { LabNotes } from './LabNotes'
 import { useState, type ReactNode } from 'react'
 import './mathStudio.css'
@@ -85,7 +88,7 @@ function Mirror(){
   const [a,A]=useState(3),[p,P]=useState(2),[show,S]=useState(false)
   const {best,length,min}=mirrorDistance(a,p)
   const x=65+22*p,y=119-22*a
-  return <Board id="mirror-path" headers={['第一点岸距','取水点横坐标','总路程','最短路程']} row={[a,p,fmt(length),fmt(min)].map(String)}
+  return <Board id="mirror-path" headers={['第一点岸距','取水点横坐标','总路程','最短路程']} row={[a,fmt(p),fmt(length),fmt(min)].map(String)}
     title="岸上两点与取水点组成的折线" diagram={<>
     <rect x="0" y="119" width="350" height="119" fill="#c0e5f2"/>
     {line(0,119,350,119,teal)}{label(30,143,'河岸')}
@@ -198,7 +201,7 @@ export function chord(r:number,d:number){
 function Tangent(){
   const [r,R]=useState(5),[d,D]=useState(3)
   const length=chord(r,d),y=109+d*14,half=(length??0)*7
-  return <Board id="circle-line" headers={['半径','圆心距','交点数','弦长']} row={[String(r),String(d),length===null?'0':length===0?'1':'2',length===null?'无':String(fmt(length))]}
+  return <Board id="circle-line" headers={['半径','圆心距','交点数','弦长']} row={[String(r),String(d),length===null?'0':length===0?'1':'2',length===null?'无':length===0?'无弦（只有切点）':String(fmt(length))]}
     title="直线与圆的位置及弦长" diagram={<>
     <circle cx="175" cy="109" r={14*r} fill="#c1e2e1" stroke={teal} strokeWidth="2"/>
     {line(14,y,336,y,amber)}{line(175,109,175,y,dark,true)}
@@ -209,12 +212,10 @@ function Tangent(){
   </>} controls={<>{slide('圆半径',r,1,7,R)}{slide('圆心到直线距离',d,0,8,D)}
     <button className="btn-fill" onClick={()=>D(r)}>移动到相切</button></>}
     reading={'r＝'+r+'，d＝'+d+'　'+(length===null?'相离，无交点':length===0?'相切，一个交点':'相交，两交点，弦长约 '+fmt(length))}
-    explanation="距离小于半径时，半径、垂线段与半弦构成直角三角形，弦长为 2√(r²－d²)。距离为零时弦就是直径。距离等于半径时两个交点合为切点。"/>
+    explanation="距离大于零且小于半径时，半径、垂线段与半弦构成直角三角形，弦长为 2√(r²－d²)。距离为零时弦就是直径。距离等于半径时只有一个切点，不能再用两个不同交点确定弦。"/>
 }
 
-export function views(h:number[]){
-  return {front:[Math.max(h[0],h[2]),Math.max(h[1],h[3])],side:[Math.max(h[2],h[3]),Math.max(h[0],h[1])],total:h.reduce((a,b)=>a+b,0)}
-}
+
 function Blocks(){
   const [h,set]=useState([1,3,3,3])
   const {front,side,total}=views(h)
@@ -222,7 +223,7 @@ function Blocks(){
     return <g><rect x={x} y="46" width="38" height="57" fill="#e4edef"/>{data.map((n,i)=>range(n).map(j=><rect key={i+'-'+j} x={x+i*19} y={84-j*19} width="19" height="19" fill={teal} stroke="white"/>))}
       {label(x+19,122,name)}</g>
   }
-  return <Board id="block-views" headers={['前左','前右','后左','后右','主视高度','左视高度','总块数']} row={[...h.map(String),front.join('、'),side.join('、'),String(total)]}
+  return <><Board id="block-views" headers={['前左','前右','后左','后右','主视高度','左视高度','总块数']} row={[...h.map(String),front.join('、'),side.join('、'),String(total)]}
     title="立体积木、主视、左视及带层数的俯视图" diagram={<>
     <path d="M89 128l78 38-78 38-78-38Z" fill="#d1e2e5"/>
     {[2,3,0,1].map(i=>range(h[i]).map(j=>{
@@ -240,6 +241,8 @@ function Blocks(){
   </>} controls={<>{h.map((n,i)=> <div key={i}>{slide(['前左','前右','后左','后右'][i]+'层数',n,0,3,v=>set(h.map((old,k)=>k===i?v:old)))}</div>)}</>}
     reading={'前排 '+h.slice(0,2).join('、')+'，后排 '+h.slice(2).join('、')+'，共 '+total+' 块'}
     explanation="每列从地面连续堆起。从正面看每个左右位置的最大高度，从左面看后排在左、前排在右。俯视图中的数字是教学提示，普通俯视图只显示哪些格被占用。"/>
+    <BlockPuzzle heights={h} apply={set}/>
+  </>
 }
 const studios={'line-region':Interval,'mirror-path':Mirror,'polygon-bounds':Polygon,'pascal-array':Pascal,
   'survey-height':Shadow,'mean-balance':Mean,'circle-line':Tangent,'block-views':Blocks}
