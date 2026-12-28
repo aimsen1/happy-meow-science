@@ -23,6 +23,24 @@ export function difference(a:string,b:string){
   return (delta>0?'增加 ':'减少 ')+Math.abs(delta)+(x.unit==='%'?' 个百分点':x.unit)
 }
 
+// Rows are newest first. Keep one recent pair per changed input, ordered from older to newer.
+export function controlledPairs(rows:string[][],inputCount:number) {
+  const matches=new Map<number,[number,number]>()
+  for(let newer=0;newer<rows.length;newer++){
+    for(let older=newer+1;older<rows.length;older++){
+      let changed=-1
+      for(let col=0;col<inputCount;col++){
+        if(difference(rows[older][col],rows[newer][col])==='相同') continue
+        if(changed!==-1){changed=-2;break}
+        changed=col
+      }
+      if(changed>=0 && !matches.has(changed)) matches.set(changed,[older,newer])
+    }
+    if(matches.size===inputCount) break
+  }
+  return matches
+}
+
 function describe(headers:string[],row:string[]){
   return headers.map((h,i)=>h+' '+row[i]).join('，')
 }
@@ -45,6 +63,7 @@ export function LabNotes({id,headers,rows}:Props){
   const [opened,open]=useState(false)
   const unique=rows.filter((row,i)=>rows.findIndex(other=>JSON.stringify(other)===JSON.stringify(row))===i)
   const pair=selected ?? (unique.length>=2?[unique[1],unique[0]]:undefined)
+  const matches=opened && inputCount>1 ? controlledPairs(unique,inputCount) : new Map<number,[number,number]>()
   const title=animationTopics[id]
   const labels=['甲','乙']
   const changes=pair?headers.map((_,i)=>difference(pair[0][i],pair[1][i])):[]
@@ -86,6 +105,23 @@ export function LabNotes({id,headers,rows}:Props){
           {selected && unique.length>1 && <button className="text-link" onClick={()=>select(undefined)}>改用最近两组</button>}
         </div>
         <p role="status">{summary}</p>
+        {inputCount>1 && (variables.length>1 || unique.length>2) && <details className="lab-match">
+          <summary>找只改变一项条件的记录</summary>
+          <p>按表中列出的条件和显示精度比较。每项只推荐最近的一对，序号对应上面的读数选项。</p>
+          <div className="lab-notes-actions">
+            {headers.slice(0,inputCount).map((label,i)=>{
+              const indices=matches.get(i)
+              if(!indices) return <small key={label}>缺少只改变「{label}」的对照</small>
+              const [older,newer]=indices
+              return <button key={label} className="btn-outline" type="button"
+                onClick={()=>select([unique[older],unique[newer]])}>
+                只变{label} · {older+1} → {newer+1}
+              </button>
+            })}
+          </div>
+          {matches.size<inputCount && <p>补一组试试。以第一组为起点，保持其他条件不变，只调你想研究的一项，再记录。</p>}
+          {draft.trim() && <p>切换对照会保留草稿，请核对结论中的条件和读数。</p>}
+        </details>}
         <div className="lab-comparison">
           {headers.map((h,i)=><div key={h}>
             <b>{i<inputCount?'条件':'读数'} · {h}</b>
