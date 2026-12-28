@@ -11,3 +11,8 @@
 .lab-comparison b,.lab-comparison em { grid-column:1/-1; }
 .lab-comparison em { font-style:normal; color:var(--brand); font-weight:650; }
 .lab-notes small { color:var(--muted); }
+
+.lab-notes .lab-match { padding:.7rem; border:1px solid var(--border); border-radius:.75rem; min-width:0; }
+.lab-notes .lab-match summary { padding:0; }
+.lab-match p,.lab-match .lab-notes-actions { margin-top:.6rem; }
+.lab-match button { white-space:normal; text-align:left; max-width:100%; }
