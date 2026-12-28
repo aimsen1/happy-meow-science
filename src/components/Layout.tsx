@@ -10,6 +10,7 @@ export function Layout() {
   const { theme, toggle } = useTheme()
   const { pathname, search } = useLocation()
   const section = new URLSearchParams(search).get('section')
+  const navigation = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   useEffect(() => { setOpen(false) }, [pathname])
   useLayoutEffect(() => {
@@ -17,16 +18,30 @@ export function Layout() {
   }, [pathname, section])
   useEffect(() => {
     if (!open) return
+    navigation.current?.querySelector('a')?.focus({preventScroll:true})
+    function dismissOutside(event:Event){
+      const target=event.target
+      if(target instanceof Node && !navigation.current?.contains(target) && !menuButton.current?.contains(target)){
+        setOpen(false)
+      }
+    }
     function onKey(event: KeyboardEvent) {
+      if(event.isComposing) return
       if (event.key === 'Escape') { setOpen(false); menuButton.current?.focus() }
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('pointerdown',dismissOutside)
+    document.addEventListener('focusin',dismissOutside)
+    return ()=>{
+      window.removeEventListener('keydown',onKey)
+      document.removeEventListener('pointerdown',dismissOutside)
+      document.removeEventListener('focusin',dismissOutside)
+    }
   }, [open])
   return <div className="app"><a className="skip" href="#content" onClick={e => { e.preventDefault(); document.getElementById('content')?.focus() }}>跳到主要内容</a>
     <header><div className="topbar">
       <Link to="/" className="brand" aria-label="初中数理化学习-快乐喵 首页"><img src={import.meta.env.BASE_URL + 'cat.svg'} alt="" width="42" height="42"/><span><b>快乐喵</b><small>初中数理化学习</small></span></Link>
-      <nav id="main-nav" aria-label="主导航" className={open ? 'nav open' : 'nav'} onClick={() => setOpen(false)}>
+      <nav ref={navigation} id="main-nav" aria-label="主导航" className={open ? 'nav open' : 'nav'} onClick={() => setOpen(false)}>
         <NavLink end to="/"><Home/>学习首页</NavLink>
         {subjects.map(subject => <NavLink key={subject.id} to={'/subject/' + subject.id}>{subject.name}</NavLink>)}
         <NavLink to="/animations"><FlaskConical/>动画实验室</NavLink>
