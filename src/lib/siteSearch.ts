@@ -4,6 +4,7 @@ import { registry, type AnimationId } from '../components/animations/registry'
 import { animationTopics } from '../data/animationTopics'
 import { animationGuides } from '../data/animationGuides'
 import { chemistryResourcePath, chemistryResources } from '../data/chemistry/resourceLinks'
+import { conceptPaths } from './conceptPaths'
 import { chemistryLifeCases } from '../data/chemistry/lifeCases'
 import { substances } from '../data/chemistry/substances'
 import { historyEventPath, historyInquiryPath, historyPath, scienceHistories } from '../data/history'
@@ -78,6 +79,10 @@ const entries: SearchEntry[] = [
   ...formulas.map(([, , title]) => ({
     title, path: '/subject/physics/reference?q=' + encodeURIComponent(title),
     label: '物理 · 公式速查', terms: ['物理', '物理公式'],
+  })),
+  ...conceptPaths.map(p=>({
+    title:p.title, path:'/paths?topic='+p.id, label:subjectName(p.subject)+' · 概念学习路径',
+    terms:[subjectName(p.subject),'概念学习路径','概念图谱',...p.terms],
   })),
   ...units.map(([, , title, notation]) => ({
     title, path: '/subject/physics/reference?mode=units&q=' + encodeURIComponent(title),

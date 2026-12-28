@@ -55,6 +55,7 @@ export function Subject() {
       {!bookId&&<div className="volume-actions subject-actions">
         <button className="btn-fill" onClick={()=>document.getElementById('subject-books')?.focus()}><BookOpen size={16}/>翻教材目录</button>
         <Link className="btn-outline" to={'/exams?subject='+subject.id}><FileText size={16}/>查{subject.name}真题</Link>
+        <Link className="btn-outline" to={'/paths?subject='+subject.id}>概念学习路径</Link>
         {historySubject && historyPosition && <Link className="btn-outline" to={historyEventPath(historySubject, historyPosition.storyId, historyPosition.trailId)}>
           <BookOpen size={16} aria-hidden="true"/>继续读{subject.name}{subject.id==='math'?'史':'科学史'}
         </Link>}
