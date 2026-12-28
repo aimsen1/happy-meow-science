@@ -3,10 +3,10 @@ import { Play, Pause, RotateCcw } from 'lucide-react'
 
 export const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n))
 export const fmt = (n: number) => Number(n.toFixed(2)).toString()
-export function Slider({ label, value, min, max, step=1, unit='', change }: {
-  label:string; value:number; min:number; max:number; step?:number; unit?:string; change:(v:number)=>void
+export function Slider({ label, value, min, max, step=1, unit='', change, digits=2 }: {
+  label:string; value:number; min:number; max:number; step?:number; unit?:string; digits?:number; change:(v:number)=>void
 }) {
-  return <label className="lab-slider"><span>{label}<b>{fmt(value)} {unit}</b></span><input type="range" aria-label={label}
+  return <label className="lab-slider"><span>{label}<b>{Number(value.toFixed(digits))} {unit}</b></span><input type="range" aria-label={label}
     min={min} max={max} step={step} value={value} onChange={e=>change(Number(e.target.value))}/></label>
 }
 export function useTimeline(duration=4000) {
