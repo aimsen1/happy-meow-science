@@ -5,6 +5,7 @@ import { Subject } from './pages/Subject'
 import { ChapterPage } from './pages/Chapter'
 import { NotFound } from './pages/NotFound'
 import { AnimationLab } from './pages/AnimationLab'
+import { PathPage } from './pages/PathPage'
 import { Home } from './pages/Home'
 import { Notebook } from './pages/Notebook'
 import { ChemistryExplorePage } from './pages/ChemistryExplore'
@@ -26,6 +27,7 @@ export function App() {
     <Route path="subject/:subjectId/book/:bookId" element={<Subject/>}/>
     <Route path="subject/:subjectId/book/:bookId/chapter/:chapterId" element={<ChapterPage/>}/>
     <Route path="subject/chemistry/explore/:moduleId" element={<ChemistryExplorePage/>}/>
+    <Route path="paths" element={<PathPage/>}/>
     <Route path="subject/chemistry/videos" element={<ChemistryVideos/>}/>
     <Route path="subject/chemistry/lab" element={<ChemistryLab/>}/>
     <Route path="subject/chemistry/equations" element={<ChemistryEquations/>}/>
