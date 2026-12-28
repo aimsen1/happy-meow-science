@@ -1,3 +1,4 @@
+import { labQuestion } from '../data/labQuestions'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { animationGuides } from '../data/animationGuides'
@@ -11,7 +12,7 @@ export function ExperimentCards({ ids, search }: { ids: readonly AnimationId[]; 
   return <div className="subject-grid">
     {ids.map(id => <Link key={id} to={{ pathname: '/animations/' + id, search }} className={'subject-card ' + registry[id].subject}>
       <div className="card-top">
-        <small>{subjects.find(s => s.id === registry[id].subject)?.name}</small>
+        <small>{subjects.find(s => s.id === registry[id].subject)?.name}{labQuestion(id) && ' · 可写实验报告'}</small>
         <h3>{animationTopics[id]}</h3>
         <p>{animationGuides[id].summary}</p>
       </div>

@@ -33,6 +33,7 @@ interface SearchEntry extends SearchHit {
 
 const subjectName = (id: SubjectId) => subjects.find(subject => subject.id === id)!.name
 const entries: SearchEntry[] = [
+  {title:'实验报告',label:'动画实验室',path:'/animations?report=1',terms:['写实验报告','实验数据对照','下载报告','控制变量']},
   ...subjects.map(s=>({title:s.name+'易混概念复习',label:'按章自测',path:'/compare?subject='+s.id,terms:[s.name,'概念辨析','章节复习','自测卡']})),
   ...diagnosisLessons.map(({book,chapter,task,path})=>({
     title:task.title, path, label:subjectName(book.subject)+' · 错因诊断 · '+chapter.title,
