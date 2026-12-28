@@ -83,33 +83,33 @@ describe('教材数据校验', () => {
       expect(section.exercises.some(q=>q.featured),section.title).toBe(true)
     }
   })
-  it('物理 22 章均有两节概念对照和一道原创证据推理题', () => {
+  it('物理每课均有概念对照且每章有一道原创证据推理题', () => {
     const chapters = books.filter(book=>book.subject==='physics').flatMap(book=>book.chapters)
     const titles = new Set<string>()
     for (const chapter of chapters) {
       const reviewed = chapter.sections.flatMap(section=>section.conceptComparisons ?? [])
-      expect(reviewed,chapter.title).toHaveLength(2)
+      for(const section of chapter.sections) expect(section.conceptComparisons,section.title).toHaveLength(1)
       reviewed.forEach(({title})=>titles.add(title))
       const selected = chapter.sections.flatMap(section=>section.exercises.filter(q=>q.id.endsWith('-evidence-review')))
       expect(selected,chapter.title).toHaveLength(1)
       expect(selected[0].evidence?.caption,selected[0].id).toBeTruthy()
       expect(selected[0].steps.length,selected[0].id).toBeGreaterThanOrEqual(2)
     }
-    expect(titles.size).toBe(44)
+    expect(titles.size).toBe(85)
   })
-  it('数学 29 章均有两节概念对照和一道原创证据推理题', () => {
+  it('数学每课均有概念对照且每章有一道原创证据推理题', () => {
     const chapters = books.filter(book=>book.subject==='math').flatMap(book=>book.chapters)
     const titles = new Set<string>()
     for (const chapter of chapters) {
       const reviewed = chapter.sections.flatMap(section=>section.conceptComparisons ?? [])
-      expect(reviewed,chapter.title).toHaveLength(2)
+      for(const section of chapter.sections) expect(section.conceptComparisons,section.title).toHaveLength(1)
       reviewed.forEach(({title})=>titles.add(title))
       const selected = chapter.sections.flatMap(section=>section.exercises.filter(q=>q.id.endsWith('-evidence-review')))
       expect(selected,chapter.title).toHaveLength(1)
       expect(selected[0].evidence?.caption,selected[0].id).toBeTruthy()
       expect(selected[0].steps.length,selected[0].id).toBeGreaterThanOrEqual(2)
     }
-    expect(titles.size).toBe(58)
+    expect(titles.size).toBe(89)
   })
   it('化学 12 个单元均有原创证据推理题', () => {
     const chapters = books.filter(book=>book.subject==='chemistry').flatMap(book=>book.chapters)
