@@ -5,7 +5,7 @@ import type { Essentials } from '../data/essentials'
 import { FormulaText } from './FormulaText'
 import './essentials.css'
 
-export function EssentialsPanel({items,check,title='本节必记',path}:{items:Essentials;check?:ChapterCheck;title?:string;path?:string}) {
+export function EssentialsPanel({items,check,prompt,title='本节必记',path}:{items:Essentials;check?:ChapterCheck;prompt?:string;title?:string;path?:string}) {
   const [covered,setCovered]=useState(false)
   const [shown,setShown]=useState<number[]>([])
   return <section className="essentials" aria-label={title}>
@@ -17,12 +17,14 @@ export function EssentialsPanel({items,check,title='本节必记',path}:{items:E
     </div>
     <dl>{items.map(([label,text],index)=>{
       const open=!covered||shown.includes(index)
+      const practice=covered && label==='例' && prompt
       return <div key={label} className={label==='例'?'essentials-example':''}>
-        <dt>{label}</dt>
+        <dt>{practice?'试一题':label}</dt>
         <dd>
+          {practice && <p className="example-prompt">{practice}</p>}
           <span hidden={!open}><FormulaText>{text}</FormulaText></span>
-          {covered && <button type="button" aria-expanded={open} aria-label={(open?'遮住':'查看')+label}
-            onClick={()=>setShown(open?shown.filter(i=>i!==index):[...shown,index])}>{open?'再遮住':'查看内容'}</button>}
+          {covered && <button type="button" aria-expanded={open} aria-label={(open?'遮住':'查看')+(practice?'例题解答':label)}
+            onClick={()=>setShown(open?shown.filter(i=>i!==index):[...shown,index])}>{open?'再遮住':practice?'查看例题解答':'查看内容'}</button>}
         </dd>
       </div>
     })}</dl>
