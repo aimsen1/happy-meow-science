@@ -91,3 +91,18 @@ it('各探究在两端和目标档均能绘制带文字说明的动态图',()=>{
     unmount()
   }
 })
+
+it('圆面积内外界、同向电源、碳笼计数的目标与条件',()=>{
+  for(let r=1;r<=8;r++){
+    const [inside,outside]=workshops.bounds.model(r)
+    expect(inside).toBeLessThan(Math.PI*r*r)
+    expect(outside).toBeGreaterThan(Math.PI*r*r)
+    expect(workshops.bounds.meets(r)).toBe(outside-inside===50)
+  }
+  for(let n=1;n<=6;n++)expect(workshops.volta.meets(n)).toBe(n*1.5===6)
+  for(let p=0;p<=32;p++){
+    const [faces,vertices]=workshops.fullerene.model(p)
+    expect(faces).toBe(192-p)
+    expect(workshops.fullerene.meets(p)).toBe(faces===vertices)
+  }
+})

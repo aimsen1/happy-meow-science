@@ -239,8 +239,57 @@ function Alloy({tin}:{tin:number}){
   </Frame>
 }
 
+function AreaBounds({r}:{r:number}){
+  const u=r*10
+  return <Frame label={'半径 '+r+' 厘米的圆位于两个正方形之间'}>
+    <g transform="translate(96 96)">
+      <rect x={-u} y={-u} width={2*u} height={2*u} className="first"/>
+      <circle r={u} fill="none" stroke="currentColor" strokeWidth="2"/>
+      <polygon points={[[-u,0],[0,u],[u,0],[0,-u]].join(' ')} className="second"/>
+      <path d={'M-'+u+' 0H'+u+'M0 -'+u+'V'+u} className="guide"/>
+      <path d={'M0 0H'+u} stroke="var(--copper)" strokeWidth="3"/>
+    </g>
+    <text x="194" y="53">半径 {r} cm</text>
+    <text x="194" y="95">内框对角线 {2*r} cm</text>
+    <text x="194" y="137">外框边长 {2*r} cm</text>
+  </Frame>
+}
+
+function SeriesCells({n}:{n:number}){
+  return <Frame label={n+' 节同向串联，电压共 '+1.5*n+' 伏'}>
+    <text x="20" y="33">每一节从负极到正极增加 1.5 V</text>
+    <path d={'M20 92h'+(n*50+20)} stroke="currentColor" strokeWidth="2"/>
+    {Array.from({length:n},(_,i)=><g key={i} transform={'translate('+(30+i*50)+' 92)'}>
+      <rect x="18" y="-14" width="14" height="28" fill="var(--bg)"/>
+      <path d="M18 -14V14" className="second"/>
+      <path d="M32 -25V25" className="first"/>
+      <text x="8" y="-31">−</text><text x="27" y="-31">+</text>
+      <text x="25" y="48" textAnchor="middle">{1.5*(i+1)}</text>
+    </g>)}
+    <text x="20" y="174">从左端算起的累计电压（V）</text>
+  </Frame>
+}
+
+function CageFaces({p}:{p:number}){
+  return <Frame label={'面数清单，五边形 '+p+' 个，六边形 '+(32-p)+' 个'}>
+    {Array.from({length:32},(_,i)=>{
+      const sides=i<p?5:6
+      const vertices=Array.from({length:sides},(_,j)=>{
+        const angle=2*Math.PI*j/sides
+        return [14*Math.sin(angle),-14*Math.cos(angle)].join(',')
+      })
+      return <polygon key={i} transform={'translate('+(33+42*(i%8))+' '+(23+35*Math.floor(i/8))+')'}
+        points={vertices.join(' ')} className={i<p?'first':'second'}/>
+    })}
+    <text x="180" y="172" textAnchor="middle">五边形 {p} 个　六边形 {32-p} 个</text>
+  </Frame>
+}
+
 export default function WorkshopFigure({story,x}:{story:string;x:number}){
   switch(story){
+    case 'bounds': return <AreaBounds r={x}/>
+    case 'volta': return <SeriesCells n={x}/>
+    case 'fullerene': return <CageFaces p={x}/>
     case 'xu': return <CorrespondingAngles angle={x}/>
     case 'joule': return <EnergyLedger n={x}/>
     case 'bronze': return <Alloy tin={x}/>
