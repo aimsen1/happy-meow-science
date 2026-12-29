@@ -12,6 +12,7 @@ export default defineConfig({
           if (/\/node_modules\/(?:react|react-dom|react-router(?:-dom)?|scheduler|@remix-run\/router)\//.test(id)) return 'react-vendor'
           if (id.includes('/node_modules/katex/')) return 'formulas'
           if (/\/src\/data\/physics\/(notebook|challenges)/.test(id)) return 'physics-notes'
+          if (id.endsWith('/data/reasoning.ts') || id.endsWith('/data/graphs.ts')) return 'reasoning'
           if (id.endsWith('Essentials.ts')) return 'essentials'
           if (id.includes('/src/data/lessonPairs') || id.endsWith('/additionalPairs.ts')) return 'lesson-pairs'
           if (id.includes('/src/data/history/pairs')) return 'history-pairs'

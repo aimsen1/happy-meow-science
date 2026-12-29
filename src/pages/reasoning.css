@@ -1,0 +1,16 @@
+.reasoning { overflow-wrap:anywhere }
+.reasoning p { margin:.75rem 0 }
+article.reasoning { max-width:760px; margin:auto }
+.reason-box { border-radius:1rem; padding:clamp(.75rem,2vw,1.5rem); margin:1rem 0; background:var(--surface); border:1px solid var(--border) }
+.reason-box ol { list-style:decimal; padding-left:1.4rem }
+.reason-box li { padding:.35rem 0 }
+.reason-box li::marker { color:var(--brand); font-weight:bold }
+.reason-tip { background:var(--tint); padding:.7rem 1rem; border-radius:12px; margin:.8rem 0 }
+.reason-options { display:grid; gap:.65rem }
+.reason-options button { white-space:normal; font-weight:500; text-align:left; justify-content:flex-start; padding:.65rem .9rem; line-height:1.6; min-height:46px }
+.reason-options button[data-missed=true] { border:2px dashed var(--brand) }
+
+.reason-figure { margin:1rem auto; max-width:450px; text-align:center }
+.reason-figure svg { display:block; width:100%; background:#f7fcfd; border-radius:14px; font:16px system-ui,sans-serif }
+.reason-figure button { min-height:44px }
+.reason-figure figcaption { text-align:left; padding:.75rem; background:var(--tint); border-radius:12px }
