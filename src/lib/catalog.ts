@@ -1,3 +1,4 @@
+import { essentials } from '../data/essentials'
 import { mathNotes } from '../data/math/notes'
 import { physicsNotes } from '../data/physics/notebook'
 import { readingFor } from '../data/chemistry/atlas'
@@ -20,7 +21,8 @@ export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => ch
   const math = book.subject==='math' && mathNotes[chapter.number+'.'+(index+1)]
   const readingText = math ? [math.question,math.hint,math.answer,...math.points.flat()].join(' ') : physics ? [physics.question,physics.answer,...physics.points.flat()].join(' ') : reading ? [reading.cue, reading.answer, reading.summary, reading.extend,
     ...reading.groups.flatMap(g => [g.title, ...g.points.flat()])].join(' ') : ''
-  const content = [readingText, section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
+  const brief=essentials[book.subject][chapter.number+'.'+(index+1)]
+  const content = [...(brief?.flat()??[]),readingText, section.title, chapter.title, subjectName, book.title, section.lessonMap?.takeaway ?? '', ...(section.lessonMap?.nodes.flat() ?? []),
     section.conceptNote?.question ?? '', section.conceptNote?.answer ?? '',
     comparisonText(section),
     ...(section.chemistryCase ? [section.chemistryCase.title, section.chemistryCase.prompt,
@@ -28,7 +30,7 @@ export const catalog = books.flatMap(book => book.chapters.flatMap(chapter => ch
     section.visualExample?.prompt ?? '', section.visualExample?.evidence?.caption ?? '',
     ...section.knowledge.flatMap(k => [k.title, k.explanation, k.tip ?? '', ...(k.details ?? []), k.figure?.caption ?? '']),
     ...section.pitfalls.flatMap(p => [p.cause, p.guide, p.example]), ...section.examPoints.map(p => p.title), ...section.exercises.flatMap(q => q.tags)].join(' ')
-  return { book, chapter, section, readingText, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }
+  return { book, chapter, section, essentials:brief, readingText, number: chapter.number + '.' + (index + 1), label, path: sectionPath(book, chapter, section), content }
 })))
 
 export function normalizeSearch(text: string) {

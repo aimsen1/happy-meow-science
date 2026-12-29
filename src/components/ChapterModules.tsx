@@ -1,3 +1,5 @@
+import { EssentialsPanel } from './EssentialsPanel'
+import { catalog as lessonCatalog } from '../lib/catalog'
 import { ProjectLinks } from '../components/ProjectLinks'
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -136,6 +138,7 @@ function Practice({ section, chapter, study }: { section: Section; chapter: Chap
 export function ChapterModules({ section, chapter, study, bookUrl }: { section: Section; chapter: Chapter; study: Study; bookUrl: string }) {
   const [params, setParams] = useSearchParams()
   const tab = tabs.find(tab => tab.id === params.get('tab')) ?? tabs[0]
+  const brief=lessonCatalog.find(r=>r.section===section)?.essentials
   const corePoints = section.knowledge.filter(point => point.core)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   function select(id: string, filter?: 'visual' | 'inquiry') {
@@ -165,6 +168,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
+        {brief && <EssentialsPanel items={brief}/>}
         <Suspense fallback={<p>正在加载自测卡…</p>}><Recall section={section} onPractice={()=>goTo('practice')}/></Suspense>
         {bookUrl.startsWith('/subject/math/') && <MathReading number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}
         {bookUrl.startsWith('/subject/physics/') && <PhysicsNotebook key={'notes-'+chapter.id+section.id} number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}
