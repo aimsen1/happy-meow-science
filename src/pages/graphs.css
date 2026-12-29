@@ -1,6 +1,8 @@
 .paired { max-width:960px; margin:auto; overflow-wrap:anywhere }
 .pair-box { margin:1.2rem 0; padding:clamp(.7rem,2vw,1.5rem); border:1px solid var(--border); background:var(--surface); border-radius:1rem }
 .paired p { margin:.7rem 0 }
+.pair-progress { display:flex; flex-wrap:wrap; gap:.6rem; color:var(--muted); font-size:.92rem }
+.pair-box h2 { scroll-margin-top:100px }
 .pair-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:1rem; align-items:center }
 .pair-chart { display:block; width:100%; max-width:530px; background:#f6fcfc; border-radius:14px; font:15px system-ui,sans-serif; fill:#213c4c }
 .pair-scene { margin:.7rem 0 0; background:#f6fcfc; border-radius:14px; color:#213e52; font-size:.9rem }

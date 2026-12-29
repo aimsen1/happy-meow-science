@@ -71,6 +71,11 @@ function Exercise({item,next}:{item:Reasoning;next:Reasoning}){
         <h2>推理完成</h2><p><b>排除的说法　</b>{item.distractor}</p>
         <p><b>错在这里　</b>{item.correction}</p><p><b>回看结论　</b>{item.takeaway}</p>
       </div>}
+      {completed&&<section className="reason-extra">
+        <h2>换个条件再想想</h2>
+        <p>{item.extension[0]}</p>
+        <details><summary>对照推理</summary>{item.extension[1]}</details>
+      </section>}
       <div className="project-filters">
         {!completed&&(wrong===undefined||wrong===3)&&<button className="text-link" aria-expanded={hint} onClick={()=>show(!hint)}>{hint?'收起提示':'思考提示'}</button>}
         <button className="btn-outline" onClick={restart}>打乱重做</button>
@@ -84,18 +89,24 @@ function Exercise({item,next}:{item:Reasoning;next:Reasoning}){
 export default function ReasoningPage(){
   const {subject,number}=useParams()
   const solved=useStudy().reasoned??[]
+  const [todo,toggle]=useState(false)
   const entries=reasoning.filter(r=>r.subject===subject)
   if(!entries.length)return <NotFound/>
   if(number){
     const index=entries.findIndex(r=>r.number===number)
     return index<0?<NotFound/>:<Exercise item={entries[index]} key={reasoningKey(entries[index])} next={entries[(index+1)%entries.length]}/>
   }
+  const visible=entries.filter(r=>!todo||!solved.includes(reasoningKey(r)))
   const math=subject==='math'
   return <section className="projects reasoning">
     <Link className="text-link" to={'/subject/'+subject}>← 返回{math?'数学':'物理'}</Link>
     <h1>{math?'数学证明与推理':'物理实验与推理'}</h1>
     <p>从四句话里依次选出三步推理，留下不成立的一句。已通过 {entries.filter(r=>solved.includes(reasoningKey(r))).length} / {entries.length} 题。</p>
-    <div className="project-grid">{entries.map(item=><Link key={item.number} to={reasoningPath(item)}>
+    <div className="project-filters">
+      <button className="btn-outline" aria-pressed={todo} onClick={()=>toggle(!todo)}>只看未完成</button>
+      {!visible.length&&<p>本组已全部完成，取消筛选可重新练习。</p>}
+    </div>
+    <div className="project-grid">{visible.map(item=><Link key={item.number} to={reasoningPath(item)}>
       <small>{item.number} · {solved.includes(reasoningKey(item))?'已通过':'开始练习'}</small>
       <h2>{item.title}</h2><p>{item.question}</p>
     </Link>)}</div>

@@ -10,6 +10,8 @@ article.reasoning { max-width:760px; margin:auto }
 .reason-options button { white-space:normal; font-weight:500; text-align:left; justify-content:flex-start; padding:.65rem .9rem; line-height:1.6; min-height:46px }
 .reason-options button[data-missed=true] { border:2px dashed var(--brand) }
 
+.reason-extra { border-top:1px solid var(--border); padding:.85rem 0; margin-top:.8rem }
+.reason-extra summary { color:var(--brand); min-height:44px; padding:.6rem 0; cursor:pointer; font-weight:650 }
 .reason-figure { margin:1rem auto; max-width:450px; text-align:center }
 .reason-figure svg { display:block; width:100%; background:#f7fcfd; border-radius:14px; font:16px system-ui,sans-serif }
 .reason-figure button { min-height:44px }

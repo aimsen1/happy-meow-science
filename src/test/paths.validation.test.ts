@@ -72,6 +72,7 @@ it('推理题可直达课时，每个步骤有独立提示且干扰项不重复'
     expect(catalog.filter(r=>r.book.subject===item.subject&&r.number===item.number)).toHaveLength(1)
     expect(searchSite(item.title).some(h=>h.path===reasoningPath(item))).toBe(true)
     expect(new Set([...item.steps,item.distractor]).size).toBe(4)
+    expect(item.extension.every(text=>text.length>10)).toBe(true)
     expect(new Set(item.hints).size).toBe(3)
     for(const value of [...item.hints,...item.steps,item.correction,item.takeaway])expect(value.trim()).toBeTruthy()
   }
