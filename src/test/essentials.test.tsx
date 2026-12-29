@@ -8,7 +8,7 @@ import {EssentialsPanel} from '../components/EssentialsPanel'
 
 it('必记条目对应教材，包含明确要点和示例且公式可渲染',()=>{
   const rows=catalog.filter(r=>r.essentials)
-  expect(rows.length).toBe(96)
+  expect(rows.length).toBe(177)
   expect(rows.length).toBe(Object.values(essentials).flatMap(Object.keys).length)
   for(const row of rows){
     const items=row.essentials!
@@ -18,7 +18,7 @@ it('必记条目对应教材，包含明确要点和示例且公式可渲染',()
     for(const [key,text] of items){
       expect(key.trim()&&text.trim()).toBeTruthy()
       expect(text.split('$').length%2).toBe(1)
-      for(const [,formula] of text.matchAll(/\$([^$]+)\$/g)) katex.renderToString(formula,{throwOnError:true})
+      for(const [,formula] of text.matchAll(/\$([^$]+)\$/g)) katex.renderToString(formula,{throwOnError:true,strict:'error'})
     }
   }
 })
