@@ -44,6 +44,10 @@ describe('数学与物理读图探究',()=>{
       expect(new Set(g.choices).size).toBe(3)
       expect(new Set(g.feedback).size).toBe(3)
       expect(g.feedback[g.correct]).toBeTruthy()
+      const pairs=ticks(g).flatMap(a=>ticks(g).filter(b=>b>a).map(b=>g.matches(a,b)))
+      expect(pairs,g.title).toContain(true)
+      expect(pairs,g.title).toContain(false)
+      expect(g.matches(g.start,5),g.title).toBe(false)
       expect(g.transfer[2]).not.toBe(g.transfer[5])
       expect(ticks(g).every(x=>Number.isFinite(g.value(x))&&g.calc(x).length>0)).toBe(true)
     }

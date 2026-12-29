@@ -3,6 +3,9 @@
 .paired p { margin:.7rem 0 }
 .pair-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:1rem; align-items:center }
 .pair-chart { display:block; width:100%; max-width:530px; background:#f6fcfc; border-radius:14px; font:15px system-ui,sans-serif; fill:#213c4c }
+.pair-scene { margin:.7rem 0 0; background:#f6fcfc; border-radius:14px; color:#213e52; font-size:.9rem }
+.pair-scene figcaption { padding:.5rem .7rem; font-weight:650 }
+.pair-scene svg { width:100%; max-width:430px; margin:auto; display:block; font:15px system-ui,sans-serif }
 .pair-control { display:block; font-variant-numeric:tabular-nums }
 .pair-control input { display:block; width:100%; height:44px; accent-color:var(--brand) }
 .pair-delta { background:var(--tint); padding:.7rem; border-radius:12px; margin:.4rem 0 }

@@ -14,7 +14,7 @@ export interface Study {
 export type ExerciseList = 'mistakeIds' | 'favoriteIds' | 'masteredIds'
 export const studyChanged = 'happy-meow:study-changed'
 const key = 'happy-meow.study.v1'
-const graphKeys = new Set(graphs.flatMap(g=>[g.id+'/predict',g.id+'/transfer']))
+const graphKeys = new Set(graphs.flatMap(g=>[g.id+'/predict',g.id+'/transfer',g.id+'/measure']))
 const validPaths = new Set(catalog.map(row => row.path))
 const exerciseIds = new Set(catalog.flatMap(row => row.section.exercises.map(q => q.id)))
 const empty: Study = { recent: '', completed: [], mistakeIds: [], favoriteIds: [], masteredIds: [] }
