@@ -13,3 +13,20 @@
   .essentials dl>div { grid-template-columns:minmax(0,1fr); gap:.12rem; padding:.58rem .85rem; }
   .essentials-head { padding:.55rem .85rem; flex-wrap:wrap; }
 }
+
+.chapter-sheet .essentials-head h3 a { text-decoration:underline; text-underline-offset:.22rem; }
+.chapter-sheet .essentials-head button { flex:none; }
+.chapter-sheet .formula-inline { display:inline-block; overflow-y:hidden; }
+@media print {
+  body:has(.chapter-sheet) { background:white; color:black; }
+  .app:has(.chapter-sheet)>:not(main), main>section:has(.chapter-sheet)>:not(.chapter-sheet), .chapter-sheet button { display:none !important; }
+  .app:has(.chapter-sheet), .app:has(.chapter-sheet) main, main>section:has(.chapter-sheet) { display:block; padding:0; margin:0; width:100%; max-width:none; }
+  .chapter-sheet { --surface:white; --bg:white; --brand:#15493e; --ink:#142b28; --tint:white; --border:#b5c6c2; color:var(--ink); font-size:10pt; }
+  .chapter-sheet dd span[hidden] { display:inline !important; }
+  .chapter-sheet .essentials { break-inside:avoid; border-radius:0; overflow:visible; margin:8pt 0; }
+  .chapter-sheet h2 { break-after:avoid; }
+  .chapter-sheet .essentials-head h3 a { text-decoration:none; }
+  .chapter-sheet .essentials-head { padding:3pt 6pt; }
+  .chapter-sheet .essentials dl>div { grid-template-columns:7em minmax(0,1fr); padding:3pt 6pt; gap:6pt; line-height:1.55; }
+  .chapter-sheet .essentials .formula-inline { overflow:visible; }
+}

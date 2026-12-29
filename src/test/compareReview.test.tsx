@@ -37,3 +37,14 @@ it('切换章节和科目时重置草稿并更新参考课时',()=>{
   fireEvent.click(screen.getByText('化学'))
   expect(screen.getByRole('combobox')).toHaveValue('1')
 })
+
+it('连读本章后直达同章自测，切换章节更新课时',()=>{
+  render(<MemoryRouter initialEntries={['/compare?mode=read&subject=physics&chapter=1']}><CompareReview/></MemoryRouter>)
+  expect(screen.getAllByText('遮住内容背一遍')).toHaveLength(4)
+  expect(screen.getByText('1.4 测量平均速度')).toHaveAttribute('href',expect.stringContaining('section=s-4'))
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:'2'}})
+  expect(screen.getByText('2.1 声音的产生与传播')).toBeVisible()
+  fireEvent.click(screen.getByText('本章易混概念自测'))
+  expect(screen.getByRole('combobox')).toHaveValue('2')
+  expect(screen.getByText('查看参考讲解')).toBeVisible()
+})
