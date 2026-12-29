@@ -168,7 +168,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
     <section id="module-panel" role="tabpanel" tabIndex={0} aria-labelledby={'tab-'+tab.id}
       className={tab.id==='knowledge'&&section.lessonMap?'lesson-knowledge':undefined}>
       {tab.id === 'knowledge' && (section.knowledge.length ? <>
-        {currentLesson?.essentials && <><EssentialsPanel items={currentLesson.essentials}/>
+        {currentLesson?.essentials && <><EssentialsPanel key={currentLesson.path} items={currentLesson.essentials} check={currentLesson.check}/>
           <Link className="text-link" to={'/compare?subject='+currentLesson.book.subject+'&chapter='+chapter.number+'&mode=read'}>连读本章必记</Link></>}
         <Suspense fallback={<p>正在加载自测卡…</p>}><Recall section={section} onPractice={()=>goTo('practice')}/></Suspense>
         {bookUrl.startsWith('/subject/math/') && <MathReading number={chapter.number+'.'+section.id.slice(2)} ids={section.animationIds}/>}

@@ -1,10 +1,11 @@
+import type { ChapterCheck } from '../data/chapterChecks'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import type { Essentials } from '../data/essentials'
 import { FormulaText } from './FormulaText'
 import './essentials.css'
 
-export function EssentialsPanel({items,title='本节必记',path}:{items:Essentials;title?:string;path?:string}) {
+export function EssentialsPanel({items,check,title='本节必记',path}:{items:Essentials;check?:ChapterCheck;title?:string;path?:string}) {
   const [covered,setCovered]=useState(false)
   const [shown,setShown]=useState<number[]>([])
   return <section className="essentials" aria-label={title}>
@@ -25,5 +26,22 @@ export function EssentialsPanel({items,title='本节必记',path}:{items:Essenti
         </dd>
       </div>
     })}</dl>
+    {check && !covered && <QuickCheck item={check}/>}
   </section>
+}
+
+function QuickCheck({item:[,claim,correct,reason]}:{item:ChapterCheck}) {
+  const [choice,select]=useState<boolean>()
+  return <div className="quick-check" role="group" aria-label="易错判断">
+    <p><strong>想一想，这句话对吗？</strong></p>
+    <p>{claim}</p>
+    <div className="flex gap-3">
+      {[true,false].map(value=><button key={String(value)} type="button" aria-pressed={choice===value}
+        onClick={()=>select(value)}>{value?'正确':'错误'}</button>)}
+      {choice!==undefined && <button type="button" onClick={()=>select(undefined)}>再答一次</button>}
+    </div>
+    <p role="status">{choice!==undefined && <>
+      <strong>{choice===correct?'答对了。':correct?'这句话正确。':'这句话有误。'}</strong>{reason}
+    </>}</p>
+  </div>
 }
