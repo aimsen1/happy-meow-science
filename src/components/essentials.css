@@ -17,7 +17,13 @@
 .chapter-sheet .essentials-head h3 a { text-decoration:underline; text-underline-offset:.22rem; }
 .chapter-sheet .essentials-head button { flex:none; }
 .chapter-sheet .formula-inline { display:inline-block; overflow-y:hidden; }
+.quick-check { padding:.8rem 1rem; line-height:1.75; border-top:1px solid var(--border); overflow-wrap:anywhere; }
+.quick-check strong { color:var(--brand); }
+.quick-check .flex { flex-wrap:wrap; margin:.45rem 0; }
+.quick-check button[aria-pressed] { border:1px solid var(--border); padding:.4rem .9rem; border-radius:10px; text-decoration:none; }
+.quick-check button[aria-pressed=true] { background:var(--tint); border-color:currentColor; }
 @media print {
+  .quick-check { display:none; }
   body:has(.chapter-sheet) { background:white; color:black; }
   .app:has(.chapter-sheet)>:not(main), main>section:has(.chapter-sheet)>:not(.chapter-sheet), .chapter-sheet button { display:none !important; }
   .app:has(.chapter-sheet), .app:has(.chapter-sheet) main, main>section:has(.chapter-sheet) { display:block; padding:0; margin:0; width:100%; max-width:none; }
