@@ -169,3 +169,7 @@ for (const section of math9b[0].sections) section.animationIds.push('inverse-pro
 for (const section of math9a[2].sections) section.animationIds.push('rotation-lab')
 
 math8a[2].sections[2].animationIds.push('compass-geometry')
+
+math7b[0].sections[1].animationIds.push('parallel-angles')
+math7b[0].sections[2].animationIds.push('parallel-angles')
+math9b[0].sections[1].animationIds.push('gas-volume')

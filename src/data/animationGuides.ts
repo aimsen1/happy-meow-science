@@ -55,4 +55,7 @@ export const animationGuides: Record<keyof typeof animationTopics, Guide> = {
   'compass-geometry': {summary:'改变底边和两条半径，找出圆弧能围成三角形的条件。',aliases:['欧几里得','尺规作图']},
   'incline-timing': {summary:'回放小球运动，分清每秒走过的路程与累计路程。',aliases:['伽利略','平均速度']},
   'mass-ratios': {summary:'数一数分子中的原子，再把两份样品折算到相同的碳质量。',aliases:['道尔顿','倍比定律']},
+  'parallel-angles': {summary:'选同位角、内错角或同旁内角，转动两条直线，检验判定条件。',aliases:['徐光启','利玛窦']},
+  'light-delay': {summary:'改变两次观察的光程，比较信号的传播时间和到达时差。',aliases:['罗默','光速']},
+  'gas-volume': {summary:'在恒温模型中改变气体体积，比较压强，检验控制变量的作用。',aliases:['波义耳','反比例函数']},
 }

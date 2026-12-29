@@ -51,4 +51,7 @@ export const animationTopics = {
   'compass-geometry': '双圆作图与三角形三边',
   'incline-timing': '斜面小球分段计时',
   'mass-ratios': '碳的两种氧化物与质量比',
+  'parallel-angles': '平行线与三组角',
+  'light-delay': '木卫一信号与光行时',
+  'gas-volume': '密闭气体的体积与压强',
 } as const

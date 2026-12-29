@@ -3,6 +3,9 @@ import type { AnimationId } from '../components/animations/registry'
 
 // 多课共用的实验按教学目标选主课，其余课仍按教材顺序展示。
 export const focusLessons:Record<string,string>={
+  'gas-volume':'化学是一门以实验为基础的科学',
+  'light-delay':'光的直线传播',
+  'parallel-angles':'平行线及其判定',
   'mass-ratios':'化学式与化合价',
   'number-line':'有理数',
   'area-product':'乘法公式',

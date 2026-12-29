@@ -131,7 +131,7 @@ export const physicsHistory = {
       ],
       photo: ['1676 年《学者杂志》刊出的木卫食示意图', '上方小圆附近是木星与木卫一，下方大圆代表地球轨道。图形比例仅作示意。'],
       check: ['教学假设中光多走了 9000 万千米，按每秒 30 万千米算会晚多久？', '90000000÷300000＝300 秒，即 5 分钟。这是单程的路程差，不是从地球发出再返回的时间。'],
-      lesson: ['physics-8a', 4, 1], related: ['physics', 'galileo'],
+      lesson: ['physics-8a', 4, 1], animation:'light-delay', labCue:'让光多走 9000 万千米。检查额外等待时间，再交换两次光程，观察时间差方向。', related: ['physics', 'galileo'],
       source: ['美国光学学会 · 罗默与光速', 'https://www.optica-opn.org/home/articles/volume_20/issue_7/features/ole_r%C3%B8mer_and_the_speed_of_light/'],
     },
     {

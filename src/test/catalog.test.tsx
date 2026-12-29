@@ -159,7 +159,7 @@ describe('分册、章节与搜索', () => {
   it('只列出有实验报告的项目，能按探究问题定位并查看记录提示',()=>{
     open('/animations?report=1')
     const directory=within(screen.getByRole('region',{name:'查找互动实验'}))
-    expect(directory.getAllByRole('link')).toHaveLength(27)
+    expect(directory.getAllByRole('link')).toHaveLength(30)
     fireEvent.change(directory.getByRole('searchbox'),{target:{value:'前三秒末'}})
     fireEvent.click(directory.getByRole('link',{name:/斜面小球/}))
     fireEvent.click(screen.getByText('实验报告 · 先想想要记录什么'))
@@ -172,7 +172,7 @@ describe('分册、章节与搜索', () => {
   it('实验目录合并学科、关键词和科学史筛选，返回时恢复筛选', async () => {
     open('/animations')
     const directory = within(screen.getByRole('region', { name: '查找互动实验' }))
-    expect(directory.getAllByRole('link')).toHaveLength(52)
+    expect(directory.getAllByRole('link')).toHaveLength(55)
     fireEvent.click(directory.getByRole('button', { name: '物理' }))
     fireEvent.click(directory.getByRole('checkbox', { name: '有科学史导读' }))
     fireEvent.change(directory.getByRole('searchbox', { name: '搜索互动实验' }), { target: { value: '托里拆利' } })
@@ -186,7 +186,7 @@ describe('分册、章节与搜索', () => {
     fireEvent.click(screen.getByRole('button', { name: '数学' }))
     expect(screen.getByText('当前条件下没有匹配的实验。')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
-    expect(within(screen.getByRole('region', { name: '查找互动实验' })).getAllByRole('link')).toHaveLength(52)
+    expect(within(screen.getByRole('region', { name: '查找互动实验' })).getAllByRole('link')).toHaveLength(55)
   })
 
   it('从实验台直达历史证据，故事可以打开同一个实验', () => {

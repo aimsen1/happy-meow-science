@@ -79,3 +79,6 @@ for (const section of chemistry9a[4].sections) section.animationIds.push('balanc
 chemistry9a[2].sections[0].animationIds.push('mass-ratios')
 chemistry9a[3].sections[3].animationIds.push('mass-ratios')
 chemistry9a[5].sections[2].animationIds.push('mass-ratios')
+
+chemistry9a[0].sections[1].animationIds.push('gas-volume')
+chemistry9a[2].sections[0].animationIds.push('gas-volume')

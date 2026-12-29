@@ -89,7 +89,7 @@ export const mathHistory = {
       ],
       photo:['上海光启公园所见徐光启《几何原本》序文题字','2006 年拍摄的展示，不能由照片判定初刻本的版式。'],
       check:['原命题正确，逆命题就一定正确吗？','未必。正方形都是矩形，但长宽不同的矩形给出了逆命题的反例。'],
-      lesson:['math-7b',5,3],
+      lesson:['math-7b',5,3], animation:'parallel-angles', labCue:'固定上方直线，先用同位角相等找到平行位置，再查看同旁内角之和。',
       source:['圣安德鲁斯大学数学史档案 · 徐光启与几何翻译','https://mathshistory.st-andrews.ac.uk/Biographies/Xu_Guangqi/'],
     },
     {
