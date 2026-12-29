@@ -1,3 +1,4 @@
+import { practicePicks } from '../components/PracticePicks'
 import { expect,it } from 'vitest'
 import { MemoryRouter,Routes,Route } from 'react-router-dom'
 import { render,screen,fireEvent } from '@testing-library/react'
@@ -21,6 +22,8 @@ it('跳步和错误断言有不同提示，数据合并兼容旧版',()=>{
   expect(readStudy().reasoned).toBeUndefined()
   for(const step of item.steps)fireEvent.click(screen.getByText(step))
   expect(screen.getByText('推理完成')).toBeVisible()
+  fireEvent.click(screen.getByText('对照推理'))
+  expect(screen.getByText(item.extension[1])).toBeVisible()
   const backup=exportStudy()
   fireEvent.click(screen.getByText('打乱重做'))
   expect(screen.queryByText('推理完成')).toBeNull()
@@ -31,4 +34,14 @@ it('跳步和错误断言有不同提示，数据合并兼容旧版',()=>{
   expect(()=>importStudy(backup.replace(reasoningKey(item),'unknown'))).toThrow('推理进度')
   expect(readStudy().completed).toEqual([])
   localStorage.clear()
+})
+
+it('首页优先补齐已开始的读图题，并分学科跳过已完成的推理题',()=>{
+  const study=readStudy()
+  const ids=['spring/predict','spring/transfer','echo/measure']
+  const picks=practicePicks({...study,graphSteps:ids,reasoned:['math-1.2']})
+  expect(picks[0].href).toBe('/graphs/spring?step=measure')
+  expect(picks[1].href).toBe('/reasoning/math/3.4')
+  expect(picks[2].href).toBe('/reasoning/physics/1.4')
+  expect(practicePicks({...study,reasoned:reasoning.map(reasoningKey)})[1].href).toBe('/reasoning/math')
 })

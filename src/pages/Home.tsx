@@ -1,3 +1,4 @@
+import { PracticePicks } from '../components/PracticePicks'
 import { Link } from 'react-router-dom'
 import { BookMarked, BookOpen, Compass, FileText, FlaskConical, Layers3 } from 'lucide-react'
 import { subjects } from '../data/subjects'
@@ -47,6 +48,7 @@ export function Home() {
         <Link to={pending ? "/mistakes?status=pending" : "/mistakes"}><span className="quick-icon amber"><BookMarked/></span><div><h3>我的错题本</h3><p>{pending} 道待复习错题</p></div></Link>
       </div>
     </section>
+    <PracticePicks study={study}/>
     <ExperimentPreviews/>
     <section className="featured-chapters"><h2>精选章节</h2><div className="subject-grid">{featuredChapters.map(ref=>{
       const book=books.find(b=>b.id===ref.bookId)!

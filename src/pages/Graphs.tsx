@@ -1,5 +1,5 @@
 import { GraphScene } from '../components/GraphScene'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { graphs, graphPath, rounded, ticks, type GraphCase } from '../data/graphs'
 import { catalog } from '../lib/catalog'
@@ -53,7 +53,7 @@ function Measure({g,onSuccess}:{g:GraphCase;onSuccess:()=>void}){
   const [a,setA]=useState(g.start),[b,setB]=useState(5)
   const diff=rounded(g.value(b)-g.value(a))
   return <section className="pair-box">
-    <h2>2 · 移动两点，比较变化</h2>
+    <h2 id="graph-measure" tabIndex={-1}>2 · 移动两点，比较变化</h2>
     <p>先读任务，拖动滑块或按方向键。A 始终在 B 左侧。数据来自教学模型，示意图跟随 B 点变化。</p>
     <div className="pair-grid">
       <div><Chart g={g} a={a} b={b}/><GraphScene g={g} x={b}/></div>
@@ -89,6 +89,14 @@ function Lesson({g}:{g:GraphCase}){
   const [raw,edit]=useState('')
   const [answer,submit]=useState<number>()
   const [prompt,unit,result,hint,reason,trap,diagnosis]=g.transfer
+  const [params]=useSearchParams()
+  const step=params.get('step')
+  useEffect(()=>{
+    if(step==='measure'||step==='transfer'){
+      const id=requestAnimationFrame(()=>document.getElementById('graph-'+step)?.focus())
+      return ()=>cancelAnimationFrame(id)
+    }
+  },[step])
   const prior=useStudy().graphSteps??[]
   const passed=(step:string)=>prior.includes(g.id+'/'+step)
   function pass(step:string){
@@ -100,6 +108,10 @@ function Lesson({g}:{g:GraphCase}){
     <Link to="/graphs" className="text-link">← 数学与物理读图探究</Link>
     <small>{g.kind} · 本题已通过 {Number(passed('predict'))+Number(passed('transfer'))+Number(passed('measure'))} / 3</small>
     <h1>{g.title}</h1>
+    <div className="pair-progress" aria-label="本题通过记录">
+      {[['predict','预测'],['measure','找点'],['transfer','变式']].map(([id,label])=>
+        <span key={id}>{label} · {passed(id)?'已通过':'待完成'}</span>)}
+    </div>
     <section className="pair-box">
       <h2>1 · 先预测</h2><p>{g.setup}</p>
       <b>{g.question}</b>
@@ -113,7 +125,7 @@ function Lesson({g}:{g:GraphCase}){
     </section>
     <Measure g={g} onSuccess={()=>pass('measure')}/>
     <section className="pair-box">
-      <h2>3 · 改变条件再算一次</h2><p>{prompt}</p>
+      <h2 id="graph-transfer" tabIndex={-1}>3 · 改变条件再算一次</h2><p>{prompt}</p>
       <details><summary>给我提示</summary>{hint}</details>
       <form onSubmit={e=>{
         e.preventDefault()
