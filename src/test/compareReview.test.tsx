@@ -48,3 +48,17 @@ it('连读本章后直达同章自测，切换章节更新课时',()=>{
   expect(screen.getByRole('combobox')).toHaveValue('2')
   expect(screen.getByText('查看参考讲解')).toBeVisible()
 })
+
+it('练习单关联各课例题和本章判断，换章后收起解答',()=>{
+  render(<MemoryRouter initialEntries={['/compare?mode=read&subject=physics&chapter=1']}><CompareReview/></MemoryRouter>)
+  fireEvent.click(screen.getByText('本章例题练习单'))
+  expect(screen.getAllByText('核对例题解答')).toHaveLength(4)
+  expect(screen.getByText('核对判断依据')).toBeVisible()
+  const detail=screen.getAllByText('核对例题解答')[0].closest('details')!
+  detail.open=true
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:'2'}})
+  expect(screen.getAllByText('核对例题解答')[0].closest('details')).not.toHaveAttribute('open')
+  fireEvent.click(screen.getByText('回看本章必记'))
+  expect(screen.getByRole('combobox')).toHaveValue('2')
+  expect(screen.getByText('2.1 声音的产生与传播')).toBeVisible()
+})

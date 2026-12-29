@@ -40,3 +40,16 @@
   .chapter-sheet .essentials dl>div { grid-template-columns:7em minmax(0,1fr); padding:3pt 6pt; gap:6pt; line-height:1.55; }
   .chapter-sheet .essentials .formula-inline { overflow:visible; }
 }
+
+.practice-task { margin:1rem 0; background:var(--surface); padding:1rem; border-radius:1rem; border:1px solid var(--border); line-height:1.8; overflow-wrap:anywhere; }
+.practice-task h3 { font-weight:750; color:var(--brand); margin-bottom:.3em; }
+.practice-task a { text-decoration:underline; text-underline-offset:.2em; }
+.practice-task details { background:var(--tint); padding:.5em .8em; margin-top:.55em; border-radius:.75em; }
+.practice-task summary { cursor:pointer; font-weight:650; color:var(--brand); }
+.practice-task .formula-inline { display:inline-block; max-width:100%; overflow:auto; vertical-align:middle; }
+@media print {
+  .practice-task { border:0; margin:0; padding:8pt 0 14mm; border-radius:0; border-bottom:1px dotted #888; line-height:1.5; break-inside:avoid; }
+  .practice-task details { display:none !important; }
+  .practice-task a { text-decoration:none; }
+  .practice-intro { font-size:9pt; }
+}
