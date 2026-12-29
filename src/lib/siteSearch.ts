@@ -1,3 +1,4 @@
+import { graphs, graphPath } from '../data/graphs'
 import { workshops } from '../data/workshops'
 import { puzzles } from '../data/math/puzzles'
 import { challenges } from '../data/physics/challenges'
@@ -33,6 +34,8 @@ interface SearchEntry extends SearchHit {
 
 const subjectName = (id: SubjectId) => subjects.find(subject => subject.id === id)!.name
 const entries: SearchEntry[] = [
+  {title:'数学与物理读图探究',label:'跨学科',path:'/graphs',terms:['函数图像','读图题','物理图像']},
+  ...graphs.map(g=>({title:g.title,label:'数学与物理 · '+g.kind,path:graphPath(g.id),terms:[g.question,g.x,g.y,g.kind,g.setup,'读图探究']})),
   ...subjects.map(s=>({title:s.name+'本节必记',label:'按章连读',path:'/compare?subject='+s.id+'&mode=read',terms:[s.name,'知识点速记','整章必记','打印复习','背诵']})),
   {title:'实验报告',label:'动画实验室',path:'/animations?report=1',terms:['写实验报告','实验数据对照','下载报告','控制变量']},
   ...subjects.map(s=>({title:s.name+'易混概念复习',label:'按章自测',path:'/compare?subject='+s.id,terms:[s.name,'概念辨析','章节复习','自测卡']})),

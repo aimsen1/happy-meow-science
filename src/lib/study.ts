@@ -1,3 +1,4 @@
+import { graphs } from '../data/graphs'
 import { catalog } from './catalog'
 import { emptyHistoryProgress, mergeHistoryProgress, readHistoryProgress, type HistoryProgress } from './historyProgress'
 
@@ -7,11 +8,13 @@ export interface Study {
   mistakeIds: string[]
   favoriteIds: string[]
   masteredIds: string[]
+  graphSteps?: string[]
   history?: HistoryProgress
 }
 export type ExerciseList = 'mistakeIds' | 'favoriteIds' | 'masteredIds'
 export const studyChanged = 'happy-meow:study-changed'
 const key = 'happy-meow.study.v1'
+const graphKeys = new Set(graphs.flatMap(g=>[g.id+'/predict',g.id+'/transfer']))
 const validPaths = new Set(catalog.map(row => row.path))
 const exerciseIds = new Set(catalog.flatMap(row => row.section.exercises.map(q => q.id)))
 const empty: Study = { recent: '', completed: [], mistakeIds: [], favoriteIds: [], masteredIds: [] }
@@ -34,6 +37,7 @@ export function readStudy(): Study {
       mistakeIds: knownIds(data?.mistakeIds, exerciseIds),
       favoriteIds: knownIds(data?.favoriteIds, exerciseIds),
       masteredIds: knownIds(data?.masteredIds, exerciseIds),
+      ...(data?.graphSteps ? {graphSteps:knownIds(data.graphSteps,graphKeys)} : {}),
       ...(history ? { history } : {}),
     }
   } catch { return empty }
@@ -83,6 +87,10 @@ export function importStudy(text: string) {
   const file = JSON.parse(text)
   if (file?.format !== 'happy-meow-study' || file.version !== 1 || !file.study) throw new Error('请选择快乐喵导出的第 1 版学习记录。')
   const incoming = file.study
+  if (Object.hasOwn(incoming,'graphSteps') && (!Array.isArray(incoming.graphSteps) ||
+      !incoming.graphSteps.every((id:unknown)=>typeof id==='string'&&graphKeys.has(id)))) {
+    throw new Error('读图探究进度格式无效。')
+  }
   const history = readHistoryProgress(incoming.history)
   if (Object.hasOwn(incoming, 'history') && !history) throw new Error('备份中的科学史进度格式无效。')
   if (incoming.recent !== '' && !validPaths.has(incoming.recent)) throw new Error('最近学习的小节无效。')
@@ -96,6 +104,7 @@ export function importStudy(text: string) {
   return updateStudy(current => {
     const merged = { ...current, recent: current.recent || incoming.recent }
     for (const list of lists) merged[list] = [...new Set<string>([...current[list], ...incoming[list]])]
+    if (incoming.graphSteps) merged.graphSteps = [...new Set<string>([...(current.graphSteps??[]),...incoming.graphSteps])]
     if (history) merged.history = mergeHistoryProgress(current.history ?? emptyHistoryProgress, history)
     return merged
   })
