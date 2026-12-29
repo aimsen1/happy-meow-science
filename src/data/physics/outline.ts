@@ -129,3 +129,6 @@ for (const chapter of [...physics8a,...physics8b,...physics9]) {
 physics9[7].sections[4].animationIds.push('induction-lab')
 
 physics8a[0].sections[3].animationIds.push('incline-timing')
+
+physics8a[3].sections[0].animationIds.push('light-delay')
+physics8a[0].sections[2].animationIds.push('light-delay')

@@ -46,7 +46,7 @@ export const chemistryHistory = {
       ],
       photo: ['波义耳气泵的历史版画', '玻璃罩和抽气机构让人能够改变并观察容器内部的条件。'],
       check: ['加热后出现黑色物质，可以直接说原物质中含有这团黑色物质吗？', '需要进一步证据。黑色物质有可能在加热过程中生成。'],
-      lesson: ['chemistry-9a', 1, 2],
+      lesson: ['chemistry-9a', 1, 2], animation:'gas-volume', labCue:'保持气体总量和温度不变，比较两组读数。再改变气体量，检查原来的结论需要哪些条件。',
       source: ['科学史研究所 · 罗伯特·波义耳', 'https://www.sciencehistory.org/education/scientific-biographies/robert-boyle/'],
     },
     {

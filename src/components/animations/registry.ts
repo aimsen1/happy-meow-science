@@ -63,5 +63,8 @@ export const registry = {
   'compass-geometry': {subject:'math',Component:lazy(()=>import('./CompassGeometry'))},
   'incline-timing': {subject:'physics',Component:lazy(()=>import('./InclineTiming'))},
   'mass-ratios': {subject:'chemistry',Component:lazy(()=>import('./MassRatios'))},
+  'parallel-angles': {subject:'math',Component:lazy(()=>import('./ParallelAngles'))},
+  'light-delay': {subject:'physics',Component:lazy(()=>import('./LightDelay'))},
+  'gas-volume': {subject:'chemistry',Component:lazy(()=>import('./GasVolume'))},
 } satisfies Record<AnimationId,Entry>
 export function isAnimation(id:string):id is AnimationId {return Object.hasOwn(registry,id)}

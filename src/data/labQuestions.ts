@@ -29,6 +29,9 @@ export const labQuestions = {
   'compass-geometry': [3,'固定 AB 为 6，两条半径同时从 4 改到 6。哪一步让等腰三角形成为等边三角形？'],
   'incline-timing': [2,'固定计时段，只改变初速度。前三秒末的累计路程之比还会是 1∶4∶9 吗？'],
   'mass-ratios': [2,'固定二氧化碳的分子数，把一氧化碳分子数加倍。折算前后的氧质量比分别怎样变？'],
+  'parallel-angles': [3,'固定两条直线的方向，只切换标角方式。平行时哪些角相等，哪些角互补？'],
+  'light-delay': [2,'保持基准距离不变，让第二次的路程先增加、再缩短。为什么光程差会改变观测到的时刻？'],
+  'gas-volume': [2,'保持气体份数和温度不变，体积减半时压强怎样变化？换一份气体量后，压强与体积的乘积还相同吗？'],
 } as const satisfies Partial<Record<AnimationId,readonly [number,string]>>
 
 export type NoteId = keyof typeof labQuestions
