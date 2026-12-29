@@ -4,6 +4,10 @@
 
 [学习首页](https://aimsen1.github.io/happy-meow-science/) · [物理](https://aimsen1.github.io/happy-meow-science/#/subject/physics) · [化学](https://aimsen1.github.io/happy-meow-science/#/subject/chemistry) · [互动实验室](https://aimsen1.github.io/happy-meow-science/#/animations) · [错题本](https://aimsen1.github.io/happy-meow-science/#/mistakes)
 
+## 数学与物理读图探究
+
+在数学或物理首页打开「数学与物理读图探究」，也可以从课时笔记、全站搜索或 `#/graphs` 进入。12 组教学模型分别提供一次预测和一次改变条件后的计算，支持移动两点、对照差值、查看数据表和回到关联课时。24 项通过记录存入学习备份的可选字段 `graphSteps`，旧版备份仍可合并。读数来自模型，滑块位置和临时输入不保存。内容见 `src/data/graphs.ts`。
+
 ## 本节必记
 
 打开任一课时的核心知识点，最先显示本节的概念、条件和短例。读完可选择「遮住内容背一遍」，按关键词逐条揭开，也可以一次显示全部。背诵状态不写入学习记录。三科共 216 节，按学科和教材小节编号维护在 src/data 下的 mathEssentials.ts、physicsEssentials.ts、chemistryEssentials.ts。末行放一个可独立阅读的例子。公式用 KaTeX，化学式用 mhchem。

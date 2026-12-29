@@ -1,0 +1,15 @@
+.paired { max-width:960px; margin:auto; overflow-wrap:anywhere }
+.pair-box { margin:1.2rem 0; padding:clamp(.7rem,2vw,1.5rem); border:1px solid var(--border); background:var(--surface); border-radius:1rem }
+.paired p { margin:.7rem 0 }
+.pair-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:1rem; align-items:center }
+.pair-chart { display:block; width:100%; max-width:530px; background:#f6fcfc; border-radius:14px; font:15px system-ui,sans-serif; fill:#213c4c }
+.pair-control { display:block; font-variant-numeric:tabular-nums }
+.pair-control input { display:block; width:100%; height:44px; accent-color:var(--brand) }
+.pair-delta { background:var(--tint); padding:.7rem; border-radius:12px; margin:.4rem 0 }
+.pair-box summary { cursor:pointer; font-weight:650; padding:.65rem 0; color:var(--brand) }
+.pair-box table { width:100%; text-align:center; border-collapse:collapse }
+.pair-box :is(th,td) { border:1px solid var(--border); padding:.35rem }
+.pair-box form { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin:.6rem 0 }
+.pair-box form input { color:var(--ink); background:var(--bg); border:1px solid var(--border); font-size:1rem; border-radius:10px; padding:.6rem; width:8rem }
+.paired button { min-height:44px; white-space:normal; text-align:left }
+@media(max-width:720px){ .pair-grid { grid-template-columns:minmax(0,1fr) } .pair-chart { margin:auto } }

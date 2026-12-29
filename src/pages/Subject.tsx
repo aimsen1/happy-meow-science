@@ -59,6 +59,7 @@ export function Subject() {
         <Link className="btn-outline" to={'/paths?subject='+subject.id}>概念学习路径</Link>
         <Link className="btn-outline" to={'/compare?subject='+subject.id+'&mode=read'}>按章读必记</Link>
         <Link className="btn-outline" to={'/compare?subject='+subject.id}>易混概念复习</Link>
+        {subject.id!=='chemistry'&&<Link className="btn-outline" to="/graphs"><LineChart size={16}/>数学与物理读图探究</Link>}
         {historySubject && historyPosition && <Link className="btn-outline" to={historyEventPath(historySubject, historyPosition.storyId, historyPosition.trailId)}>
           <BookOpen size={16} aria-hidden="true"/>继续读{subject.name}{subject.id==='math'?'史':'科学史'}
         </Link>}

@@ -1,3 +1,5 @@
+import { graphs,graphPath,ticks,rounded } from '../data/graphs'
+import { catalog } from '../lib/catalog'
 import {expect,it,describe} from 'vitest'
 import { conceptPaths,matchingPaths } from '../lib/conceptPaths'
 import { activities } from '../data/pathActivities'
@@ -29,5 +31,31 @@ describe('概念学习路径',()=>{
     expect(matchingPaths('math','7','斜率 图像').map(p=>p.id)).toEqual(['coordinates'])
     expect(matchingPaths('physics','7','')).toEqual([])
     expect(matchingPaths('chemistry','9','拉瓦锡').map(p=>p.id)).toEqual(['mass'])
+  })
+})
+
+describe('数学与物理读图探究',()=>{
+  it('每个情境有三条课时链接、三条选项解析和独立变式',()=>{
+    expect(new Set(graphs.map(g=>g.id)).size).toBe(graphs.length)
+    for(const g of graphs){
+      expect(searchSite(g.title)[0].path).toBe(graphPath(g.id))
+      expect(catalog.filter(r=>r.book.subject==='math'&&[g.math,g.extra].includes(r.number))).toHaveLength(2)
+      expect(catalog.filter(r=>r.book.subject==='physics'&&r.number===g.physics)).toHaveLength(1)
+      expect(new Set(g.choices).size).toBe(3)
+      expect(new Set(g.feedback).size).toBe(3)
+      expect(g.feedback[g.correct]).toBeTruthy()
+      expect(g.transfer[2]).not.toBe(g.transfer[5])
+      expect(ticks(g).every(x=>Number.isFinite(g.value(x))&&g.calc(x).length>0)).toBe(true)
+    }
+  })
+  it('核对分段边界、反比例不变量和各图的代表读数',()=>{
+    const values=Object.fromEntries(graphs.map(g=>[g.id,g.value]))
+    expect([0,2,3,4,6].map(values.walk)).toEqual([0,8,8,8,12])
+    expect([0,2,6].map(values.melt)).toEqual([-8,0,0])
+    expect([0,3,4,6].map(values.float)).toEqual([0,3,4,4])
+    for(const [id,k] of Object.entries({work:60,lever:24,ohm:3})){
+      for(let x=1;x<=6;x++)expect(values[id](x)*x).toBeCloseTo(k)
+    }
+    expect(['spring','echo','mass','depth','heat','power'].map(id=>rounded(values[id](4)))).toEqual([18,680,15.2,40,8.4,4])
   })
 })

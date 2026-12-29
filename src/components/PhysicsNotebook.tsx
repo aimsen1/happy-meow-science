@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { graphs, graphPath } from '../data/graphs'
 import { Link } from 'react-router-dom'
 import { catalog, normalizeSearch } from '../lib/catalog'
 import { physicsNotes } from '../data/physics/notebook'
@@ -45,6 +46,7 @@ export function PhysicsNotebook({number,ids}:{number:string;ids:string[]}) {
     <small>物理逐点读　/　{number}</small>
     <h3>{note.question}</h3>
     <details className="phys-solve"><summary>想好了吗？看推理过程</summary>{note.answer}</details>
+    {graphs.filter(g=>g.physics===number).map(g=><div key={g.id}><Link className="text-link" to={graphPath(g.id)}>读图探究 · {g.title}</Link></div>)}
     <dl>{note.points.map(([name,text])=><div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     <div className="phys-links">
       {ids.filter(isAnimation).map(id=><Link key={id} className="text-link" to={'/animations/'+id}>动手验证 · {animationTopics[id]}</Link>)}
