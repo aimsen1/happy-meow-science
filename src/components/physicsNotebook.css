@@ -16,3 +16,8 @@
 .phys-row { display:block; padding:.6rem 0; color:var(--brand); border-bottom:1px solid var(--border); text-decoration:none; }
 .phys-row:hover b { text-decoration:underline; }
 @media(max-width:570px){ .phys-notes dl div { display:block; } }
+
+.after-experiment { margin-top:1.2rem; background:var(--tint); padding:1rem; border-radius:14px; line-height:1.7; overflow-wrap:anywhere; text-align:left }
+.after-experiment h3 { font-size:1.05rem; font-weight:700; margin:0 0 .4rem }
+.after-experiment summary { color:var(--brand); padding:.6rem 0; cursor:pointer; font-weight:650 }
+.physics-task .retry-prediction { margin-right:1rem; min-height:44px }
