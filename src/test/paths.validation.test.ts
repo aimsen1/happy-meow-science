@@ -1,3 +1,4 @@
+import { reasoning,reasoningKey,reasoningPath } from '../data/reasoning'
 import { graphs,graphPath,ticks,rounded } from '../data/graphs'
 import { catalog } from '../lib/catalog'
 import {expect,it,describe} from 'vitest'
@@ -62,4 +63,16 @@ describe('数学与物理读图探究',()=>{
     }
     expect(['spring','echo','mass','depth','heat','power'].map(id=>rounded(values[id](4)))).toEqual([18,680,15.2,40,8.4,4])
   })
+})
+
+it('推理题可直达课时，每个步骤有独立提示且干扰项不重复',()=>{
+  expect(new Set(reasoning.map(reasoningKey)).size).toBe(reasoning.length)
+  for(const subject of ['math','physics']) expect(reasoning.filter(r=>r.subject===subject)).toHaveLength(12)
+  for(const item of reasoning){
+    expect(catalog.filter(r=>r.book.subject===item.subject&&r.number===item.number)).toHaveLength(1)
+    expect(searchSite(item.title).some(h=>h.path===reasoningPath(item))).toBe(true)
+    expect(new Set([...item.steps,item.distractor]).size).toBe(4)
+    expect(new Set(item.hints).size).toBe(3)
+    for(const value of [...item.hints,...item.steps,item.correction,item.takeaway])expect(value.trim()).toBeTruthy()
+  }
 })

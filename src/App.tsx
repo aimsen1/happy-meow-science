@@ -20,6 +20,7 @@ import { PeriodicTable } from './pages/PeriodicTable'
 import { ExamLibrary } from './pages/ExamLibrary'
 
 const CompareReview=lazy(()=>import('./pages/CompareReview'))
+const ReasoningPage=lazy(()=>import('./pages/ReasoningPage'))
 const Graphs=lazy(()=>import('./pages/Graphs'))
 const Projects=lazy(()=>import('./pages/Projects'))
 
@@ -29,6 +30,7 @@ export function App() {
     <Route path="subject/:subjectId/book/:bookId" element={<Subject/>}/>
     <Route path="subject/:subjectId/book/:bookId/chapter/:chapterId" element={<ChapterPage/>}/>
     <Route path="subject/chemistry/explore/:moduleId" element={<ChemistryExplorePage/>}/>
+    <Route path="reasoning/:subject/:number?" element={<Suspense fallback={<p>正在准备推理题…</p>}><ReasoningPage/></Suspense>}/>
     <Route path="graphs/:id?" element={<Suspense fallback={<p>正在准备图表…</p>}><Graphs/></Suspense>}/>
     <Route path="paths" element={<PathPage/>}/>
     <Route path="subject/chemistry/videos" element={<ChemistryVideos/>}/>

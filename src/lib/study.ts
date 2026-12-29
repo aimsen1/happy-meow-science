@@ -1,3 +1,4 @@
+import { reasoning, reasoningKey } from '../data/reasoning'
 import { graphs } from '../data/graphs'
 import { catalog } from './catalog'
 import { emptyHistoryProgress, mergeHistoryProgress, readHistoryProgress, type HistoryProgress } from './historyProgress'
@@ -8,12 +9,14 @@ export interface Study {
   mistakeIds: string[]
   favoriteIds: string[]
   masteredIds: string[]
+  reasoned?: string[]
   graphSteps?: string[]
   history?: HistoryProgress
 }
 export type ExerciseList = 'mistakeIds' | 'favoriteIds' | 'masteredIds'
 export const studyChanged = 'happy-meow:study-changed'
 const key = 'happy-meow.study.v1'
+const reasoningKeys = new Set(reasoning.map(reasoningKey))
 const graphKeys = new Set(graphs.flatMap(g=>[g.id+'/predict',g.id+'/transfer',g.id+'/measure']))
 const validPaths = new Set(catalog.map(row => row.path))
 const exerciseIds = new Set(catalog.flatMap(row => row.section.exercises.map(q => q.id)))
@@ -37,6 +40,7 @@ export function readStudy(): Study {
       mistakeIds: knownIds(data?.mistakeIds, exerciseIds),
       favoriteIds: knownIds(data?.favoriteIds, exerciseIds),
       masteredIds: knownIds(data?.masteredIds, exerciseIds),
+      ...(data?.reasoned ? {reasoned:knownIds(data.reasoned,reasoningKeys)} : {}),
       ...(data?.graphSteps ? {graphSteps:knownIds(data.graphSteps,graphKeys)} : {}),
       ...(history ? { history } : {}),
     }
@@ -87,6 +91,10 @@ export function importStudy(text: string) {
   const file = JSON.parse(text)
   if (file?.format !== 'happy-meow-study' || file.version !== 1 || !file.study) throw new Error('请选择快乐喵导出的第 1 版学习记录。')
   const incoming = file.study
+  if (Object.hasOwn(incoming,'reasoned') && (!Array.isArray(incoming.reasoned) ||
+      !incoming.reasoned.every((id:unknown)=>typeof id==='string'&&reasoningKeys.has(id)))) {
+    throw new Error('推理进度格式无效。')
+  }
   if (Object.hasOwn(incoming,'graphSteps') && (!Array.isArray(incoming.graphSteps) ||
       !incoming.graphSteps.every((id:unknown)=>typeof id==='string'&&graphKeys.has(id)))) {
     throw new Error('读图探究进度格式无效。')
@@ -104,6 +112,7 @@ export function importStudy(text: string) {
   return updateStudy(current => {
     const merged = { ...current, recent: current.recent || incoming.recent }
     for (const list of lists) merged[list] = [...new Set<string>([...current[list], ...incoming[list]])]
+    if (incoming.reasoned) merged.reasoned = [...new Set<string>([...(current.reasoned??[]),...incoming.reasoned])]
     if (incoming.graphSteps) merged.graphSteps = [...new Set<string>([...(current.graphSteps??[]),...incoming.graphSteps])]
     if (history) merged.history = mergeHistoryProgress(current.history ?? emptyHistoryProgress, history)
     return merged

@@ -1,3 +1,4 @@
+import { reasoning, reasoningPath } from '../data/reasoning'
 import { graphs, graphPath } from '../data/graphs'
 import { workshops } from '../data/workshops'
 import { puzzles } from '../data/math/puzzles'
@@ -34,6 +35,9 @@ interface SearchEntry extends SearchHit {
 
 const subjectName = (id: SubjectId) => subjects.find(subject => subject.id === id)!.name
 const entries: SearchEntry[] = [
+  {title:'数学证明与推理',label:'数学',path:'/reasoning/math',terms:['推理练习','数学证明题']},
+  {title:'物理实验与推理',label:'物理',path:'/reasoning/physics',terms:['推理练习','物理实验题']},
+  ...reasoning.map(r=>({title:r.title,label:subjectName(r.subject)+' · 逐步推理',path:reasoningPath(r),terms:[r.question,'推理练习',r.number]})),
   {title:'数学与物理读图探究',label:'跨学科',path:'/graphs',terms:['函数图像','读图题','物理图像']},
   ...graphs.map(g=>({title:g.title,label:'数学与物理 · '+g.kind,path:graphPath(g.id),terms:[g.question,g.x,g.y,g.kind,g.setup,'读图探究']})),
   ...subjects.map(s=>({title:s.name+'本节必记',label:'按章连读',path:'/compare?subject='+s.id+'&mode=read',terms:[s.name,'知识点速记','整章必记','打印复习','背诵']})),

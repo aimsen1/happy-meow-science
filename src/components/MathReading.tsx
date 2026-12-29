@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { reasoning, reasoningPath } from '../data/reasoning'
 import { graphs, graphPath } from '../data/graphs'
 import { Link } from 'react-router-dom'
 import { mathNotes } from '../data/math/notes'
@@ -50,6 +51,9 @@ export function MathReading({number,ids}:{number:string;ids:string[]}){
     <h3>{note.question}</h3>
     <details className="phys-solve"><summary>给我一点提示</summary>{note.hint}</details>
     <details className="phys-solve"><summary>核对推理过程</summary>{note.answer}</details>
+    {reasoning.filter(r=>r.subject==='math'&&r.number===number).map(r=><div key={r.number}>
+      <Link className="text-link" to={reasoningPath(r)}>逐步推理 · {r.title}</Link>
+    </div>)}
     {graphs.filter(g=>[g.math,g.extra].includes(number)).map(g=><div key={g.id}><Link className="text-link" to={graphPath(g.id)}>读图探究 · {g.title}</Link></div>)}
     <dl>{note.points.map(([name,text])=><div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     {ids.some(isAnimation)&&<div className="phys-links">{ids.filter(isAnimation).map(id=>
