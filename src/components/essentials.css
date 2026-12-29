@@ -1,0 +1,15 @@
+.essentials { margin:.9rem 0 1.2rem; background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+.essentials-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.65rem 1rem; background:var(--tint); }
+.essentials-head h3 { font-size:1.08rem; font-weight:800; color:var(--brand); }
+.essentials button { color:var(--brand); font-size:.9rem; font-weight:650; text-decoration:underline; text-underline-offset:.22rem; padding:.3rem .2rem; }
+.essentials dl>div { display:grid; grid-template-columns:7em minmax(0,1fr); gap:.8rem; padding:.74rem 1rem; line-height:1.8; }
+.essentials dl>div+div { border-top:1px solid var(--border); }
+.essentials dt { font-weight:750; color:var(--brand); }
+.essentials dd { overflow-wrap:anywhere; min-width:0; }
+.essentials dd button { display:block; }
+.essentials-example { background:var(--bg); }
+.essentials .formula-inline { max-width:100%; overflow-x:auto; vertical-align:middle; }
+@media(max-width:620px){
+  .essentials dl>div { grid-template-columns:minmax(0,1fr); gap:.12rem; padding:.58rem .85rem; }
+  .essentials-head { padding:.55rem .85rem; flex-wrap:wrap; }
+}
