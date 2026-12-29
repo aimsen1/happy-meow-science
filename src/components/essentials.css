@@ -22,7 +22,11 @@
 .quick-check .flex { flex-wrap:wrap; margin:.45rem 0; }
 .quick-check button[aria-pressed] { border:1px solid var(--border); padding:.4rem .9rem; border-radius:10px; text-decoration:none; }
 .quick-check button[aria-pressed=true] { background:var(--tint); border-color:currentColor; }
+.example-prompt { margin-bottom:.25rem; font-weight:650; }
 @media print {
+  .example-prompt { display:none; }
+  .essentials-example:has(.example-prompt) dt { font-size:0; }
+  .essentials-example:has(.example-prompt) dt::before { content:'例'; font-size:10pt; }
   .quick-check { display:none; }
   body:has(.chapter-sheet) { background:white; color:black; }
   .app:has(.chapter-sheet)>:not(main), main>section:has(.chapter-sheet)>:not(.chapter-sheet), .chapter-sheet button { display:none !important; }

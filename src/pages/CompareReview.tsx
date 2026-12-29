@@ -50,7 +50,7 @@ export default function CompareReview(){
       <article className="chapter-sheet" key={selected.path}>
         <small>快乐喵 · {subject.name} · {selected.book.title}</small>
         <h2 className="text-xl font-bold">第 {selected.chapter.number} {subject.id==='chemistry'?'单元':'章'}　{selected.chapter.title}</h2>
-        {selected.lessons.map(row=>row.essentials && <EssentialsPanel key={row.path} title={row.number+' '+row.section.title} check={row.check} items={row.essentials} path={row.path}/>)}
+        {selected.lessons.map(row=>row.essentials && <EssentialsPanel key={row.path} title={row.number+' '+row.section.title} check={row.check} prompt={row.prompt} items={row.essentials} path={row.path}/>)}
       </article>
       <div className="volume-actions">
         <Link className="btn-outline" to={selected.path}>读完了，练一轮</Link>
