@@ -4,6 +4,10 @@
 
 [学习首页](https://aimsen1.github.io/happy-meow-science/) · [物理](https://aimsen1.github.io/happy-meow-science/#/subject/physics) · [化学](https://aimsen1.github.io/happy-meow-science/#/subject/chemistry) · [互动实验室](https://aimsen1.github.io/happy-meow-science/#/animations) · [错题本](https://aimsen1.github.io/happy-meow-science/#/mistakes)
 
+## 本节必记
+
+打开任一课时的核心知识点，最先显示本节的概念、条件和短例。读完可选择「遮住内容背一遍」，按关键词逐条揭开，也可以一次显示全部。背诵状态不写入学习记录。三科共 216 节，按学科和教材小节编号维护在 src/data 下的 mathEssentials.ts、physicsEssentials.ts、chemistryEssentials.ts。末行放一个可独立阅读的例子。公式用 KaTeX，化学式用 mhchem。
+
 ## 概念学习路径
 
 在学科页打开“概念学习路径”，也可全站搜索“概念图谱”。每条路径包含三个课时、一则判断、一项拓展、实验和学科史。年级筛选按路径中包含的课时匹配。课时进度沿用原有已学完标记，答题不会自动标记课时。

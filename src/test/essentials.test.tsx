@@ -8,7 +8,8 @@ import {EssentialsPanel} from '../components/EssentialsPanel'
 
 it('必记条目对应教材，包含明确要点和示例且公式可渲染',()=>{
   const rows=catalog.filter(r=>r.essentials)
-  expect(rows.length).toBe(177)
+  expect(catalog).toHaveLength(216)
+  expect(rows).toHaveLength(catalog.length)
   expect(rows.length).toBe(Object.values(essentials).flatMap(Object.keys).length)
   for(const row of rows){
     const items=row.essentials!
