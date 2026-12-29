@@ -610,3 +610,14 @@ it('两科每章至少有一处补充讲解，校验逐点笔记数量',()=>{
     }
   }
 })
+
+it('每个数理实验都有独立纠错线索和实验后追问',()=>{
+  const all=Object.values({...challenges,...puzzles})
+  expect(new Set(all.map(item=>item.hint)).size).toBe(all.length)
+  expect(new Set(all.map(item=>item.after[0])).size).toBe(all.length)
+  for(const item of all){
+    expect(item.hint).not.toBe(item.reason)
+    expect(item.question).not.toBe(item.after[0])
+    for(const s of [item.hint,...item.after])expect(s.trim().length).toBeGreaterThan(8)
+  }
+})

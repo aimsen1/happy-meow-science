@@ -19,7 +19,26 @@ export function PhysicsChallenge({id}:{id:AnimationId}){
         className={choice===i?'btn-fill':'btn-outline'} onClick={()=>setChoice(i)}>{label}</button>)}
     </div>
     <p><b>对照任务　</b>{item.task}</p>
-    {choice!==undefined&&<p role="status"><b>{choice===item.correct?'预测正确。':'再看看两次的条件。'}</b>{item.reason}</p>}
+    {choice!==undefined&&<>
+      <p role="status"><b>{choice===item.correct?'预测正确。':'再看看两次的条件。'}</b>
+        {choice===item.correct?item.reason:item.hint}
+      </p>
+      {choice!==item.correct&&<details><summary>查看原题解析</summary>{item.reason}</details>}
+      <button type="button" className="text-link retry-prediction" onClick={()=>setChoice(undefined)}>重新预测</button>
+    </>}
     <Link className="text-link" to={math?'/subject/math/fun':'/subject/physics/fun'}>换个趣味问题</Link>
+  </section>
+}
+
+export function AfterExperiment({id}:{id:AnimationId}){
+  const item=puzzles[id]??challenges[id]
+  if(!item)return null
+  return <section className="after-experiment">
+    <h3>实验后再想一步</h3>
+    <p>{item.after[0]}</p>
+    <details>
+      <summary>核对追问</summary>
+      <p>{item.after[1]}</p>
+    </details>
   </section>
 }
