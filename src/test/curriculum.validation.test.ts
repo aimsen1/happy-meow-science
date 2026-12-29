@@ -600,3 +600,13 @@ it('逐点读覆盖数学全部课时，挑战与数学实验一一对应',()=>{
     expect(options[correct] && reason && task).toBeTruthy()
   }
 })
+
+it('两科每章至少有一处补充讲解，校验逐点笔记数量',()=>{
+  for (const [notes,total,chapters,min] of [[mathNotes,219,29,2],[physicsNotes,280,22,3]] as const){
+    const entries=Object.entries(notes)
+    expect(entries.flatMap(([,note])=>note.points).length).toBeGreaterThanOrEqual(total)
+    for(let ch=1;ch<=chapters;ch++){
+      expect(entries.some(([n,note])=>n.startsWith(ch+'.')&&note.points.length>min)).toBe(true)
+    }
+  }
+})

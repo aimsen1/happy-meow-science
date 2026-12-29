@@ -302,6 +302,15 @@ describe('分册、章节与搜索', () => {
 })
 
 describe('物理逐点读与趣味实验',()=>{
+  it('笔记支持多关键词、跨册清除和分享参数',()=>{
+    const view=open('/subject/physics?volume=physics-8b&notes=溢水杯+排开')
+    expect(view.container.querySelector('.note-lookup')).toHaveAttribute('open')
+    expect(view.container.querySelector('.note-excerpt')).toHaveTextContent('溢水杯')
+    fireEvent.change(screen.getByLabelText('选择物理分册'),{target:{value:'physics-9'}})
+    expect(view.container.querySelectorAll('.phys-row')).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button',{name:'清除筛选'}))
+    expect(view.container.querySelectorAll('.phys-row')).toHaveLength(85)
+  })
   it('从物理首页筛选笔记，保留课内推理和实验入口',()=>{
     const view=open('/subject/physics')
     fireEvent.click(screen.getByText('按章节和知识点找课'))

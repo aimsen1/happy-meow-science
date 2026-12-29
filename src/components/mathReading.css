@@ -3,6 +3,11 @@
 .math-filter { display:flex; flex-wrap:wrap; gap:.5rem; }
 .math-filter select { background:var(--bg); color:var(--ink); border:1px solid var(--border); border-radius:.6rem; padding:.7rem; font-size:1rem; }
 .math-filter input { flex:1 1 16rem; min-width:0; }
-.math-index details[open] { max-height:70dvh; overflow:auto; }
-.math-index summary { background:var(--surface); position:sticky; top:0; }
-.math-index .phys-row { scroll-margin-top:4rem; }
+.note-lookup[open] { max-height:70dvh; overflow:auto; }
+.note-lookup summary { background:var(--surface); position:sticky; top:0; }
+.note-lookup .phys-row { scroll-margin-top:4rem; }
+.note-count { display:flex; align-items:center; justify-content:space-between; min-height:44px; flex-wrap:wrap }
+.note-count button { min-height:44px }
+.note-excerpt { display:block; color:var(--ink); background:var(--tint); border-radius:10px; padding:.5rem .75rem; margin-top:.4rem }
+.note-lookup summary { z-index:1 }
+.note-lookup select { max-width:100% }
