@@ -1,21 +1,15 @@
-import { useState } from 'react'
+import { NoteLookup } from './NoteLookup'
 import { reasoning, reasoningPath } from '../data/reasoning'
 import { graphs, graphPath } from '../data/graphs'
 import { Link } from 'react-router-dom'
 import { mathNotes } from '../data/math/notes'
 import { puzzles } from '../data/math/puzzles'
 import { animationTopics } from '../data/animationTopics'
-import { catalog, normalizeSearch } from '../lib/catalog'
 import { isAnimation } from './animations/registry'
 import './physicsNotebook.css'
-import './mathReading.css'
 
-const rows=catalog.filter(row=>row.book.subject==='math')
 const count=Object.values(mathNotes).flatMap(n=>n.points).length
 export function MathIndex(){
-  const [query,search]=useState('')
-  const [volume,select]=useState('')
-  const matches=rows.filter(r=>(!volume||volume===r.book.id)&&normalizeSearch([r.number,r.section.title,r.chapter.title,r.readingText].join(' ')).includes(normalizeSearch(query.trim())))
   return <section className="phys-notes math-index">
     <small>七至九年级 · 29 章 · 89 节 · {count} 条笔记</small>
     <h2>数学逐点读</h2>
@@ -25,22 +19,7 @@ export function MathIndex(){
       <Link className="btn-outline" to="/subject/math/history">数学史</Link>
       <Link className="btn-outline" to="/animations?subject=math">数学实验室</Link>
     </div>
-    <details>
-      <summary>按册和知识点找课</summary>
-      <div className="math-filter">
-        <select aria-label="选择数学分册" value={volume} onChange={e=>select(e.target.value)}>
-          <option value="">全部六册</option>
-          {[...new Set(rows.map(r=>r.book))].map(book=><option key={book.id} value={book.id}>{book.title}</option>)}
-        </select>
-        <input type="search" aria-label="查找数学笔记" value={query} placeholder="试试 增根、判别式、垂径定理" onChange={e=>search(e.target.value)}/>
-      </div>
-      <p role="status">找到 {matches.length} 节</p>
-      {matches.map(({number,section,book,chapter,path})=><Link key={path} className="phys-row" to={path}>
-        <small>{book.title} · {chapter.title}</small>
-        <b>{number}　{section.title}</b>
-        <small>{mathNotes[number].points.map(([title])=>title).join(' · ')}</small>
-      </Link>)}
-    </details>
+    <NoteLookup subject="math"/>
   </section>
 }
 
