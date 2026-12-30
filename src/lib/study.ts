@@ -9,6 +9,7 @@ export interface Study {
   mistakeIds: string[]
   favoriteIds: string[]
   masteredIds: string[]
+  chemReview?: string[]
   reasoned?: string[]
   graphSteps?: string[]
   history?: HistoryProgress
@@ -16,6 +17,7 @@ export interface Study {
 export type ExerciseList = 'mistakeIds' | 'favoriteIds' | 'masteredIds'
 export const studyChanged = 'happy-meow:study-changed'
 const key = 'happy-meow.study.v1'
+const chemKeys=new Set(catalog.filter(row=>row.section.chemistryCase).map(row=>row.number))
 const reasoningKeys = new Set(reasoning.map(reasoningKey))
 const graphKeys = new Set(graphs.flatMap(g=>[g.id+'/predict',g.id+'/transfer',g.id+'/measure']))
 const validPaths = new Set(catalog.map(row => row.path))
@@ -40,6 +42,7 @@ export function readStudy(): Study {
       mistakeIds: knownIds(data?.mistakeIds, exerciseIds),
       favoriteIds: knownIds(data?.favoriteIds, exerciseIds),
       masteredIds: knownIds(data?.masteredIds, exerciseIds),
+      ...(data?.chemReview ? {chemReview:knownIds(data.chemReview,chemKeys)} : {}),
       ...(data?.reasoned ? {reasoned:knownIds(data.reasoned,reasoningKeys)} : {}),
       ...(data?.graphSteps ? {graphSteps:knownIds(data.graphSteps,graphKeys)} : {}),
       ...(history ? { history } : {}),
@@ -91,6 +94,10 @@ export function importStudy(text: string) {
   const file = JSON.parse(text)
   if (file?.format !== 'happy-meow-study' || file.version !== 1 || !file.study) throw new Error('请选择快乐喵导出的第 1 版学习记录。')
   const incoming = file.study
+  if (Object.hasOwn(incoming,'chemReview') && (!Array.isArray(incoming.chemReview) ||
+      !incoming.chemReview.every((id:unknown)=>typeof id==='string'&&chemKeys.has(id)))) {
+    throw new Error('化学回练记录格式无效。')
+  }
   if (Object.hasOwn(incoming,'reasoned') && (!Array.isArray(incoming.reasoned) ||
       !incoming.reasoned.every((id:unknown)=>typeof id==='string'&&reasoningKeys.has(id)))) {
     throw new Error('推理进度格式无效。')
@@ -112,6 +119,7 @@ export function importStudy(text: string) {
   return updateStudy(current => {
     const merged = { ...current, recent: current.recent || incoming.recent }
     for (const list of lists) merged[list] = [...new Set<string>([...current[list], ...incoming[list]])]
+    if (incoming.chemReview) merged.chemReview = [...new Set<string>([...(current.chemReview??[]),...incoming.chemReview])]
     if (incoming.reasoned) merged.reasoned = [...new Set<string>([...(current.reasoned??[]),...incoming.reasoned])]
     if (incoming.graphSteps) merged.graphSteps = [...new Set<string>([...(current.graphSteps??[]),...incoming.graphSteps])]
     if (history) merged.history = mergeHistoryProgress(current.history ?? emptyHistoryProgress, history)

@@ -70,3 +70,10 @@
   .chem-views { gap: .2rem; }
   .chem-views button { font-size: .88rem; }
 }
+
+.chem-retry { max-width:800px; margin:auto; line-height:1.8; overflow-wrap:anywhere }
+.chem-retry h1 { font-size:1.6rem; font-weight:bold; margin:.6rem 0 }
+.chem-retry p { margin:.6rem 0 }
+.chem-retry select { display:block; width:100%; min-height:46px; border:1px solid var(--border); background:var(--surface); color:var(--ink); border-radius:10px; padding:.65rem; font-size:1rem }
+.chem-retry-links { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; margin:.8rem 0 }
+.chem-retry-links :is(a,button) { min-height:44px; display:inline-flex; align-items:center; white-space:normal }

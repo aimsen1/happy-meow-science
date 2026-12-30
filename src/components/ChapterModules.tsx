@@ -186,7 +186,7 @@ export function ChapterModules({ section, chapter, study, bookUrl }: { section: 
         {section.chemistryCase && <ChemistryReading key={'reading-' + chapter.id + section.id} chapter={chapter.number} section={section.id}/>}
         {section.lessonMap&&<LessonMap map={section.lessonMap}
           onPractice={!section.visualExample&&section.exercises.some(q=>q.figure||q.evidence)?()=>goTo('practice','visual'):undefined}/>}
-        {section.chemistryCase && <ChemistryReasoning key={chapter.id + section.id} activity={section.chemistryCase}/>}
+        {section.chemistryCase && <ChemistryReasoning key={chapter.id + section.id} number={chapter.number+'.'+section.id.slice(2)} activity={section.chemistryCase}/>}
         {section.visualExample && <GuidedExample example={section.visualExample} title="跟做图解例题"
           practiceLabel="做本节图表题" onPractice={()=>goTo('practice','visual')}/>}
         {section.figure && section.figure.id!==section.lessonMap?.figure?.id && !section.knowledge.some(point=>point.figure) && <MathFigure figure={section.figure}/>}

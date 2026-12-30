@@ -3,6 +3,10 @@ import { join } from 'node:path'
 import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { describe, expect, it } from 'vitest'
+import { predictions } from '../data/chemistry/predictions'
+import { registry } from '../components/animations/registry'
+import { reasoning } from '../data/reasoning'
+import { searchSite } from '../lib/siteSearch'
 import { atlas } from '../data/chemistry/atlas'
 import { catalog } from '../lib/catalog'
 import { books } from '../data/books'
@@ -252,4 +256,17 @@ describe('化学课内推理', () => {
     expect(titles.size).toBe(42)
     expect(diagrams.size).toBe(12)
   })
+})
+
+it('化学实验都有独立预测、误区提示、变式和检索入口',()=>{
+  const ids=Object.entries(registry).filter(([,v])=>v.subject==='chemistry').map(([id])=>id)
+  expect(Object.keys(predictions).sort()).toEqual(ids.sort())
+  for(const [id,p] of Object.entries(predictions)){
+    expect(new Set(p.options).size).toBe(2)
+    expect(p.options[p.correct]).toBeTruthy()
+    expect([p.hint,p.reason,p.task,...p.after].every(t=>t.length>8)).toBe(true)
+    expect(searchSite(p.title).some(h=>h.path==='/animations/'+id)).toBe(true)
+  }
+  const units=reasoning.filter(item=>item.subject==='chemistry').map(item=>Number(item.number.split('.')[0]))
+  expect(units).toEqual(Array.from({length:12},(_,i)=>i+1))
 })

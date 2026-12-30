@@ -1,6 +1,7 @@
 import { reasoning, reasoningPath } from '../data/reasoning'
 import { graphs, graphPath } from '../data/graphs'
 import { workshops } from '../data/workshops'
+import { predictions } from '../data/chemistry/predictions'
 import { puzzles } from '../data/math/puzzles'
 import { challenges } from '../data/physics/challenges'
 import { registry, type AnimationId } from '../components/animations/registry'
@@ -35,6 +36,8 @@ interface SearchEntry extends SearchHit {
 
 const subjectName = (id: SubjectId) => subjects.find(subject => subject.id === id)!.name
 const entries: SearchEntry[] = [
+  {title:'化学证据与推理',label:'化学',path:'/reasoning/chemistry',terms:['推理练习','化学推断题']},
+  {title:'化学回练',label:'化学',path:'/chem-review',terms:['化学错题','课内判断']},
   {title:'数学证明与推理',label:'数学',path:'/reasoning/math',terms:['推理练习','数学证明题']},
   {title:'物理实验与推理',label:'物理',path:'/reasoning/physics',terms:['推理练习','物理实验题']},
   ...reasoning.map(r=>({title:r.title,label:subjectName(r.subject)+' · 逐步推理',path:reasoningPath(r),terms:[r.question,'推理练习',r.number]})),
@@ -83,7 +86,7 @@ const entries: SearchEntry[] = [
   ...(Object.keys(animationTopics) as AnimationId[]).map(id => ({
     title: animationTopics[id], path: '/animations/' + id,
     label: subjectName(registry[id].subject) + ' · 互动实验',
-    terms: [subjectName(registry[id].subject), '互动动画', animationGuides[id].summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', challenges[id]?.question ?? puzzles[id]?.question ?? ''],
+    terms: [subjectName(registry[id].subject), '互动动画', animationGuides[id].summary, challenges[id]?.title ?? puzzles[id]?.title ?? predictions[id]?.title ?? '', challenges[id]?.question ?? puzzles[id]?.question ?? predictions[id]?.question ?? ''],
     aliases: [...(animationGuides[id].aliases ?? [])],
   })),
   ...projects.map(item=>({

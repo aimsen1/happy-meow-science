@@ -1,4 +1,4 @@
-import { LineChart, Triangle, Lightbulb, ArrowRight } from 'lucide-react'
+import { LineChart, Triangle, Lightbulb, ArrowRight, FlaskConical } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { graphPath,graphs } from '../data/graphs'
 import { reasoning,reasoningKey,reasoningPath } from '../data/reasoning'
@@ -17,14 +17,14 @@ export function practicePicks(study:Study){
     href:left?graphPath(left.g.id)+'?step='+left.missing[0]:'/graphs',
     task:left?left.g.title:'已完成，回看全部',
   }
-  const cards=['math','physics'].map(subject=>{
+  const cards=['math','physics','chemistry'].map(subject=>{
     const items=reasoning.filter(r=>r.subject===subject)
     const remaining=items.filter(item=>!solved.includes(reasoningKey(item)))
     const path='/reasoning/'+subject
     return {
-      Icon:subject==='math'?Triangle:Lightbulb,
+      Icon:subject==='math'?Triangle:subject==='chemistry'?FlaskConical:Lightbulb,
       description:remaining.length?'选出三步依据':'全组已通过',
-      title:subject==='math'?'数学推理':'物理推理',count:items.length-remaining.length,total:items.length,path,
+      title:subject==='math'?'数学推理':subject==='chemistry'?'化学推理':'物理推理',count:items.length-remaining.length,total:items.length,path,
       href:remaining.length?reasoningPath(remaining[0]):path,
       task:remaining[0]?.title??'已完成，回看全部',
     }

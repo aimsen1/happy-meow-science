@@ -1,4 +1,7 @@
 import { useId, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { updateStudy } from '../lib/study'
+import { useStudy } from '../hooks/useStudy'
 import { Check, Search, RotateCcw, Maximize2 } from 'lucide-react'
 import type { ChemistryCase } from '../data/chemistry/reasoning'
 import { ChemistryScene } from './chemistryFigures/Investigation'
@@ -31,7 +34,11 @@ function Observation({ diagram, title }: { diagram: NonNullable<ChemistryCase['d
   </figure>
 }
 
-export function ChemistryReasoning({ activity }: { activity: ChemistryCase }) {
+export function ChemistryReasoning({ activity,number,review=false }: { activity: ChemistryCase;number:string;review?:boolean }) {
+  const saved=useStudy().chemReview?.includes(number)
+  function save(keep:boolean){
+    updateStudy(s=>({chemReview:keep?[...new Set([...(s.chemReview??[]),number])]:(s.chemReview??[]).filter(id=>id!==number)}))
+  }
   const [choice, setChoice] = useState<number>()
   const id = useId()
   const correct = choice === activity.answer
@@ -42,7 +49,7 @@ export function ChemistryReasoning({ activity }: { activity: ChemistryCase }) {
     {activity.diagram && <Observation diagram={activity.diagram} title={activity.title}/>}
     <div className="chem-predict" role="group" aria-label="选择你的判断">
       {activity.choices.map((option, i) => <button type="button" key={option} aria-pressed={choice === i}
-        onClick={() => setChoice(i)}><span>{i ? 'B' : 'A'}</span><FormulaText>{option}</FormulaText></button>)}
+        onClick={() => {setChoice(i);if(i!==activity.answer&&!saved)save(true)}}><span>{i ? 'B' : 'A'}</span><FormulaText>{option}</FormulaText></button>)}
     </div>
     <div role="status" aria-live="polite">
       {choice !== undefined && <div className="chem-reason" data-correct={correct}>
@@ -51,6 +58,11 @@ export function ChemistryReasoning({ activity }: { activity: ChemistryCase }) {
       </div>}
     </div>
     {choice !== undefined && <>
+      <div className="chem-retry-links">
+        {saved&&<small>已收进化学回练</small>}
+        {correct&&<button className="btn-outline" onClick={()=>save(!saved)}>{saved?'已弄懂，移出回练':'加入化学回练'}</button>}
+        {saved&&!review&&<Link to="/chem-review" className="text-link">去错题本回练</Link>}
+      </div>
       {!correct && <details><summary>查看完整推理</summary><FormulaText>{activity.reasoning}</FormulaText></details>}
       <details><summary>换个条件再想想</summary><FormulaText>{activity.transfer}</FormulaText></details>
       <button type="button" className="text-link" onClick={event => {
