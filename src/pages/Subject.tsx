@@ -47,7 +47,7 @@ export function Subject() {
   useEffect(() => {
     if (bookId) document.getElementById('volume-' + bookId)?.scrollIntoView?.({ block: 'start' })
   }, [bookId])
-  const { completed, history } = useStudy()
+  const { completed, history, chemReview } = useStudy()
   if (!subject || (bookId && !volumes.some(b => b.id === bookId))) return <NotFound/>
   const historySubject = subject.id
   const historyPosition = historySubject && history?.recentBySubject[historySubject]
@@ -61,6 +61,11 @@ export function Subject() {
         <Link className="btn-outline" to={'/compare?subject='+subject.id}>易混概念复习</Link>
         {subject.id!=='chemistry'&&<Link className="btn-outline" to="/graphs"><LineChart size={16}/>数学与物理读图探究</Link>}
         {subject.id!=='chemistry'&&<Link className="btn-outline" to={'/reasoning/'+subject.id}>{subject.id==='math'?'数学证明与推理':'物理实验与推理'}</Link>}
+        {subject.id==='chemistry'&&<>
+          <Link className="btn-outline" to="/reasoning/chemistry">化学证据与推理</Link>
+          <Link className="btn-outline" to="/animations?subject=chemistry">化学互动实验</Link>
+          <Link className="btn-outline" to="/chem-review">化学回练（{chemReview?.length??0}）</Link>
+        </>}
         {historySubject && historyPosition && <Link className="btn-outline" to={historyEventPath(historySubject, historyPosition.storyId, historyPosition.trailId)}>
           <BookOpen size={16} aria-hidden="true"/>继续读{subject.name}{subject.id==='math'?'史':'科学史'}
         </Link>}

@@ -99,8 +99,8 @@ export default function ReasoningPage(){
   const visible=entries.filter(r=>!todo||!solved.includes(reasoningKey(r)))
   const math=subject==='math'
   return <section className="projects reasoning">
-    <Link className="text-link" to={'/subject/'+subject}>← 返回{math?'数学':'物理'}</Link>
-    <h1>{math?'数学证明与推理':'物理实验与推理'}</h1>
+    <Link className="text-link" to={'/subject/'+subject}>← 返回{math?'数学':subject==='chemistry'?'化学':'物理'}</Link>
+    <h1>{math?'数学证明与推理':subject==='chemistry'?'化学证据与推理':'物理实验与推理'}</h1>
     <p>从四句话里依次选出三步推理，留下不成立的一句。已通过 {entries.filter(r=>solved.includes(reasoningKey(r))).length} / {entries.length} 题。</p>
     <div className="project-filters">
       <button className="btn-outline" aria-pressed={todo} onClick={()=>toggle(!todo)}>只看未完成</button>

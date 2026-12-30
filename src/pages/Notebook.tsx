@@ -70,6 +70,7 @@ export function Notebook() {
   }
 
   return <div className="notebook"><div className="notebook-heading"><div><BookMarked size={25}/><h1>我的错题本</h1></div><StudyBackup/></div>
+    {!!study.chemReview?.length&&<Link className="btn-outline" to="/chem-review">化学课内判断 · {study.chemReview.length} 道待回练</Link>}
     <div className="collection-tabs" role="group" aria-label="学习记录">{collections.map(c => <button key={c.key} aria-pressed={list === c.key}
       onClick={() => { setList(c.key); setLimit(batchSize) }}>{c.name}（{study[c.key].length}）</button>)}</div>
     <div className="practice-filters"><label>学科<select value={subject} onChange={e => updateFilters({subject:e.target.value})}><option value="">全部学科</option>

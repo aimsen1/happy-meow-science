@@ -8,6 +8,7 @@ import { ExperimentCards, experimentIds } from '../components/ExperimentPreviews
 import { FormulaText } from '../components/FormulaText'
 import { Experiment } from '../components/animations/Experiment'
 import { isAnimation, registry, type AnimationId } from '../components/animations/registry'
+import { predictions } from '../data/chemistry/predictions'
 import { puzzles } from '../data/math/puzzles'
 import { challenges } from '../data/physics/challenges'
 import { animationGuides } from '../data/animationGuides'
@@ -25,7 +26,7 @@ const experiments = experimentIds.map(id => {
   const { summary, aliases = [] } = animationGuides[id]
   const lessons = lessonsForLab(id)
   const question=labQuestion(id)
-  const terms = normalizeSearch([animationTopics[id], question ? '实验报告 '+question : '', subject.name, summary, challenges[id]?.title ?? puzzles[id]?.title ?? '', puzzles[id]?.question ?? '', ...aliases,
+  const terms = normalizeSearch([animationTopics[id], question ? '实验报告 '+question : '', subject.name, summary, challenges[id]?.title ?? puzzles[id]?.title ?? predictions[id]?.title ?? '', puzzles[id]?.question ?? predictions[id]?.question ?? '', ...aliases,
     ...lessons.flatMap(({section})=>[section.title,...section.knowledge.map(point=>point.title)]),
     ...histories.map(({ event }) => event.title)].join(' '))
   return { id, subject: subject.id, histories, lessons, terms, question }

@@ -1,3 +1,4 @@
+import { ChemEvidence } from './ChemEvidence'
 import { useState, type ReactNode } from 'react'
 import type { Reasoning } from '../data/reasoning'
 
@@ -79,6 +80,7 @@ function figure(item:Reasoning){
 }
 export function ReasonFigure({item}:{item:Reasoning}){
   const [show,toggle]=useState(false)
+  if(item.subject==='chemistry')return <ChemEvidence number={item.number}/>
   const f=figure(item)
   if(!f)return null
   return <figure className="reason-figure">
